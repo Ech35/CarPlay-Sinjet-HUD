@@ -12,6 +12,12 @@
 
 </div>
 
+## 当前下载合集
+
+**[打开Latest v0.3.0](https://github.com/Ech35/CarPlay-Sinjet-HUD/releases/latest)**：U5 R24a、U6A R2c、SA0 R12、FB0 R1、安卓刷写器、完整项目源码和中文说明已集中附带。
+
+[U5 R24a + SA0 R12使用整包](https://github.com/Ech35/CarPlay-Sinjet-HUD/releases/download/v0.3.0/U5_R24a_SA0_R12_Usage.zip) · [完整源码与教程ZIP](https://github.com/Ech35/CarPlay-Sinjet-HUD/releases/download/v0.3.0/CarPlay-Sinjet-HUD-v0.3.0.zip)。R12新字号仍待实屏验收，旧版文件全部保留。
+
 ## 按手里的设备开始
 
 - **我有路先行 U5 或 U6A，想直接用。** 按项目号选固件，只刷盒子，HUD 保留原厂固件。[核对型号并下载](docs/versions.md) · [跟着步骤刷写、连接和测试](docs/quick-start.md)
