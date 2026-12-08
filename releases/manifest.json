@@ -53,5 +53,33 @@
     "source_sha256": "69cd8483ba4695ca2e3b806827276c91d8fe531926104b1cc3603a11ba85ad4c",
     "guide": "docs/hud-flasher.md",
     "release_notes": "releases/hud-flasher-v0.3.0.md"
+  },
+  {
+    "tag": "u5-2734-r24a",
+    "status": "field-feedback",
+    "target": "U5 / ly2734 / 26051317.2734.2",
+    "file": "U5_2734_R24a.img",
+    "bytes": 6570029,
+    "sha256": "5a50779764cd12f64627442fd8dc61ed0e71103fca1474dc4b7e03d4939fe7fc",
+    "md5": "b393b7577bfa723546312e1e138f05e1",
+    "release_tag": "v0.2.0",
+    "download_url": "https://github.com/Ech35/CarPlay-Sinjet-HUD/releases/download/v0.2.0/U5_2734_R24a.img",
+    "release_notes": "releases/u5-2734-r24a.md",
+    "guide": "docs/u5-r24a-sa0-r7.md",
+    "firmware_bytes_unchanged": true
+  },
+  {
+    "tag": "hud-basa0-231002-r7",
+    "status": "field-feedback",
+    "target": "HUDBASA0 / 20231002",
+    "file": "mcu_HUDBASA0_231002_R7.pak",
+    "bytes": 4124672,
+    "sha256": "bb519e85707aa52cdfd3eb5846359b348f06031f406d1e08bcbb037be62649e9",
+    "md5": "8705b5965b5014fb47ed9f57096483cf",
+    "release_tag": "v0.2.0",
+    "download_url": "https://github.com/Ech35/CarPlay-Sinjet-HUD/releases/download/v0.2.0/mcu_HUDBASA0_231002_R7.pak",
+    "release_notes": "releases/hud-basa0-231002-r7.md",
+    "guide": "docs/u5-r24a-sa0-r7.md",
+    "firmware_bytes_unchanged": true
   }
 ]

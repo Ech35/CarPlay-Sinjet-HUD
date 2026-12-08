@@ -47,13 +47,21 @@ iPhone 用户可参考车友 [bylinxx/SinjetHUDTool](https://github.com/bylinxx/
 | 设备 | 必须匹配的标识 | 本次版本 | 状态 |
 | :--- | :--- | :--- | :--- |
 | **路先行 U6A** | `ly8952` · `26052617.8952.1` | **R2c · 当前主版本** | HUD 自动连接已实机验证 |
-| 路先行 U5 | `ly2734` · `26051317.2734.2` | R18 | 前代功能有实机反馈；R18 排序逻辑有离线验证 |
+| **路先行 U5** | `ly2734` · `26051317.2734.2` | **R24a · 最新界面版** | 有实际运行日志，扩展显示配套 SA0 R7 |
 | **信界 FB0** | `HUDBAFB0` | **201013 R1** | 内部 `20201013`，已实机刷写 |
-| 信界 SA0 | `HUDBASA0` | 230928 R3 | 三主题补图已有显示反馈；不适用于 FB0 |
+| **信界 SA0** | `HUDBASA0` | **231002 R7** | 内部 `20231002`，刷写成功、底部三栏已有反馈 |
 
-> 刷写前核对盒子项目号与底包版本，或 HUD 的完整模块号。U6A 选 R2c。
+> 刷写前核对项目号、底包版本和 HUD 模块号。U5 选 R24a，SA0 扩展显示配套 R7；U6A 仍选 R2c。
 
 [按型号下载可直接刷写的成品固件](docs/versions.md)，并对照[文件名与 SHA-256 清单](releases/manifest.json)。用于 HUD 适配的原厂底包见[信界 HUD 原厂固件存档](https://github.com/Ech35/CarPlay-Sinjet-HUD/releases/tag/sinjet-hud-stock-20261127)。
+
+## U5 最新配套：R24a + SA0 R7
+
+**[下载 U5 R24a](https://github.com/Ech35/CarPlay-Sinjet-HUD/releases/download/v0.2.0/U5_2734_R24a.img)** · **[下载 SA0 R7](https://github.com/Ech35/CarPlay-Sinjet-HUD/releases/download/v0.2.0/mcu_HUDBASA0_231002_R7.pak)** · [完整使用包](https://github.com/Ech35/CarPlay-Sinjet-HUD/releases/download/v0.2.0/U5_R24a_SA0_R7_Usage.zip) · **[开启功能教程](docs/u5-r24a-sa0-r7.md)**
+
+R7 支持当前 U5 已实现的全部显示通道：完整转向图标、顶部六种文字模式、底部行程三栏、时钟校准、灰／蓝路线进度，以及完整 7/8 车道组的短提示。三栏示例：**`9min` ｜ `19:33` ｜ `4.4km`**。
+
+只用原厂 HUD 仍可走简单方式；确认 SA0 已刷 R7 后再打开相应扩展开关。此处新增能力针对 U5 R24a，不能自动当作 U6A R2c／FB0 已支持。旧版下载和教程继续保留在[版本页](docs/versions.md)。
 
 ## 接通后能做什么
 
@@ -89,6 +97,7 @@ iPhone 用户可参考车友 [bylinxx/SinjetHUDTool](https://github.com/bylinxx/
 | 让自己的 HUD 先显示导航 | [教程入口](docs/README.md) · [简单方式](docs/quick-start.md) |
 | 下载原厂盒子固件及刷写工具 | [路先行下载与刷写](docs/luxianxing-flashing.md) |
 | 在其他品牌盒子上复刻 | [适配流程与所需文件](docs/box-porting.md) |
+| 开启 U5 时钟、底部三栏、路线进度等扩展 | [R24a + SA0 R7 配套教程](docs/u5-r24a-sa0-r7.md) |
 | 用安卓手机导入 HUD 固件并刷写 | [刷写器下载与六步教程](docs/hud-flasher.md) |
 | 为 FB0 补齐转向图标 | [HUD 补图](docs/hud-upgrade.md) · [扩展编号](src/hud-icons-r3/icon_ids.h) |
 | 看懂结构化导航与转换 | [架构说明](docs/architecture.md) · [源码索引](src/README.md) |
