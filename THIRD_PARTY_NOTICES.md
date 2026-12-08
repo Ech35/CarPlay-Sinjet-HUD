@@ -12,6 +12,8 @@
 
 [Srysfu/Luxianxing-Firmware-Tool](https://github.com/Srysfu/Luxianxing-Firmware-Tool) 提供原有刷写方式参考。本仓库不把该工具源码当作自己编写，也不重新打包其 APK；请从原项目取得并遵守其许可。
 
+本项目独立制作的 Android HUD 刷写器通过 [Release](https://github.com/Ech35/CarPlay-Sinjet-HUD/releases/tag/hud-flasher-v0.3.0) 提供 APK 和清洁源码包。接口行为参考包括 [bylinxx/SinjetHUDTool](https://github.com/bylinxx/SinjetHUDTool) 和原厂客户端通信行为；没有将第三方 Swift 源码、IPA 或原厂客户端 APK 打入发布包。源码包中的自编代码适用本仓库许可，第三方平台接口仍归其各自权利方。
+
 ## HUD 资源
 
 assets/hud-icons 的 131 张新图来自项目经审核后的图像设计与导出，使用 GPT 图像生成参与设计。清单中七个 copied_stock 槽位不携带原厂 PNG，而在本机从对应固件提取。FB0 原厂导航图片、原厂全套图标和其他厂商图库不纳入开源许可。
@@ -22,4 +24,4 @@ U6A 管理页在本地构建时由用户提供的原厂页面与本项目差分�
 
 Zig、Python、Pillow、Capstone、Unicorn、Keystone、pyelftools、PySquashfsImage 和 squashfs-tools 均由各自项目提供，未将其完整运行时打入仓库。
 
-完整盒子镜像包含厂商 CarPlay/iAP2 组件和其他程序；完整 HUD PAK 也包含原厂程序与图像。公开附件前应核对再分发许可，不能把它们整体标作本项目 GPL 原创。MFi 技术规范原文、IPA/APK、私有服务器资料、原始抓包和密钥均不在公开源码目录。
+完整盒子镜像包含厂商 CarPlay/iAP2 组件和其他程序；完整 HUD PAK 也包含原厂程序与图像。公开附件前应核对再分发许可，不能把它们整体标作本项目 GPL 原创。MFi 技术规范原文、第三方 IPA/APK、私有服务器资料、原始抓包和密钥均不在公开源码目录。

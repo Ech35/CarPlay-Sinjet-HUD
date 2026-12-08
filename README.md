@@ -6,7 +6,7 @@
 
 转向 · 距离 · 道路文字 · 车道引导
 
-[按型号下载固件](docs/versions.md)　·　[使用教程](docs/README.md)　·　[参考与致谢](docs/references.md)
+[按型号下载固件](docs/versions.md)　·　[HUD 刷写器 APK](https://github.com/Ech35/CarPlay-Sinjet-HUD/releases/download/hud-flasher-v0.3.0/SinjetHUD-Flasher-0.3.0.apk)　·　[使用教程](docs/README.md)　·　[参考与致谢](docs/references.md)
 
 <img src="assets/project-cover.webp" width="100%" alt="手绘封面，展示无线盒子将 CarPlay 导航发送到信界 HUD" />
 
@@ -17,6 +17,14 @@
 - **我有路先行 U5 或 U6A，想直接用。** 按项目号选固件，只刷盒子，HUD 保留原厂固件。[核对型号并下载](docs/versions.md) · [跟着步骤刷写、连接和测试](docs/quick-start.md)
 - **我的 HUD 已能导航，想补全图标。** 核对信界模块号后，选择对应的补图固件。[查看补图教程](docs/hud-upgrade.md)
 - **我用其他品牌盒子，想复刻。** 先检查盒子能取得结构化路引、使用 BLE 连接 HUD，再复用导航转换核心。[适配教程和资料包](docs/box-porting.md)
+
+## 用手机直接刷写 HUD
+
+**[下载安卓刷写器 0.3.0](https://github.com/Ech35/CarPlay-Sinjet-HUD/releases/download/hud-flasher-v0.3.0/SinjetHUD-Flasher-0.3.0.apk)** · [六步刷写教程](docs/hud-flasher.md) · [源码包](https://github.com/Ech35/CarPlay-Sinjet-HUD/releases/download/hud-flasher-v0.3.0/SinjetHUD-Flasher-0.3.0-source.zip) · [SHA-256](https://github.com/Ech35/CarPlay-Sinjet-HUD/releases/download/hud-flasher-v0.3.0/SHA256SUMS.txt)
+
+安卓 6.0+ 可直接导入对应型号的 PAK，经蓝牙传输、确认安装，再重连核对版本；不必先配置 QX 或自建下载站。它给 HUD 刷 PAK，盒子的 IMG 仍用路先行工具。
+
+iPhone 用户可参考车友 [bylinxx/SinjetHUDTool](https://github.com/bylinxx/SinjetHUDTool)；部分构建有历史块表兼容性反馈，见[版本与校验说明](docs/hud-flasher.md#ios-车友工具与块校验不通过)。
 
 ## 显示效果示意
 
@@ -81,6 +89,7 @@
 | 让自己的 HUD 先显示导航 | [教程入口](docs/README.md) · [简单方式](docs/quick-start.md) |
 | 下载原厂盒子固件及刷写工具 | [路先行下载与刷写](docs/luxianxing-flashing.md) |
 | 在其他品牌盒子上复刻 | [适配流程与所需文件](docs/box-porting.md) |
+| 用安卓手机导入 HUD 固件并刷写 | [刷写器下载与六步教程](docs/hud-flasher.md) |
 | 为 FB0 补齐转向图标 | [HUD 补图](docs/hud-upgrade.md) · [扩展编号](src/hud-icons-r3/icon_ids.h) |
 | 看懂结构化导航与转换 | [架构说明](docs/architecture.md) · [源码索引](src/README.md) |
 | 编译、测试或适配其他型号 | [构建说明](docs/build.md) · [验证范围](docs/validation.md) · [构建工具容器](docs/toolkit.md) |

@@ -10,6 +10,20 @@ HUDBAFB0 使用本仓库 FB0 专用代码和 201012 原厂底包。程序地址�
 
 确认模块号后，可在[版本与下载](versions.md)取得相应成品。自行适配其他型号时，可从[信界 HUD 原厂固件存档](https://github.com/Ech35/CarPlay-Sinjet-HUD/releases/tag/sinjet-hud-stock-20261127)查找底包。
 
+## 选择刷写方法
+
+推荐先看 **[手机本地刷写教程](hud-flasher.md)**：安卓可以直接导入 PAK，不必先搭建站点或配置 QX。
+
+| 你的手机 | 工具 | 需要知道 |
+| :--- | :--- | :--- |
+| **Android 6.0 及以上** | **[信界 HUD 刷写器 0.3.0 APK](https://github.com/Ech35/CarPlay-Sinjet-HUD/releases/download/hud-flasher-v0.3.0/SinjetHUD-Flasher-0.3.0.apk)** | 连接 HUD → 导入对应 PAK → 传输 → 等待就绪 → 确认安装 → 重连核对版本 |
+| iPhone | [车友 bylinxx / SinjetHUDTool](https://github.com/bylinxx/SinjetHUDTool) · [1.0](https://github.com/bylinxx/SinjetHUDTool/releases/tag/1.0) | 提供本地刷写；部分构建有块校验兼容性反馈，先看[对应说明](hud-flasher.md#ios-车友工具与块校验不通过) |
+| 原车载助手 | [自建站与 QX](hosting.md) | 原有绕路升级作为备用方法保留 |
+
+刷写前退出其他占用 HUD 的应用，临时暂停盒子的自动连接，并保持稳定供电。安卓 12+ 授予附近设备权限，安卓 6–11 授予定位权限并打开定位开关。固件必须按内部型号匹配，不能按车名或文件名跨刷。
+
+传输结束后，要等 HUD 报告文件就绪，再确认安装。安装后重新连接同一台 HUD，核对版本和实际显示；进度到末尾或蓝牙断开都不能单独证明安装成功。
+
 ## 同一个环岛提示在两种模式中的区别
 
 以下用「驶出环岛第 2 出口」且报文无方向角的情况说明。
@@ -29,4 +43,4 @@ FB0 升级后先确认开机、版本、车速与车辆信息，再测 40、45�
 
 FB0 201013 R1 已据实机反馈刷写成功。图标显示、掉电恢复与车辆功能仍按上述步骤在自己的设备上核对。
 
-自建下载站与 QX 配置见 [对应说明](hosting.md)。本仓库不提供厂商固件服务器地址或作者私人站点。
+手机本地刷写见[完整教程](hud-flasher.md)；自建下载站与 QX 备用方法见[对应说明](hosting.md)。本仓库不提供厂商固件服务器地址或作者私人站点。

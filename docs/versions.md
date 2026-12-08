@@ -2,7 +2,7 @@
 
 下载前在设备上核对项目号或 HUD 模块号。
 
-[路先行盒子 IMG](#路先行盒子-img) · [信界 HUD PAK](#信界-hud-pak)
+[路先行盒子 IMG](#路先行盒子-img) · [信界 HUD PAK](#信界-hud-pak) · [HUD 刷写工具](#hud-刷写工具)
 
 ## 路先行盒子 IMG
 
@@ -39,3 +39,12 @@ FB0 补图基于同型号 201012，内部版本为 20201013，增加 40–85 共
 BASA0 230928 R3 为三主题补图版本，标准 68×68、BM 80×80、MI 82×82。用户曾反馈补图显示效果正常；不表示这份程序适用于 FB0。
 
 成品的字节数、MD5 和 SHA-256 见[清单](../releases/manifest.json)。在 Windows PowerShell 运行 `Get-FileHash -LiteralPath '你的固件文件.img' -Algorithm SHA256` 可核对下载文件。自行构建的 U6A 镜像可能因工具链产生不同哈希，按[构建与验证说明](build.md#u6a-r2c)核对。
+
+## HUD 刷写工具
+
+| 平台 | 下载 | 说明 |
+| :--- | :--- | :--- |
+| **Android 6.0+** | **[信界 HUD 刷写器 0.3.0 APK](https://github.com/Ech35/CarPlay-Sinjet-HUD/releases/download/hud-flasher-v0.3.0/SinjetHUD-Flasher-0.3.0.apk)** | [六步教程](hud-flasher.md) · [源码](https://github.com/Ech35/CarPlay-Sinjet-HUD/releases/download/hud-flasher-v0.3.0/SinjetHUD-Flasher-0.3.0-source.zip) · [SHA-256](https://github.com/Ech35/CarPlay-Sinjet-HUD/releases/download/hud-flasher-v0.3.0/SHA256SUMS.txt) |
+| iOS | [bylinxx / SinjetHUDTool](https://github.com/bylinxx/SinjetHUDTool) · [1.0 Release](https://github.com/bylinxx/SinjetHUDTool/releases/tag/1.0) | 独立车友工具；部分构建似乎会因块验证阻止补图包导入，见[核对范围](hud-flasher.md#ios-车友工具与块校验不通过) |
+
+HUD 刷写器导入 PAK；盒子刷写工具导入 IMG，两者不能混用。Android 工具的版本号不等于 HUD 固件版本，不需要因此更换设备对应的固件。

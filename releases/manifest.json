@@ -34,5 +34,24 @@
     "bytes": 4141056,
     "sha256": "861a9c331d639701df4df86650b9d288959d6b5db3b44a307d46a5853caeed07",
     "md5": "d7441ee48019ab59bad4b44c52c89a21"
+  },
+  {
+    "tag": "hud-flasher-v0.3.0",
+    "kind": "android-app",
+    "status": "field-feedback",
+    "target": "Android 6.0+ / Sinjet BLE 0x3A HUD",
+    "file": "SinjetHUD-Flasher-0.3.0.apk",
+    "bytes": 930607,
+    "sha256": "0757a704f709487d754ad99665a24663e3f69bd282b30a10fc19622dc913c022",
+    "md5": "7c9ae30f5090d5d8b47feb221d3c24f0",
+    "package_name": "cn.sinjet.hudflasher",
+    "version_name": "0.3.0",
+    "version_code": 3,
+    "min_sdk": 23,
+    "download_url": "https://github.com/Ech35/CarPlay-Sinjet-HUD/releases/download/hud-flasher-v0.3.0/SinjetHUD-Flasher-0.3.0.apk",
+    "source_file": "SinjetHUD-Flasher-0.3.0-source.zip",
+    "source_sha256": "69cd8483ba4695ca2e3b806827276c91d8fe531926104b1cc3603a11ba85ad4c",
+    "guide": "docs/hud-flasher.md",
+    "release_notes": "releases/hud-flasher-v0.3.0.md"
   }
 ]

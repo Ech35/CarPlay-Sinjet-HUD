@@ -1,5 +1,7 @@
 # 自建下载站与 QX
 
+已有本地 PAK 时，可直接使用[手机本地刷写器](hud-flasher.md)，无需搭建站点。本页保留原车载助手绕路升级和自建清单的备用方法。
+
 升级查询返回 JSON，JSON 的 `url` 再指向固件。两者是两次不同请求。示例见 `examples/upgrade.json`，实际发布前替换为你自己控制的域名、文件和校验值。
 
 配置至少包含 vcode、vname、date、changed、url、md5、invalid_code、force。FB0 本次 vcode 为 20201013；MD5 必须计算实际下载的整份 PAK，不能拿某个内部记录的 MD5 代替。
