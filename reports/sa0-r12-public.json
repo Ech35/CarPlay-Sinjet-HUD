@@ -1,0 +1,55 @@
+{
+  "release": "v0.3.0",
+  "module": "HUDBASA0",
+  "internal_version": 20231010,
+  "bytes": 4124672,
+  "sha256": "d35a9f9c27a7af3118286dab0a78883f1b705aa27c5d0390a15a86d2658de9f6",
+  "public_source_rebuild": {
+    "input": "SA0 231002 R7",
+    "input_sha256": "bb519e85707aa52cdfd3eb5846359b348f06031f406d1e08bcbb037be62649e9",
+    "compiler": "Zig 0.13.0",
+    "r11_byte_exact": true,
+    "r11_sha256": "e5230506bb3464427dd6b5de51a0d2d3614a41815a15e089e8c732019689e008",
+    "r12_byte_exact": true,
+    "r12_sha256": "d35a9f9c27a7af3118286dab0a78883f1b705aa27c5d0390a15a86d2658de9f6",
+    "r12_version": 20231010,
+    "physical_hud_or_vehicle_accessed": false
+  },
+  "public_source_checks": {
+    "controller_cases": 42,
+    "font_values": 256,
+    "dynamic_route_inputs": 3003,
+    "moving_car_y_positions_per_theme": 104,
+    "minimum_ink_gap_px": 2,
+    "record_headers": 624,
+    "top_md5s": 20,
+    "modified_system_block_slots": 192,
+    "old_resource_block_placeholders_retained": true,
+    "no_new_heap_or_bss": true
+  },
+  "original_delivery_checks": {
+    "raw_turn_cases": 1024,
+    "new_icon_resources": 138,
+    "lane_packet_cases": 63,
+    "warning_cases": 54,
+    "native_headers": {
+      "checksums": 629,
+      "header_lengths": 624
+    },
+    "android_data_requests": 20624,
+    "android_whole_pull_byte_exact": true
+  },
+  "physical_feedback": {
+    "R11_startstop": "User reported normal operation on 2026-12-08.",
+    "R12_display_tested": false,
+    "all_vehicle_boundary_cases_tested": false
+  },
+  "external_CA0": {
+    "repository": "https://github.com/bylinxx/SinjetHUDTool",
+    "release": "https://github.com/bylinxx/SinjetHUDTool/releases/tag/1.0",
+    "scope": "Turn-icon supplement only; later extensions require independent adaptation.",
+    "redistributed_here": false
+  },
+  "original_navigation_logs_included": false,
+  "personal_paths_or_identifiers_included": false
+}

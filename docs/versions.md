@@ -30,13 +30,16 @@ R2c 的 HUD 自动连接已据实机反馈验证通过。离线检查覆盖后�
 | HUD 模块号 | 刷写文件 | 版本与构建 |
 | :--- | :--- | :--- |
 | `HUDBAFB0` | [201013 R1 PAK](https://github.com/Ech35/CarPlay-Sinjet-HUD/releases/download/v0.1.1/mcu_HUDBAFB0_201013.pak) | [版本说明](../releases/hud-bafb0-201013-r1.md) · [从底包构建](build.md#fb0-专用固件) |
-| `HUDBASA0` | **[231002 R7 PAK](https://github.com/Ech35/CarPlay-Sinjet-HUD/releases/download/v0.2.0/mcu_HUDBASA0_231002_R7.pak)** | [版本说明](../releases/hud-basa0-231002-r7.md) · [配套设置](u5-r24a-sa0-r7.md) |
+| `HUDBASA0` | **[231010 R12 PAK](https://github.com/Ech35/CarPlay-Sinjet-HUD/releases/download/v0.3.0/mcu_HUDBASA0_231010_R12.pak)** | [版本变化](../releases/hud-basa0-231010-r12.md) · [设置与使用](sa0-r12.md) · [构建源码](../src/hud-sa0-r12/README.md) |
+| [HUDBACA0](https://github.com/bylinxx/SinjetHUDTool/releases/tag/1.0) · 车友外部方案 | [固件与iOS刷写器](https://github.com/bylinxx/SinjetHUDTool/releases/tag/1.0) | [bylinxx/SinjetHUDTool](https://github.com/bylinxx/SinjetHUDTool)：**仅图标补充**，后续拓展功能需自行适配 |
 
 上表是改装成品。用于资源适配的原厂底包见[信界 HUD 原厂固件存档](https://github.com/Ech35/CarPlay-Sinjet-HUD/releases/tag/sinjet-hud-stock-20261127)。
 
 FB0 补图基于同型号 201012，内部版本为 20201013，增加 40–85 共 46 个槽位。四个仪表主题共用一套 68×68 导航图。该版本已据实机反馈刷写成功。
 
-SA0 231002 R7 内部版本20231002，保留三主题补图与BM留白修正，并提供底部通用文字V2和时钟显示等既有扩展。配套U5 R23及后续，当前选R24a；不适用于FB0。确认配套后按[功能表](u5-r24a-sa0-r7.md#r7-配套后能开启哪些功能)开启选项。当前版本高于20231002时不要直接降级。
+SA0最新R12内部20231010，继承R7显示通道及R11启停功能，标准/BM巡航数字改为20像素。新字号离线通过、待实屏；R11启停已有正常使用反馈。配套U5仍选R24a，见[使用与启停菜单](sa0-r12.md)。只需要既有显示且已刷R7时可以保留，不必降级或重复刷写。
+
+**CA0外部入口只作为转向图标补充方案。** 上游1.0 Release提供`mcu_HUDBACA0_261126.pak`和`SinjetHUDTool-unsigned.ipa`；本项目后续的时钟、底部文字、路线进度、启停等拓展需自己适配，不能套用SA0/FB0的PAK或补丁地址。第三方工具、版本和兼容性按上游说明核对。
 
 成品的字节数、MD5 和 SHA-256 见[清单](../releases/manifest.json)。在 Windows PowerShell 运行 `Get-FileHash -LiteralPath '你的固件文件.img' -Algorithm SHA256` 可核对下载文件。自行构建的 U6A 镜像可能因工具链产生不同哈希，按[构建与验证说明](build.md#u6a-r2c)核对。
 
@@ -56,8 +59,11 @@ HUD 刷写器导入 PAK；盒子刷写工具导入 IMG，两者不能混用。An
 | 历史版 | 下载 | 说明 |
 | :--- | :--- | :--- |
 | U5 R18 | [IMG](https://github.com/Ech35/CarPlay-Sinjet-HUD/releases/download/v0.1.1/2734_26051317.2734.2_HUD_R18.img) | [原说明](../releases/u5-2734-r18.md)，不含R24a的全部扩展和新界面 |
+| SA0 231002 R7 | [PAK](https://github.com/Ech35/CarPlay-Sinjet-HUD/releases/download/v0.2.0/mcu_HUDBASA0_231002_R7.pak) | [版本说明](../releases/hud-basa0-231002-r7.md)，已有显示反馈的基础配套包 |
 | SA0 230928 R3 | [PAK](https://github.com/Ech35/CarPlay-Sinjet-HUD/releases/download/v0.1.1/mcu_HUDBASA0.pak) | [原说明](../releases/hud-basa0-230928-r3.md)，没有R7底部V2通道 |
 
 R24a IMG：6,570,029字节，SHA-256 `5a50779764cd12f64627442fd8dc61ed0e71103fca1474dc4b7e03d4939fe7fc`。
 
 R7 PAK：4,124,672字节，SHA-256 `bb519e85707aa52cdfd3eb5846359b348f06031f406d1e08bcbb037be62649e9`。
+
+R12 PAK：4,124,672字节，SHA-256 `d35a9f9c27a7af3118286dab0a78883f1b705aa27c5d0390a15a86d2658de9f6`。

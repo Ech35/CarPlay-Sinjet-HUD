@@ -1,9 +1,10 @@
 # 源码索引
 
-[当前成品](../docs/versions.md)已更新到U5 R24a和SA0 R7；本目录仍保留下面明确列出的源码快照。新成品的完整重建入口未在本次同步公开，编译范围以[构建说明](../docs/build.md)为准。
+[当前成品](../docs/versions.md)包括U5 R24a、SA0 R12等。本次补齐[SA0 R12可重建源码](hud-sa0-r12/README.md)：从公开R7重建R11/R12并核对原字节哈希。U5 R24a的完整镜像重建入口仍未补齐，旧源码快照不能冒充新版本；范围以[构建说明](../docs/build.md)为准。
 
 为保留已验证的相对 include，源码快照保留原有目录名，而不是机械移动到新的 core/platforms。
 
+- **`hud-sa0-r12/`**：SA0 R11启停C/汇编、R12巡航私有样式、初始化数据编码、构包和原始指令验证；输入公开R7。
 - `ble-r18/core/`：GPL-3.0-or-later 的导航状态、车道排序、兼容/完整图标转换。
 - `ble-r18/`：U5 BLE 服务和公共适配层；`test_adapter.py` 只包含合成数据。
 - `iap_patch/`、`u5hud-runtime-r18/`、`u5hud-web-r18/`：U5 原厂库叠加、诊断与管理页。

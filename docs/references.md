@@ -21,6 +21,7 @@
 
 - [Luxianxing-Firmware-Tool / Srysfu](https://github.com/Srysfu/Luxianxing-Firmware-Tool)：盒子固件检测和本地刷写方式；请使用原项目发布的工具，保留原作者署名。
 - [SinjetHUDTool / bylinxx](https://github.com/bylinxx/SinjetHUDTool)：车友制作的 iOS 车载助手替代应用，提供本地固件刷写；本项目安卓刷写器参考其公开接口行为，未复制或重发其 Swift 源码、IPA。 [1.0 Release](https://github.com/bylinxx/SinjetHUDTool/releases/tag/1.0) 的块表兼容性核对见[说明](hud-flasher.md#ios-车友工具与块校验不通过)。
+- CA0转向图标补充另见车友[SinjetHUDTool固件与IPA Release](https://github.com/bylinxx/SinjetHUDTool/releases/tag/1.0)。本仓库只链接上游，不重发其文件；后续时钟、底部栏、路线和启停拓展需自行适配。
 - [Quantumult X / crossutility](https://github.com/crossutility/Quantumult-X)：自建升级查询的重写格式参考；本仓库示例只用占位域名。
 - [Zig](https://ziglang.org/)：C/ARM 构建；[Unicorn](https://www.unicorn-engine.org/)、[Capstone](https://www.capstone-engine.org/)、[Keystone](https://www.keystone-engine.org/)：指令执行、反汇编与汇编检查。
 - [Python](https://www.python.org/)、[Pillow](https://python-pillow.org/)、[squashfs-tools](https://github.com/plougher/squashfs-tools)：工具脚本、PNG 属性检查、固件文件系统处理。

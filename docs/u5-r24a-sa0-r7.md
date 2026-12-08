@@ -1,6 +1,8 @@
-# U5 R24a + SA0 R7：配套使用与扩展显示
+# U5 R24a + SA0 R7及后续：配套显示
 
 [下载本次固件](https://github.com/Ech35/CarPlay-Sinjet-HUD/releases/tag/v0.2.0) · [型号选择](versions.md) · [HUD 刷写器](hud-flasher.md) · [盒子刷写](luxianxing-flashing.md)
+
+**最新HUD为[SA0 R12](sa0-r12.md)**，继承本文全部显示通道，新增巡航字号调整及R11启停功能；R12新字号待实屏。本文保留R7已验证的配套设置与历史文件。
 
 **SA0 R7 已具备 U5 R24a 当前已实现的 HUD 显示通道，不需要为这些显示功能刷启停测试固件。** 本文仅适用于下表组合，U6A R2c 和 FB0 的功能范围分别按各自版本说明。
 

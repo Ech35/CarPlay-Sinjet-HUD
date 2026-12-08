@@ -81,5 +81,26 @@
     "release_notes": "releases/hud-basa0-231002-r7.md",
     "guide": "docs/u5-r24a-sa0-r7.md",
     "firmware_bytes_unchanged": true
+  },
+  {
+    "tag": "hud-basa0-231010-r12",
+    "status": "offline-verified-display-awaits-field",
+    "target": "HUDBASA0 / 20231010",
+    "file": "mcu_HUDBASA0_231010_R12.pak",
+    "bytes": 4124672,
+    "sha256": "d35a9f9c27a7af3118286dab0a78883f1b705aa27c5d0390a15a86d2658de9f6",
+    "md5": "44374a306af36597ea91fa97cbe70180",
+    "release_tag": "v0.3.0",
+    "download_url": "https://github.com/Ech35/CarPlay-Sinjet-HUD/releases/download/v0.3.0/mcu_HUDBASA0_231010_R12.pak",
+    "release_notes": "releases/hud-basa0-231010-r12.md",
+    "guide": "docs/sa0-r12.md",
+    "source_path": "src/hud-sa0-r12",
+    "source_file": "SA0_R12_Source.zip",
+    "source_sha256": "39514d25f35c9cfb791c4d35fc00b0e078a4ba1b06bed9eecaa18baeb15f6383",
+    "source_base": "Public SA0 231002 R7",
+    "source_base_sha256": "bb519e85707aa52cdfd3eb5846359b348f06031f406d1e08bcbb037be62649e9",
+    "source_rebuild_byte_exact": true,
+    "r11_controller_bytes_preserved": true,
+    "new_display_physical_feedback": false
   }
 ]

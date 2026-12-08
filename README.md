@@ -47,15 +47,26 @@ iPhone 用户可参考车友 [bylinxx/SinjetHUDTool](https://github.com/bylinxx/
 | 设备 | 必须匹配的标识 | 本次版本 | 状态 |
 | :--- | :--- | :--- | :--- |
 | **路先行 U6A** | `ly8952` · `26052617.8952.1` | **R2c · 当前主版本** | HUD 自动连接已实机验证 |
-| **路先行 U5** | `ly2734` · `26051317.2734.2` | **R24a · 最新界面版** | 有实际运行日志，扩展显示配套 SA0 R7 |
+| **路先行 U5** | `ly2734` · `26051317.2734.2` | **R24a · 最新界面版** | 有实际运行日志，扩展显示配套 SA0 R7及后续 |
 | **信界 FB0** | `HUDBAFB0` | **201013 R1** | 内部 `20201013`，已实机刷写 |
-| **信界 SA0** | `HUDBASA0` | **231002 R7** | 内部 `20231002`，刷写成功、底部三栏已有反馈 |
+| **信界 SA0** | `HUDBASA0` | **[231010 R12](docs/sa0-r12.md)** | 内部 `20231010`；新字号离线通过、待实屏，R11启停已有反馈；R7保留 |
+| **[信界 CA0 · 车友外链](https://github.com/bylinxx/SinjetHUDTool/releases/tag/1.0)** | `HUDBACA0` | [固件与iOS刷写器](https://github.com/bylinxx/SinjetHUDTool/releases/tag/1.0) | **仅图标补充**；后续拓展需自行适配 |
 
-> 刷写前核对项目号、底包版本和 HUD 模块号。U5 选 R24a，SA0 扩展显示配套 R7；U6A 仍选 R2c。
+> 刷写前核对项目号、底包版本和HUD模块号。U5选R24a；SA0最新为R12，基础显示也可保留已兼容的R7；U6A仍选R2c。CA0外部包不能当作SA0拓展包。
 
 [按型号下载可直接刷写的成品固件](docs/versions.md)，并对照[文件名与 SHA-256 清单](releases/manifest.json)。用于 HUD 适配的原厂底包见[信界 HUD 原厂固件存档](https://github.com/Ech35/CarPlay-Sinjet-HUD/releases/tag/sinjet-hud-stock-20261127)。
 
-## U5 最新配套：R24a + SA0 R7
+## SA0最新：R12巡航字号与启停功能
+
+**[下载R12 PAK](https://github.com/Ech35/CarPlay-Sinjet-HUD/releases/download/v0.3.0/mcu_HUDBASA0_231010_R12.pak)** · [版本变化](releases/hud-basa0-231010-r12.md) · **[使用与设置](docs/sa0-r12.md)** · [可重建源码](src/hud-sa0-r12/README.md) · [源码ZIP](https://github.com/Ech35/CarPlay-Sinjet-HUD/releases/download/v0.3.0/SA0_R12_Source.zip)
+
+标准/BM的巡航数字改为20像素，两位与三位统一；MI保持24像素。路线、时钟、底部三栏和R11启停控制保持。启停菜单默认关闭，按需开启；R11已有正常使用反馈，R12新字号尚待实屏确认。
+
+![巡航24与20像素比例示意，非实机截图](assets/docs/cruise-font-comparison.png)
+
+上图为GPT根据原厂图标参考生成的比例示意，非精确像素测量图。公开源码已在干净环境从公开R7重建出与交付包相同的R11/R12哈希。
+
+## U5配套显示：R24a + SA0 R7及后续
 
 **[下载 U5 R24a](https://github.com/Ech35/CarPlay-Sinjet-HUD/releases/download/v0.2.0/U5_2734_R24a.img)** · **[下载 SA0 R7](https://github.com/Ech35/CarPlay-Sinjet-HUD/releases/download/v0.2.0/mcu_HUDBASA0_231002_R7.pak)** · [完整使用包](https://github.com/Ech35/CarPlay-Sinjet-HUD/releases/download/v0.2.0/U5_R24a_SA0_R7_Usage.zip) · **[开启功能教程](docs/u5-r24a-sa0-r7.md)**
 
@@ -97,7 +108,7 @@ R7 支持当前 U5 已实现的全部显示通道：完整转向图标、顶部�
 | 让自己的 HUD 先显示导航 | [教程入口](docs/README.md) · [简单方式](docs/quick-start.md) |
 | 下载原厂盒子固件及刷写工具 | [路先行下载与刷写](docs/luxianxing-flashing.md) |
 | 在其他品牌盒子上复刻 | [适配流程与所需文件](docs/box-porting.md) |
-| 开启 U5 时钟、底部三栏、路线进度等扩展 | [R24a + SA0 R7 配套教程](docs/u5-r24a-sa0-r7.md) |
+| 开启U5时钟、底部三栏、路线进度等扩展 | [R24a配套显示](docs/u5-r24a-sa0-r7.md) · [SA0 R12与启停设置](docs/sa0-r12.md) |
 | 用安卓手机导入 HUD 固件并刷写 | [刷写器下载与六步教程](docs/hud-flasher.md) |
 | 为 FB0 补齐转向图标 | [HUD 补图](docs/hud-upgrade.md) · [扩展编号](src/hud-icons-r3/icon_ids.h) |
 | 看懂结构化导航与转换 | [架构说明](docs/architecture.md) · [源码索引](src/README.md) |

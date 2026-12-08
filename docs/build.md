@@ -1,6 +1,6 @@
 # 构建与本机验证
 
-当前成品下载已更新为U5 R24a和SA0 R7，见[版本页](versions.md)。本页公开源码仍以R18核心、U6A R2c和FB0构建为主，尚未提供R24a完整镜像及SA0 R7的独立公开重建入口；运行R18脚本不会生成与R24a同哈希的镜像。只需使用时下载成品，不能把旧源码快照当成新固件源码。
+当前成品见[版本页](versions.md)。SA0 R12已提供从公开R7输入重建R11/R12的独立入口，并核对成品SHA-256；不依赖作者个人目录。U5 R24a完整镜像源码入口仍未在本次补齐，旧R18脚本不会生成同哈希R24a；其他源码范围按下文说明。
 
 Python 3.11+；安装 `pip install -r requirements.txt`。原厂输入全部放在被 Git 忽略的 inputs/，仓库不自动下载原厂固件。
 
@@ -15,6 +15,26 @@ pwsh -File src/ble-r18/test.ps1 -Zig C:/tools/zig/zig.exe -Python python
 ```
 
 覆盖当前动作与未来动作、文字优先级、距离有效性、推荐车道、图标编号、兼容模式及清屏；不连接无线设备。
+
+## SA0 R12
+
+输入为本项目公开的[SA0 231002 R7 PAK](https://github.com/Ech35/CarPlay-Sinjet-HUD/releases/download/v0.2.0/mcu_HUDBASA0_231002_R7.pak)，不是原厂221019，也不是同日期恢复包。保存为`inputs/sa0-r7.pak`，SHA-256必须为`bb519e85707aa52cdfd3eb5846359b348f06031f406d1e08bcbb037be62649e9`。
+
+安装本页顶部requirements并准备**Zig 0.13.0**。在仓库根目录执行：
+
+```powershell
+python -B src/hud-sa0-r12/build.py --zig C:/tools/zig/zig.exe --verify
+```
+
+Linux/macOS将`--zig`换成自己的Zig路径，或设置环境变量`ZIG`。本次实际重建验证在Windows、干净Python环境完成，其他平台仍应自行运行同一校验。
+
+输出`dist/sa0-r12/mcu_HUDBASA0_231010_R12.pak`，SHA-256应为`d35a9f9c27a7af3118286dab0a78883f1b705aa27c5d0390a15a86d2658de9f6`。先重建的R11也必须与其固定哈希一致，随后才允许追加R12固定地址补丁。
+
+`--verify`执行实际打包Thumb指令的42组启停/菜单/配置场景，核对256个巡航数值、三主题3003个动态路线位置及PAK校验。CAN、时钟、堆和绘图设备边界为模拟，不连接车辆或HUD。所有中间文件和本机报告都写入被忽略的`dist/sa0-r12/`。
+
+[源码与逐文件说明](../src/hud-sa0-r12/README.md) · [源码ZIP](https://github.com/Ech35/CarPlay-Sinjet-HUD/releases/download/v0.3.0/SA0_R12_Source.zip) · [版本变化](../releases/hud-basa0-231010-r12.md)
+
+现有工具容器仍用于导航核心与FB0；SA0需要另提供Zig0.13.0，不能认为旧容器镜像已经包含此构建入口和编译器。
 
 ## FB0 专用固件
 
