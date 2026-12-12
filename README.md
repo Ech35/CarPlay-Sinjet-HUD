@@ -1,3 +1,5 @@
+> **2026-12-12：FB0 201014 R2 暂停刷入。** 已收到卡开机动画、熄火不自动折叠的反馈，并复现新增路线小车控件的非法指针访问。当前 PAK 和包含它的 ZIP 尚未修复。可连接的故障机可按[故障说明与恢复 R1 步骤](docs/fb0-r2-boot-issue.md)处理。其余型号不要混刷。
+
 <div align="center">
 
 # CarPlay → Sinjet HUD
@@ -14,7 +16,7 @@
 
 ## 当前下载合集
 
-**[打开Latest v0.4.0](https://github.com/Ech35/CarPlay-Sinjet-HUD/releases/latest)**：新增U6A R3＋FB0 R2，集中附带U5 R24a、SA0 R12、安卓刷写器、当前源码和中文说明。**FB0/U6A新增功能待实机验证。**
+**[打开Latest v0.4.0](https://github.com/Ech35/CarPlay-Sinjet-HUD/releases/latest)**：新增U6A R3＋FB0 R2，集中附带U5 R24a、SA0 R12、安卓刷写器、当前源码和中文说明。**FB0 R2 已发现启动缺陷，暂停刷入；U6A R3 新增显示仍待实机验证。**
 
 [U5 R24a + SA0 R12使用整包](https://github.com/Ech35/CarPlay-Sinjet-HUD/releases/download/v0.4.0/U5_R24a_SA0_R12_Usage.zip) · [完整源码与教程ZIP](https://github.com/Ech35/CarPlay-Sinjet-HUD/releases/download/v0.4.0/CarPlay-Sinjet-HUD-v0.4.0.zip)。R12新字号仍待实屏验收，旧版文件全部保留。
 
@@ -54,15 +56,15 @@ iPhone 用户可参考车友 [bylinxx/SinjetHUDTool](https://github.com/bylinxx/
 | :--- | :--- | :--- | :--- |
 | **路先行 U6A** | `ly8952` · `26052617.8952.1` | **[R3](docs/fb0-r2-u6a-r3.md)** | 新增显示离线通过、待实机；R2c已验证基线保留 |
 | **路先行 U5** | `ly2734` · `26051317.2734.2` | **R24a · 最新界面版** | 有实际运行日志，扩展显示配套 SA0 R7及后续 |
-| **信界 FB0** | `HUDBAFB0` | **[201014 R2](docs/fb0-r2-u6a-r3.md)** | 内部 `20201014`，底部三栏与路线进度待实机 |
+| **信界 FB0** | `HUDBAFB0` | **[201014 R2](docs/fb0-r2-u6a-r3.md)** | **暂停刷入：已报告启动卡住并复现绘制指针错误** |
 | **信界 SA0** | `HUDBASA0` | **[231010 R12](docs/sa0-r12.md)** | 内部 `20231010`；新字号离线通过、待实屏，R11启停已有反馈；R7保留 |
 | **[信界 CA0 · 车友外链](https://github.com/bylinxx/SinjetHUDTool/releases/tag/1.0)** | `HUDBACA0` | [固件与iOS刷写器](https://github.com/bylinxx/SinjetHUDTool/releases/tag/1.0) | **仅图标补充**；后续拓展需自行适配 |
 
-> 刷写前核对项目号、底包版本和HUD模块号。U5选R24a；SA0最新为R12，基础显示也可保留已兼容的R7；U6A新增显示选R3配FB0 R2，只需原有功能可保留R2c。CA0外部包不能当作SA0拓展包。
+> 刷写前核对项目号、底包版本和HUD模块号。U5选R24a；SA0最新为R12，基础显示也可保留已兼容的R7；FB0 R2暂停刷入；FB0保留R1时，请关闭底部文字、路线进度。U6A只需原有功能可保留R2c。CA0外部包不能当作SA0拓展包。
 
 [按型号下载可直接刷写的成品固件](docs/versions.md)，并对照[文件名与 SHA-256 清单](releases/manifest.json)。用于 HUD 适配的原厂底包见[信界 HUD 原厂固件存档](https://github.com/Ech35/CarPlay-Sinjet-HUD/releases/tag/sinjet-hud-stock-20261127)。
 
-## FB0 / U6A最新：底部三栏与路线进度
+## FB0 / U6A：FB0 R2 暂停刷入
 
 **[U6A R3 IMG](https://github.com/Ech35/CarPlay-Sinjet-HUD/releases/download/v0.4.0/8952_26052617.8952.1_HUD_R3.img)** · **[FB0 R2 PAK](https://github.com/Ech35/CarPlay-Sinjet-HUD/releases/download/v0.4.0/mcu_HUDBAFB0_201014_R2.pak)** · [配套使用包](https://github.com/Ech35/CarPlay-Sinjet-HUD/releases/download/v0.4.0/FB0_R2_U6A_R3_Usage.zip) · **[图文设置与测试](docs/fb0-r2-u6a-r3.md)**
 
