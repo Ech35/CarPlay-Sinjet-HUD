@@ -1,6 +1,6 @@
-> **2026-12-12：FB0 201014 R2 暂停刷入。** 已收到卡开机动画、熄火不自动折叠的反馈，并复现新增路线小车控件的非法指针访问。当前 PAK 和包含它的 ZIP 尚未修复。可连接的故障机可按[故障说明与恢复 R1 步骤](fb0-r2-boot-issue.md)处理。其余型号不要混刷。
+> **FB0 201014 R2 继续暂停刷入。** [201016 R2a 修复候选已公开](fb0-r2a.md)，补齐小车图片结构并默认隐藏新增控件；离线验证通过，实际开机、投影和熄火折叠仍待实机确认。
 
-# FB0 R2 + U6A R3：配套显示教程
+# FB0 R2a + U6A R3：配套显示教程
 
 **新增功能已离线验证，尚待实机确认。** U6A必须是路先行8952 / 26052617.8952.1，HUD必须是HUDBAFB0。SA0/U5继续用各自已有版本。
 
@@ -9,8 +9,8 @@
 | 文件 | 用在哪里 | 作用 |
 | :--- | :--- | :--- |
 | [U6A R3 IMG](https://github.com/Ech35/CarPlay-Sinjet-HUD/releases/download/v0.4.0/8952_26052617.8952.1_HUD_R3.img) | 路先行盒子刷写工具 | 顶部模式、底部三栏、路线进度与整理后的管理页 |
-| [FB0 201014 R2 PAK](https://github.com/Ech35/CarPlay-Sinjet-HUD/releases/download/v0.4.0/mcu_HUDBAFB0_201014_R2.pak) | HUD蓝牙刷写器 | 内部20201014；新增底部V2接收与路线条 |
-| [配套使用整包](https://github.com/Ech35/CarPlay-Sinjet-HUD/releases/download/v0.4.0/FB0_R2_U6A_R3_Usage.zip) | 解压阅读 | 两份固件、中文步骤、预览、校验及按需使用的恢复R1备用包 |
+| [FB0 201016 R2a PAK](https://github.com/Ech35/CarPlay-Sinjet-HUD/releases/download/v0.4.1/mcu_HUDBAFB0_201016_R2a.pak) | HUD蓝牙刷写器 | 内部20201016；启动故障修复候选，仍待实机 |
+| [FB0修复与回退下载](https://github.com/Ech35/CarPlay-Sinjet-HUD/releases/tag/v0.4.1) | 按需要选PAK | R2a候选、201015/201017恢复R1功能包及源码 |
 
 1. 先核对两个模块号，记录原有版本。停车并保持稳定供电。
 2. 用[安卓HUD刷写器](hud-flasher.md)导入FB0 PAK，按“传输→文件就绪→确认安装→重连核对版本”完成；iPhone可按同页说明使用车友工具。
@@ -64,6 +64,6 @@ FB0三栏只在蓝牙导航页出现，进入设置页不显示。原厂胎压�
 
 U6A可按原有刷写方式回到[公开R2c](https://github.com/Ech35/CarPlay-Sinjet-HUD/releases/download/v0.3.0/8952_26052617.8952.1_HUD_R2c.img)。
 
-使用包的`recovery/`内有201015恢复R1功能PAK，仅用于仍可正常连接的FB0。它恢复201013 R1的功能，内部版本抬到20201015以便回刷；不是原厂包，也不是Bootloader救砖包。使用后下一份升级PAK需有更高内部版本。
+HUD当前为201014 R2、想恢复R1功能，使用[201015恢复包](https://github.com/Ech35/CarPlay-Sinjet-HUD/releases/download/v0.4.1/mcu_HUDBAFB0_201015_restore_R1.pak)；已装201016 R2a再恢复R1功能，使用[201017恢复包](https://github.com/Ech35/CarPlay-Sinjet-HUD/releases/download/v0.4.1/mcu_HUDBAFB0_201017_restore_R1.pak)。它们只提高内部日期、保持R1功能，不是原厂或Bootloader救砖包。回R1功能后关闭底部文字和路线进度；具体见[修复与回退教程](fb0-r2a.md)。
 
-[当前下载与型号](versions.md) · [构建FB0 R2](../src/hud-bafb0-r2/README.md) · [构建U6A R3](../src/u6a-8952-r3/README.md) · [验证范围](validation.md)
+[当前下载与型号](versions.md) · [构建FB0 R2a](../src/hud-bafb0-r2a/README.md) · [构建U6A R3](../src/u6a-8952-r3/README.md) · [验证范围](validation.md)

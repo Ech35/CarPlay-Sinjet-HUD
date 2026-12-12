@@ -36,15 +36,17 @@ Linux/macOS将`--zig`换成自己的Zig路径，或设置环境变量`ZIG`。本
 
 现有工具容器仍用于导航核心与FB0；SA0需要另提供Zig0.13.0，不能认为旧容器镜像已经包含此构建入口和编译器。
 
-## FB0 R2 / U6A R3
+## FB0 R2a / U6A R3
 
-新增[FB0 R2构建入口](../src/hud-bafb0-r2/README.md)和[U6A R3构建入口](../src/u6a-8952-r3/README.md)，分别以公开R1 PAK、原字节R2c IMG为输入。已在公开目录重建并核对与交付包相同的SHA-256；不依赖作者桌面、缓存或私有抓包。
+当前使用[FB0 R2a修复候选构建入口](../src/hud-bafb0-r2a/README.md)和[U6A R3构建入口](../src/u6a-8952-r3/README.md)，分别以公开R1 PAK、原字节R2c IMG为输入。已在公开目录重建并核对与交付包相同的SHA-256；不依赖作者桌面、缓存或私有抓包。
 
 ```powershell
-python src/hud-bafb0-r2/build.py --zig C:/tools/zig/zig.exe
-python src/hud-bafb0-r2/verify.py
+python src/hud-bafb0-r2a/build.py --zig C:/tools/zig/zig.exe
+python src/hud-bafb0-r2a/verify.py
 python src/u6a-8952-r3/build.py --zig C:/tools/zig/zig.exe --sqfstar C:/tools/squashfs/sqfstar.exe --test
 ```
+
+旧201014 R2有已复现的图片节点越界，暂停刷入；201016 R2a的实际开机/折叠仍待确认。补充执行原厂整页绘制回归的方法见[R2a源码说明](../src/hud-bafb0-r2a/README.md)，源码ZIP中已附负向夹具。
 
 R3保留R2c原厂/iAP2补丁字节，只构建新worker、诊断和页面；没有把旧R2c重新链接版冒充交付基线。新增功能仍待实机。
 
