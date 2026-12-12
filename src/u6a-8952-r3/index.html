@@ -1,0 +1,1385 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+	<meta http-equiv="pragma" content="no-cache">
+	<meta http-equiv="Cache-Control" content="no-cache, must-revalidate">
+	<meta http-equiv="expires" content="0">
+	<title>无线 CarPlay 后台设置</title><meta name="color-scheme" content="dark">
+	<link rel="stylesheet" href="/css/weui.min.css">
+	<script src="/js/weui.min.js"></script>
+	<script src="/js/cpbox.js"></script>
+	<style>
+		.title { margin-top: .77em; margin-bottom: .3em; padding-left: 15px; padding-right:
+		15px; background: #ddd; font-size: 1.6rem; } 
+		#txt11 { font-size: 1.2rem; color: #999999 } 
+		input::-webkit-input-placeholder {color: #ccc; } 
+		input::input-placeholder { color: #ccc; }
+		textarea::-webkit-input-placeholder { color: #ccc; }
+		textarea::input-placeholder { color: #ccc; }
+		.hide {display: none;}
+	
+.u6-field {display:block;padding:14px 13px;color:var(--muted);font-size:12px}
+.u6-field span {display:block;margin-bottom:8px}
+.u6-select {display:block;width:100%;max-width:100%;min-height:44px;box-sizing:border-box;
+  border:1px solid var(--line);border-radius:10px;background:var(--raised);color:var(--ink);padding:9px;font:inherit;font-size:13px}
+.u6-line {border-top:1px solid var(--line);padding:14px 13px}
+.u6-line .u6-hint {margin:0}
+.u6-hud-head {display:flex;justify-content:space-between;align-items:center;gap:10px;padding:14px 13px}
+.u6-diagnostics small {color:var(--muted);font-size:12px;line-height:1.5}
+.u6-diagnostics input:disabled {opacity:.5}
+.u6-card [data-error="true"] {color:#ffb9af}
+.u6-setting-icon {width:20px;height:20px;flex:none;margin-right:12px;color:var(--accent,#84d6b8)}
+.u6-setting-copy {display:flex;align-items:center;gap:0;min-width:0}
+.u6-setting-copy > span {min-width:0}
+.u6-compact {padding:15px 13px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.u6-card .u6-line:first-child {border-top:0}
+.u6-card + .u6-card {margin-top:14px}
+.u6-detail > summary {cursor:pointer;padding:16px 13px;color:var(--ink);font-size:14px;font-weight:600;list-style-position:inside}
+.u6-detail > summary:focus-visible {outline:2px solid var(--accent);outline-offset:-3px;border-radius:12px}
+.u6-field .u6-setting-copy {display:flex}
+.u6-note {font-size:12px;color:var(--muted);margin:8px 0 0;line-height:1.6}
+.u6-live {font-size:12px;color:var(--muted);padding:0 13px 14px;overflow-wrap:anywhere}
+.u6-trip-preview {display:flex;justify-content:space-between;gap:8px;font-variant-numeric:tabular-nums}
+.u6-progress-track {height:5px;margin-top:10px;background:#1c2d28;border-radius:4px;overflow:hidden}
+.u6-progress-track span {display:block;height:100%;width:0;background:#5386f6}
+</style>
+<style>*[hidden] {display:none!important}
+html,body {margin:0;background:#0d1715;color:#edf5f1;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei",sans-serif}
+#u6-stage {
+    --ink:#edf4f1;--muted:#a1b8af;--green:#9ee6c6;--line:#29423a;
+    --panel:#15231f;--raised:#1c332a;--base:#101b18;
+    max-width:460px;margin:10px auto;box-sizing:border-box;padding:18px 15px 10px;
+    background:var(--base);border:1px solid var(--line);border-radius:22px;
+}
+#u6-stage * {box-sizing:border-box}
+.u6-eyebrow {color:var(--muted);font-size:12px;text-align:right;margin-bottom:7px}
+.u6-header h1 {font-size:clamp(20px,6vw,28px);line-height:1.26;margin:0 0 16px;letter-spacing:-.025em}
+.u6-device {display:flex;align-items:center;gap:11px;border:1px solid #2b4a3e;background:#163027;border-radius:15px;padding:12px}
+.u6-glyph {flex:0 0 38px;height:38px;display:grid;place-items:center;color:var(--green);background:#214537;border-radius:11px}
+.u6-glyph svg {width:23px;height:23px}
+.u6-device-text {flex:1;min-width:0}
+.u6-device-text strong,.u6-device-text small {display:block;overflow-wrap:anywhere}
+.u6-device-text small,.u6-diagnostics small {font-size:12px;color:var(--muted)}
+.u6-chip {font-size:11px;color:var(--green);background:#204235;padding:4px 7px;border-radius:999px;white-space:nowrap}
+.u6-chip[data-state="error"] {color:#ffb9b0;background:#482d27}
+.u6-tabs {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;padding:4px;border:1px solid var(--line);background:#12201b;border-radius:13px;margin:14px 0}
+.u6-tabs button {border:0;min-height:42px;border-radius:9px;background:none;color:var(--muted);font:inherit;font-size:13px;font-weight:600}
+.u6-tabs button[aria-pressed="true"] {background:#204136;color:var(--green)}
+#u6-stage h2,#u6-stage .title {font-size:14px;line-height:1.5;background:none;color:var(--muted);font-weight:600;padding:0;margin:18px 3px 9px}
+#u6-stage .weui-cell {background:var(--panel);color:var(--ink);padding:11px 12px;min-height:47px;border-inline:1px solid var(--line)}
+#u6-stage .weui-cell:before {border-color:var(--line);right:12px;transform:none}
+#u6-stage .weui-cell__ft {color:var(--green);margin-left:10px;overflow-wrap:anywhere}
+#u6-stage .title + .weui-cell {border-top:1px solid var(--line);border-radius:12px 12px 0 0}
+#u6-stage .cells > .weui-cell:last-child {border-bottom:1px solid var(--line);border-radius:0 0 12px 12px}
+#u6-stage .weui-panel {padding:8px 0;margin:0;color:var(--muted);background:transparent}
+#u6-stage .weui-panel:before,#u6-stage .weui-panel:after {display:none}
+#u6-stage .weui-loadmore {margin:12px 0 15px;width:auto;text-align:left}
+#u6-stage #txt11 {color:var(--muted);font-size:13px}
+#u6-stage .weui-btn {background:var(--raised);color:var(--green);font-size:14px;border-radius:10px}
+.u6-card {background:var(--panel);border:1px solid var(--line);border-radius:14px;margin-bottom:14px}
+.u6-nav-card {padding:13px}
+.u6-diagnostics {padding:13px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.u6-diagnostics small {display:block;margin-top:3px}
+.u6-diagnostics input {appearance:none;flex:0 0 43px;height:25px;border-radius:999px;background:#32453d;position:relative}
+.u6-diagnostics input::before {content:"";position:absolute;width:19px;height:19px;border-radius:100%;background:#e1ece6;top:3px;left:3px}
+.u6-diagnostics input:checked {background:#388767}
+.u6-diagnostics input:checked::before {left:21px}
+.u6-hint {color:var(--muted);font-size:12px;line-height:1.6;margin:9px 12px 11px;overflow-wrap:anywhere}
+.u6-nav-card .u6-hint {margin-left:0;margin-right:0}
+.u6-actions {border-top:1px solid var(--line);padding:12px;display:flex;gap:8px;flex-wrap:wrap}
+.u6-button {background:var(--raised);color:var(--ink);border:1px solid var(--line);border-radius:10px;
+    min-height:44px;padding:9px 12px;font:inherit;font-size:13px;font-weight:600;display:inline-flex;align-items:center}
+.u6-button:disabled {opacity:.55}
+.u6-button[aria-pressed="true"] {color:var(--green);border-color:#388767}
+.u6-test-controls {display:flex;flex-wrap:wrap;gap:8px;padding:0 13px 13px}
+.u6-test-card > p {margin:8px 13px 12px}
+.u6-danger {color:#ffb9af}
+.u6-card details {border-top:1px solid var(--line);padding:12px}
+.u6-card details summary {cursor:pointer;color:var(--ink)}
+.u6-card pre {color:#c4d9d1;white-space:pre-wrap;overflow-wrap:anywhere;max-height:310px;overflow:auto;margin-top:12px;font-size:11px}
+.u6-counts {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:1px solid var(--line);border-radius:10px;overflow:hidden;margin:13px 0}
+.u6-counts div {min-width:0;text-align:center;padding:9px 0}
+.u6-counts div+div {border-left:1px solid var(--line)}
+.u6-counts strong,.u6-counts span {display:block;overflow-wrap:anywhere}
+.u6-counts strong {color:var(--green);font-size:19px}
+.u6-counts span {color:var(--muted);font-size:12px}
+#u6-stage footer {text-align:center;color:var(--muted);font-size:11px;border-top:1px solid var(--line);padding:11px 0 2px;margin-top:18px}
+@media(max-width:490px) {#u6-stage{margin:9px;max-width:none}}
+</style>
+</head>
+<body ontouchstart>
+<div class="container" id="container"></div>
+<script type="text/html" id="tpl_home">
+<main id="u6-stage" class="page">
+<header class="u6-header">
+  <div class="u6-eyebrow">本地管理</div>
+  <h1>无线 CarPlay 后台设置</h1>
+  <div class="u6-device">
+    <span class="u6-glyph" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 8a15 15 0 0 1 18 0M6 12a10 10 0 0 1 12 0M9 16a5 5 0 0 1 6 0"/><circle cx="12" cy="20" r=".7"/></svg></span>
+    <div class="u6-device-text"><strong id="u6-name">正在读取设备</strong><small id="u6-version">正在读取版本</small></div>
+    <span class="u6-chip" id="u6-connection" role="status">盒子在线</span>
+  </div>
+</header>
+<nav class="u6-tabs" aria-label="管理栏目">
+  <button type="button" data-u6-tab="settings" aria-pressed="true">常用设置</button>
+  <button type="button" data-u6-tab="nav" aria-pressed="false">HUD 桥接</button>
+  <button type="button" data-u6-tab="maintenance" aria-pressed="false">维护</button>
+</nav>
+<section data-u6-pane="settings"><div class="cells">
+		<div class="title" id="txt0"></div>
+		<div class="weui-cell">
+			<div class="weui-cell__bd"><p id="txt1"></p></div>
+			<div class="weui-cell__ft" id="fw_no"></div>
+		</div>
+		<div class="weui-cell">
+			<div class="weui-cell__bd"><p id="txt21"></p></div>
+			<div class="weui-cell__ft" id="time"></div>
+		</div>
+	</div>
+	<div class="cells">
+		<div class="title" id="txt2"></div>
+		<a class="weui-cell weui-cell_access" id="div_mod" href="javascript:onSelModel();">
+			<div class="weui-cell__bd"><p id="txt3"></p></div>
+			<div class="weui-cell__ft" id="model"></div>
+		</a>
+		<a class="weui-cell weui-cell_access" id="div_rst" href="javascript:onRst();">
+			<div class="weui-cell__bd"><p id="txt19"></p></div>
+			<div class="weui-cell__ft" id="rst"></div>
+		</a>
+		<a class="weui-cell weui-cell_access" id="div_wif" href="javascript:onWiFi();">
+			<div class="weui-cell__bd"><p>WiFi AP</p></div>
+			<div class="weui-cell__ft" id="wifi"></div>
+		</a>
+		<a class="weui-cell weui-cell_access" id="ly1301" href="javascript:onSelFunction();">
+			<div class="weui-cell__bd"><p>功能切换</p></div>
+			<div class="weui-cell__ft" id="func"></div>
+		</a>
+		<a class="weui-cell weui-cell_access" id="div_mic" href="javascript:" onclick="onSelVals(this,lb3)">
+			<div class="weui-cell__bd"><p>录音方式</p></div>
+			<div class="weui-cell__ft" id="mic">默认</div>
+		</a>
+		<a class="weui-cell weui-cell_access" id="div_mouse" href="javascript:onSelMouse();">
+			<div class="weui-cell__bd"><p>鼠标模式</p></div>
+			<div class="weui-cell__ft" id="mouse">默认</div>
+		</a>
+		<a class="weui-cell weui-cell_access" id="div_vid" href="javascript:" onclick="onSelVals(this,lb2)">
+			<div class="weui-cell__bd"><p id="txt17"></p></div>
+			<div class="weui-cell__ft" id="vid">Default</div>
+		</a>
+		<a class="weui-cell weui-cell_access" id="div_aud" href="javascript:" onclick="onSelVals(this,lb4)">
+			<div class="weui-cell__bd"><p id="txt18"></p></div>
+			<div class="weui-cell__ft" id="aud">Default</div>
+		</a>
+		<a class="weui-cell weui-cell_access" id="div_icon" href="javascript:onSelIcon();">
+			<div class="weui-cell__bd"><p>车标选择</p></div>
+			<div class="weui-cell__ft" id="icon">HOME</div>
+		</a>
+		<a class="weui-cell weui-cell_access" id="div_delay" href="javascript:" onclick="onSelVals(this,lb3)">
+			<div class="weui-cell__bd"><p id="txt20"></p></div>
+			<div class="weui-cell__ft" id="delay"></div>
+		</a>
+		<a class="weui-cell weui-cell_access" id="div_gps" href="javascript:" onclick="onSelVals(this,lb2)">
+			<div class="weui-cell__bd"><p>GPS</p></div>
+			<div class="weui-cell__ft" id="gps"></div>
+		</a>
+        <a class="weui-cell weui-cell_access" id="div_res" href="javascript:onSelRes();">
+			<div class="weui-cell__bd"><p>分辨率</p></div>
+			<div class="weui-cell__ft" id="res"></div>
+		</a>
+		<a class="weui-cell weui-cell_access" id="div_hi" href="javascript:" onclick="onSelVals(this,lb2)">
+			<div class="weui-cell__bd"><p>HiCar布局</p></div>
+			<div class="weui-cell__ft" id="hicar">默认</div>
+		</a>
+		<a class="weui-cell weui-cell_access" id="div_led" href="javascript:" onclick="onSelVals(this,lb2)">
+			<div class="weui-cell__bd"><p>LED</p></div>
+			<div class="weui-cell__ft" id="led"></div>
+		</a>
+		<a class="weui-cell weui-cell_access" id="div_led2" href="javascript:" onclick="onSelVals(this,ledlb,'led')">
+			<div class="weui-cell__bd"><p>LED</p></div>
+			<div class="weui-cell__ft" id="led2"></div>
+		</a>
+		<a class="weui-cell weui-cell_access" id="div_dis" href="javascript:" onclick="onSelVals(this,lb2)">
+			<div class="weui-cell__bd"><p>自适应模式</p></div>
+			<div class="weui-cell__ft" id="display"></div>
+		</a>
+		<a class="weui-cell weui-cell_access" id="div_aa" href="javascript:onSelAA();">
+			<div class="weui-cell__bd"><p id="aav"></p></div>
+			<div class="weui-cell__ft" id="aa"></div>
+		</a>
+	</div>
+</section>
+<aside hidden><div class="cells">
+        <div class="title" id="txt4"></div>
+		<div class="weui-cell">
+			<div class="weui-cell__hd"><label class="weui-label" id="txt5"></label></div>
+			<div class="weui-cell__bd"><input class="weui-input" type="text" id="txt_brand"></div>
+		</div>
+		<div class="weui-cell">
+			<div class="weui-cell__hd"><label class="weui-label" id="txt6"></label></div>
+			<div class="weui-cell__bd"><input class="weui-input" type="text" id="txt_model"></div>
+		</div>
+		<div class="weui-cell">
+			<div class="weui-cell__hd"><label class="weui-label" id="txt7"></label></div>
+			<div class="weui-cell__bd"><input class="weui-input" type="text" id="txt_year"></div>
+		</div>
+		<div class="weui-cell log7">
+			<div class="weui-cell__hd"><label class="weui-label" id="txt14"></label></div>
+			<div class="weui-cell__bd"><input class="weui-input" type="text" id="txt_hu"></div>
+		</div>
+		<div class="weui-cell log7">
+			<div class="weui-cell__hd"><label class="weui-label" id="txt15"></label></div>
+			<div class="weui-cell__bd"><input class="weui-input" type="text" id="txt_hut"></div>
+		</div>
+		<div class="weui-cell log7">
+			<div class="weui-cell__hd"><label class="weui-label" id="txt16"></label></div>
+			<div class="weui-cell__bd"><input class="weui-input" type="text" id="txt_email"></div>
+		</div>
+		<div class="weui-cells__title" style="color: #111;"><label id="txt8"></label><label>:</label></div>
+		<div class="weui-cells weui-cells_form">
+			<div class="weui-cell">
+				<div class="weui-cell__bd">
+					<textarea class="weui-textarea" rows="5" id="txt_desc"></textarea>
+				</div>
+			</div>
+		</div>
+		<a href="javascript:onCommit();" class="weui-btn weui-btn_primary" id="txt9"></a>
+	</div>
+</aside>
+<section data-u6-pane="nav" hidden>
+  <h2>导航转发</h2>
+  <div class="u6-card">
+    <label class="u6-diagnostics"><span class="u6-setting-copy"><svg class="u6-setting-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6h8a4 4 0 0 1 0 8H8M11 3 8 6l3 3M13 11l3 3-3 3"/></svg><span><strong>自动转发导航</strong><small>连接已保存的 HUD，转发导航；关闭网页后继续运行</small></span></span>
+      <input id="hud-relay" type="checkbox" role="switch" aria-label="自动转发导航" disabled></label>
+    <div class="u6-line"><p class="u6-hint" id="hud-relay-result" role="status">正在读取转发状态</p></div>
+  </div>
+  <h2>HUD 连接</h2>
+  <div class="u6-card">
+    <div class="u6-hud-head"><strong id="hud-selected">选择设备后连接</strong><span id="hud-state" class="u6-chip">未连接</span></div>
+    <div class="u6-actions"><button id="hud-scan" type="button" class="u6-button" disabled>搜索 HUD</button>
+      <button id="hud-disconnect" type="button" class="u6-button u6-danger" disabled>断开 / 取消</button></div>
+    <label class="u6-field" for="hud-device"><span>HUD 设备</span><select id="hud-device" class="u6-select" disabled><option value="">搜索后选择 HUD</option></select></label>
+    <div class="u6-actions"><button id="hud-connect" type="button" class="u6-button" disabled>连接 HUD</button></div>
+    <div class="u6-line"><p class="u6-hint" id="hud-result" role="status"></p></div>
+    <div class="u6-line"><p class="u6-hint" id="hud-message" role="status"></p></div>
+  </div>
+  <h2>显示内容</h2>
+  <div class="u6-card">
+    <label class="u6-field" for="hud-text-mode"><span class="u6-setting-copy"><svg class="u6-setting-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16M12 5v15M8 20h8"/></svg><span><strong>顶部文字</strong></span></span>
+      <select id="hud-text-mode" class="u6-select" disabled>
+        <option value="0">智能优先 · 动作 → 前方道路 → 当前道路</option>
+        <option value="1">动作描述</option><option value="2">当前道路</option><option value="3">前方道路</option>
+        <option value="4">剩余里程</option><option value="5">剩余时间 + 到达时刻</option>
+      </select><p class="u6-note">缺少所选数据时自动使用智能文字。</p></label>
+    <div class="u6-live" id="hud-text-live" role="status">等待导航文字</div>
+    <label class="u6-diagnostics u6-line"><span class="u6-setting-copy"><svg class="u6-setting-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 20v-8a5 5 0 0 1 5-5h9M14 2l5 5-5 5"/></svg><span><strong>完整转向图标</strong><small>需 HUD 补齐图标资源，默认关闭</small></span></span>
+      <input id="hud-icons" type="checkbox" role="switch" aria-label="完整转向图标" disabled></label>
+    <label class="u6-diagnostics u6-line"><span class="u6-setting-copy"><svg class="u6-setting-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M3 14h18M9 14v6M15 14v6"/></svg><span><strong>底部文字栏</strong><small>时间 · 到达 · 里程；需 HUD 扩展文字通道，默认关闭</small></span></span>
+      <input id="hud-bottom" type="checkbox" role="switch" aria-label="底部文字栏" disabled></label>
+    <div class="u6-live u6-trip-preview" id="hud-bottom-live" hidden><span id="hud-bottom-duration">—</span><span id="hud-bottom-arrival">—</span><span id="hud-bottom-distance">—</span></div>
+    <label class="u6-diagnostics u6-line"><span class="u6-setting-copy"><svg class="u6-setting-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 20V6a3 3 0 0 1 6 0v12a3 3 0 0 0 6 0V4M2 17l3 3 3-3M14 7l3-3 3 3"/></svg><span><strong>路线进度</strong><small>已走灰色、剩余蓝色；需 HUD 扩展进度通道，默认关闭</small></span></span>
+      <input id="hud-progress" type="checkbox" role="switch" aria-label="路线进度" disabled></label>
+    <div class="u6-live" id="hud-progress-live" hidden><span id="hud-progress-label">等待路线距离</span><div class="u6-progress-track"><span id="hud-progress-fill"></span></div></div>
+  </div>
+  <h2>检查与测试</h2>
+  <details class="u6-card u6-detail" id="hud-tests">
+    <summary>显示测试</summary>
+    <p class="u6-hint">停车时关闭自动转发并连接 HUD，测试约 3 秒后清屏。</p>
+    <label class="u6-field" for="hud-test-kind"><span>测试项目</span><select id="hud-test-kind" class="u6-select" disabled>
+      <option value="turn">左转 100 米</option><option value="lanes">六车道显示</option><option value="icons">新增转向图标</option>
+      <option value="progress">路线进度</option><option value="bottom">底部三栏</option><option value="bottom_generic">底部通用文字示意</option></select></label>
+    <label class="u6-field" id="hud-test-icon-field" for="hud-test-icon" hidden><span>转向图标</span>
+      <select id="hud-test-icon" class="u6-select" disabled>
+<optgroup label="转向与路线">
+<option value="40">40 · 沿路行驶</option>
+<option value="41">41 · 高速左侧出口</option>
+<option value="42">42 · 高速右侧出口</option>
+<option value="43">43 · 从左侧匝道汇入</option>
+<option value="44">44 · 从右侧匝道汇入</option>
+<option value="45">45 · 保持靠左</option>
+<option value="46">46 · 保持靠右</option>
+<option value="47">47 · 道路尽头左转</option>
+<option value="48">48 · 道路尽头右转</option>
+<option value="49">49 · 起步／前往路线</option>
+<option value="50">50 · 目的地在左侧</option>
+<option value="51">51 · 目的地在右侧</option>
+<option value="52">52 · 切换高速</option>
+<option value="53">53 · 向左切换高速</option>
+<option value="54">54 · 向右切换高速</option>
+<option value="55">55 · 右掉头</option>
+<option value="56">56 · 驶入轮渡</option>
+<option value="57">57 · 驶离轮渡</option>
+<option value="58">58 · 更换轮渡</option>
+</optgroup>
+<optgroup label="环岛方向">
+<option value="59">59 · 驶出环岛向左（靠右通行）</option>
+<option value="60">60 · 驶出环岛向右（靠右通行）</option>
+<option value="61">61 · 驶入环岛（靠左通行）</option>
+<option value="62">62 · 驶出环岛向左（靠左通行）</option>
+<option value="63">63 · 驶出环岛向前（靠左通行）</option>
+<option value="64">64 · 驶出环岛向右（靠左通行）</option>
+<option value="65">65 · 环岛掉头（靠右通行）</option>
+<option value="66">66 · 环岛掉头（靠左通行）</option>
+</optgroup>
+<optgroup label="环岛出口编号">
+<option value="67">67 · 环岛第 1 出口</option>
+<option value="68">68 · 环岛第 2 出口</option>
+<option value="69">69 · 环岛第 3 出口</option>
+<option value="70">70 · 环岛第 4 出口</option>
+<option value="71">71 · 环岛第 5 出口</option>
+<option value="72">72 · 环岛第 6 出口</option>
+<option value="73">73 · 环岛第 7 出口</option>
+<option value="74">74 · 环岛第 8 出口</option>
+<option value="75">75 · 环岛第 9 出口</option>
+<option value="76">76 · 环岛第 10 出口</option>
+<option value="77">77 · 环岛第 11 出口</option>
+<option value="78">78 · 环岛第 12 出口</option>
+<option value="79">79 · 环岛第 13 出口</option>
+<option value="80">80 · 环岛第 14 出口</option>
+<option value="81">81 · 环岛第 15 出口</option>
+<option value="82">82 · 环岛第 16 出口</option>
+<option value="83">83 · 环岛第 17 出口</option>
+<option value="84">84 · 环岛第 18 出口</option>
+<option value="85">85 · 环岛第 19 出口</option>
+</optgroup>
+</select></label>
+    <p class="u6-hint" id="hud-test-preview">显示左转和 100 米距离。</p>
+    <div class="u6-actions"><button id="hud-test" type="button" class="u6-button" disabled>发送显示测试</button></div>
+    <div class="u6-line"><p class="u6-hint" id="hud-test-result" role="status"></p></div>
+  </details>
+  <details class="u6-card u6-detail u6-nav-card">
+  <summary>CarPlay 路引状态</summary>
+  <div class="u6-line">
+    <strong id="u6-phase">正在读取会话</strong>
+    <p class="u6-hint" id="u6-transport">认证完成后自动订阅导航。</p>
+    <div class="u6-counts">
+      <div><strong id="u6-route">0</strong><span>路线更新</span></div>
+      <div><strong id="u6-turn">0</strong><span>转向动作</span></div>
+      <div><strong id="u6-lane">0</strong><span>车道引导</span></div>
+    </div>
+    <p class="u6-hint" id="u6-handshake">本次开机累计</p>
+  </div>
+</details>
+</section>
+<section data-u6-pane="maintenance" hidden>
+  <h2>诊断与日志</h2>
+  <div class="u6-card">
+    <label class="u6-diagnostics"><span class="u6-setting-copy"><svg class="u6-setting-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5c-3-2-6-2-9-1v15c3-1 6-1 9 1 3-2 6-2 9-1V4c-3-1-6-1-9 1v15"/></svg><span><strong>诊断日志</strong><small>记录导航回包、HUD 转发和蓝牙断链 · 开机默认开启</small></span></span>
+      <input id="u6-log-switch" type="checkbox" role="switch" aria-label="诊断日志" disabled>
+    </label>
+    <p class="u6-hint" id="u6-log-status" role="status">正在读取日志状态</p>
+    <div class="u6-actions"><a class="u6-button" href="/cgi-bin/u6diag.cgi?action=download" download="u6a-8952-r3-log.txt">导出诊断日志</a>
+      <button type="button" id="u6-clear" class="u6-button u6-danger" disabled>清空日志</button>
+    </div>
+    <details id="u6-preview"><summary><svg class="u6-setting-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg>查看诊断快照</summary><pre id="u6-log-text">正在读取</pre></details>
+  </div>
+</section>
+<footer>U6A · HUD 导航实时导航 R3</footer>
+</main>
+</script>
+<script>
+	var mData = { model: {}, icon: {}};
+	var ledlb = ['开启', '关闭'];
+	var lb2 = ['Default', 'Mode 1'];
+	var lb3 = ['Default', 'Mode 1', 'Mode 2'];
+	var lb4 = ['Default', 'Mode 1', 'Mode 2', 'Mode 3'];
+	window.onload = my_onload;
+
+	function getLed_1_Options(appver) {
+		if (appver === '2807') {
+			return lb3;
+		}
+		return lb2;
+	}
+
+	function si(i,n) {
+		var d = document.getElementById(i);
+		if (d) d.innerHTML = n;
+	}
+
+	function hd(n,v,a,h) {
+		var d = document.getElementById(n);
+		if (d) {
+			for (var i of a.split(',')) { 
+				var r = i.split('-');
+				if (r.length == 2) {
+					if (v > r[0] && v < r[1]) {
+						h = !h;
+						break;
+					}
+				} else if (i == v) {
+					h = !h;
+					break;
+				} else if (i[0] == '!' && i.slice(1) == v) {
+					break;
+				}
+			}
+			if (h) d.className = 'hide';
+		}
+	}
+
+	function hp(i) {
+		var d = document.getElementById(i);
+		if (d) d.parentElement.className = 'hide';
+	}
+
+	function hdaud(v) {
+		var a = '1284,1502,1334,1301,1335,1501,1344,1345,1119,1260,1263,1348,1350,1510,1511,1517,1518,1533,1534,1535,1537,1538,1539,1543,'+
+				'2344,2345,2348,2539,2517,1503,2562,3301,3303,2726,3304,3302,3309,3310,9102,9103,9104,9105,9151,9152,9154,9155,8952,3348,'+
+				'3372,3380,3381,3384,2934,2935,10001,10002,10103,10105,9109,10107,10108,10301,9101,10106,9110,10303';
+		var d = document.getElementById('div_aud');
+		if (d) {
+			for (var i of a.split(',')) { 
+				if (i == v) {
+					return;
+				}
+			}
+			if ((v > '2600' && v < '2660') || (v > '2700' && v < '2760') || (v > '2800' && v < '2870') || (v > '2879' && v < '2900' && v != '2885')){
+				return;
+			}
+			else if(v > '2943' && v < '2999') {
+				return;
+			}
+			else if((v > '3000' && v < '3041') || (v > '3070' && v < '3100')) {
+				return;
+			}
+			else if((v > '3400' && v < '3500')) {
+				return;
+			}
+			else if((v > '8700' && v < '8761')) {
+				return;
+			}
+			else if((v > '8800' && v < '8950')) {
+				return;
+			}
+			else if (v > '10199' && v < '10300') {
+				return;
+			}
+			d.style.display = 'none';
+		}
+	}
+
+	function hdwif(v) {
+		var a = '1501,1512,1506,1533,1534,1535,1536,1537,1538,1503,2562,2934,2935,3372,3380,3381,3384';
+		var d = document.getElementById('div_wif');
+		if (d) {
+			for (var i of a.split(',')) { 
+				if (i == v) {
+					return;
+				}
+			}
+			
+			if (v > '2600' && v < '2858') {
+				return;
+			}
+			else if(v > '2943' && v < '2999') {
+				return;
+			}
+			else if(v > '3200' && v < '3300') {
+				return;
+			}
+			else if(v > '3000' && v < '3100') {
+				return;
+			}
+			else if(v > '3339' && v < '3370') {
+				return;
+			}
+			else if((v > '8700' && v < '8950')) {
+				return;
+			}
+			else if (v > '9000' && v < '9100') {
+				return;
+			}
+			else if (v > '10199' && v < '10300') {
+				return;
+			}
+			d.style.display = 'none';
+		}
+	}
+	
+	function hdmic(v) {
+		var a = '1332,1333,1302,1343,1349,1520,2343,2859,2860,2871,2873,2862,2867,2868,3302,3304,3305,3310,8951,8952,9103,9105,2858,2887,2888,9152,9154,9109,9110';
+		var d = document.getElementById('div_mic');
+		if (d) {
+			for (var i of a.split(',')) { 
+				if (i == v) {
+					return;
+				}
+			}
+			if (v > '2650' && v < '2660') {
+				return;
+			}
+			d.style.display = 'none';
+		}
+	}
+
+	function hdvid(v) {
+		var a = '1284,1502,1333,1301,1335,1343,1332,1119,1349,1350,1520,2343,2860,2862,2861,2866,3301,3302,2865,'+
+				'3303,3304,2869,2867,2859,3305,2726,3309,3310,9102,9103,9104,9105,9151,9155,8952,2858,10001,10002,9109,9101';
+
+		var d = document.getElementById('div_vid');
+		if (d) {
+			for (var i of a.split(',')) { 
+				if (i == v) {
+					return;
+				}
+			}
+			if ((v > '2650' && v < '2660') || (v > '2879' && v < '2900' && v != '2885' && v != '2887')) {
+				return;
+			} 
+			d.style.display = 'none';
+		}
+	}
+	
+	function hdconn(v) {
+		var a = '1333,1343,1332,1349,1520,2343,2860,2862,3302,3304,2867,2859,3305,3310,8952,9103,9105,2858,9152,9109';
+		var d = document.getElementById('div_conn');
+		if (d) {
+			for (var i of a.split(',')) { 
+				if (i == v) {
+					return;
+				}
+			}
+			if (v > '2650' && v < '2660') {
+				return;
+			}
+			d.style.display = 'none';
+		}
+	}
+
+	function hdgps(v) {
+		var a = '1333,1501,1344';
+		var d = document.getElementById('div_gps');
+		if (d) {
+			for (var i of a.split(',')) { 
+				if (i == v) {
+					return;
+				}
+			}
+			
+			if(v == '2705')
+			{
+				d.style.display = 'none';
+			}
+			
+			if (v == '1533' || v == '1537' || v == '2562') 
+			{
+				return;
+			}
+			else if (v > '2700' && v < '2761') {
+				return;
+			}
+			else if(v > '2800' && v < '2858') {
+				return;
+			}
+			else if(v > '2943' && v < '2999') {
+				return;
+			}
+			else if(v > '3200' && v < '3300') {
+				return;
+			}
+			else if (v > '3000' && v < '3041') {
+				return;
+			}
+			else if (v > '3070' && v < '3100') {
+				return;
+			}
+			else if (v > '8700' && v < '8761') {
+				return;
+			}
+			else if (v > '8800' && v < '8950') {
+				return;
+			}
+			else if (v > '9000' && v < '9100') {
+				return;
+			}
+			d.style.display = 'none';
+		}
+	}
+
+	function hdled(v) {
+		var a = '2721,2723,2724,2865,2806,2807,2808,2810,2812,2814,2772,2858,9151,9152,9153,9154,9155,9109,9110';
+		var d = document.getElementById('div_led');
+		if (d) {
+			for (var i of a.split(',')) { 
+				if (i == v) {
+					return;
+				}
+			}
+			
+			if(v > '5001' && v < '8950') {
+				return;
+			} else if (v > '9000' && v < '9102') {
+				return;
+			}
+			
+			d.className = 'hide';
+		}
+	}
+
+	function hdled2(v) {
+		var a = '2859,2734,2872,2873,3301,3302,3303,3304,3305,9102,9103,9104,9105,8950,8951,8952,3321,10001,10002';
+		var d = document.getElementById('div_led2');
+		if (d) {
+			for (var i of a.split(',')) { 
+				if (i == v) {
+					return;
+				}
+				if (v > '2879' && v < '2900') {
+					return;
+				}
+			}
+			d.className = 'hide';
+		}
+	}
+
+	function setValue(v,n,hd=false) {
+		if (v != null) {
+			si(n, v);
+		} else if (hd) {
+			hp(n);
+		}
+	}
+
+	function setIndex(i,n,a=lb2,hd=false) {
+		if (i != null && i < a.length) {
+			si(n,a[i]);
+		} else if (hd) {
+			hp(n);
+		}
+	}
+
+	var appver = "";
+    var resolution = ['默认', '848x480', '1024x576', '1280x720', '1920x1080', '1024x384', '1280x480', '1920x720'];
+	function my_onload() {
+		go_tpl("tpl_home");
+		u6Boot();
+		fetch("/cgi-bin/index.cgi?id=host").then(r => r.json()).then(j => {
+			u6Host(j);
+			var rs = j.res;
+			if (j.sys != null && j.sys.appver != null) {
+				if (j.update == 4) {
+					mData.appver = '00000000' + j.sys.appver.substr(8);
+				} else {
+					mData.appver = j.sys.appver;
+				}
+				appver = j.sys.appver.split('.')[1];
+			} else {
+				mData.appver = "0";
+			}
+			hd('ly1301',appver,'1301',true);
+			if (appver != '1260') { document.styleSheets[0].addRule('.log7', 'display: none'); }
+			//hd('div_mic',appver,'1332,1333,1302,1343,1349,1520,2343',true);
+			hd('div_mouse',appver,'1350,2861,2866,3301,3303,2869,2865,!2887,!2888,2880-2899,3309,9102,9104,9151,9155,10001,10002,9101',true);
+			hd('div_icon',appver,'1349,2871,2873,8951,2735,2858,2859,2860,3101,2862,2867,2868,2887,3302,3304,3305,3310,9103,9105,9152,9154',true);
+            hd('div_res',appver,'2735,2858,2859,2860,3101,2862,2867,2868,3302,3304,3305,3310,9103,9105,9152,9110',true);
+			//hd('div_vid',appver,'1284,1502,1333,1301,1335,1343,1332,1119,1349,1350,1520,2343,2860',true);
+			//hd('div_conn',appver,'1333,1343,1332,1349,1520,2343',true);
+			hdaud(appver);
+			hdwif(appver);
+			hdmic(appver);
+			hdvid(appver);
+			hdconn(appver);
+			hdgps(appver);
+			hdled(appver);
+			hdled2(appver);
+			hd('div_dis',appver,'2870,2872,8950',true);
+			document.getElementById('div_mod').style.display = "none";
+			si("fw_no", mData.appver);
+			for (var i = 0; i < rs.txt.length; i++) { si("txt" + i, rs.txt[i]); }
+			for (var key in rs.fix) {
+				var ele = document.getElementById('txt_' + key);
+				if (ele) { ele.placeholder = rs.fix[key]; }
+			}
+			if (rs.model != null) { mData.model = rs.model; }
+			if (rs.icon != null && j.icons != null) {
+                mData.icon['home'] = rs.icon['home'];
+                for (var i of j.icons) {
+                    if (Object.hasOwn(rs.icon, i)) {
+                        mData.icon[i] = rs.icon[i];
+                    }
+                }
+            }
+			if (j.sn == null) {
+				mData.sn = '##';
+			} else {
+				mData.sn = j.sn;
+			}
+			if (j.bt != null) { mData.bt = j.bt; }
+			if (j.wifi != null) { mData.wifi = j.wifi; }
+			if (j.model != null) {
+				var model = '';
+				if (j.model in mData.model) {
+					model = mData.model[j.model];
+				} else if ('NA' in mData.model) {
+					model = mData.model['NA']; 
+				}
+				si('model', model);
+                model = Number(j.model);
+                if (model < resolution.length) {
+                    si('res', resolution[model]);
+                } else {
+                    si('res', resolution[0]);
+                }
+			}
+			if (j.mic != null && j.mic < lb3.length) { 
+				si('mic', lb3[j.mic]); 
+				si('mouse', lb3[j.mic]); 
+			}
+			if (j.icon == null) {
+				document.getElementById('div_icon').style.display = "none";
+			} else {
+				var icon = '';
+				if (j.icon in mData.icon) {
+					icon = mData.icon[j.icon]; 
+				} else if ('home' in mData.icon) {
+					icon = mData.icon['home']; 
+				}
+				si('icon', icon);
+			}
+			setValue(j.otp, "time", true);
+			setIndex(j.vid, "vid");
+			setIndex(j.aud, "aud", lb4);
+			setIndex(j.delay, "delay", lb3);
+			setIndex(j.gps, "gps");
+			setValue(j.sig, "wifi");
+			setIndex(j.hicar, "hicar", lb2, true);
+			var ledOptions = getLed_1_Options(appver);
+			setIndex(j.led, "led", ledOptions);
+			setIndex(j.led, "led2", ledlb);
+			setIndex(j.display, "display");
+			cpbox_init(j);
+			if ('aa' in j) {
+				si('aav', rs.txt[17]);
+				setaa(j);
+			} else {
+				hp('aa');
+			}
+		}).catch(e => {
+			si("container", e);
+			setTimeout(my_onload, 3000);
+		});
+	}
+
+	function setaa(j) {
+		if (j.aa.length == 8) {
+			if (j.aa[0] == '2') {
+				si('aa', lb3[0]);
+			} else if (j.aa[0] == 'x') {
+				si('aa', lb3[2]);
+			} else {
+				si('aa', lb3[1]);
+			}
+		} else {
+            si('aa', lb3[1]);
+        }
+        if (j.aa.length > 0) {
+            var t = '2' + j.aa.substr(1);
+            var now = new Date();
+            var B = '';
+            var C = '';
+            if (now.getUTCMonth() == 11) {
+                B += (now.getUTCFullYear() + 1) * 10000 + 100 + now.getUTCDate();
+            } else {
+                B += now.getUTCFullYear() * 10000 + (now.getUTCMonth() + 2) * 100 + now.getUTCDate();
+            }
+            C += (now.getUTCFullYear() + 1) * 10000 + (now.getUTCMonth() + 1) * 100 + now.getUTCDate();
+            if (t < B || t > C) {
+                aa_update();
+            }
+        }
+	}
+
+	function heart() {
+		fetch("/cgi-bin/index.cgi?id=host").then(r => r.json()).then(j => {
+			if (j.model != null) { 
+				si('model', mData.model[j.model]); 
+			} else {
+				setTimeout(heart, 3000);
+			}
+		}).catch(e => {
+			si('model', e.name);
+			setTimeout(heart, 3000);
+		});
+	}
+
+	function go_tpl(n) {
+		var c = document.getElementById("container");
+		var h = document.getElementById(n);
+		c.innerHTML = h.innerHTML;
+	}
+
+	function onSelAA() {
+		var aa = [
+			{label: lb3[0], value: 1},
+			{label: lb3[1], value: 0},
+            {label: lb3[2], value: 2}
+		];
+		weui.picker(aa, {
+			onChange: function(result) {
+				console.log(JSON.stringify(result));
+			},
+			onConfirm: function(result) {
+				var url = "/cgi-bin/index.cgi?id=set&aa=" + result[0].value;
+				fetch(url).then(r => r.json()).then(j => {
+					if (j.code != 0) {
+						si('aa', "errcode=" + j.code);
+					} else {
+						fetch('/cgi-bin/index.cgi?id=host').then(r => r.json()).then(j => 
+							setaa(j)).catch(e => alert(e));
+					}
+				}).catch(e => {
+					si('aa', 'errname=' + e.name);
+				});
+			}
+		});
+	}
+
+	function onSelModel() {
+		var models = [];
+		for (var m in mData.model) {
+			models.push({
+				label: mData.model[m],
+				value: m
+			});
+		}
+		weui.picker(models, {
+			onChange: function(result) {
+				console.log(JSON.stringify(result));
+			},
+			onConfirm: function(result) {
+				var url = "/cgi-bin/index.cgi?id=set&model=" + result[0].value;
+				si("model", result[0].label);
+				fetch(url).then(r => r.json()).then(j => {
+					if (j.code != 0) {
+						si("model", "fail (" + j.code + ")");
+						setTimeout(heart, 3000);
+					}
+				}).catch(e => {
+					si("model", e.name);
+					setTimeout(heart, 3000);
+				});
+			}
+		});
+	}
+
+	function onRst() {
+		var funcs = [
+			{label: document.getElementById("txt19").innerHTML, value: "1"},
+		];
+		weui.picker(funcs, {
+			onChange: function(result) {
+				console.log(JSON.stringify(result));
+			},
+			onConfirm: function(result) {
+				var url = "/cgi-bin/index.cgi?id=set&rst=" + result[0].value;
+				fetch(url).then(r => r.json()).then(j => {
+					if (j.code != 0) {
+						si("rst", "fail (" + j.code + ")");
+					} else {
+						si("rst", "OK");
+					}
+				}).catch(e => {
+					si("rst", e.name);
+				});
+			}
+		});
+	}
+
+	function onWiFi() {
+		var sig = [];
+		if(appver == '1501' || appver == '1506' || appver == '1503') {
+			sig = [36,149,161];
+		} else {
+			sig = [6,36,149,161];
+		}
+		var funcs = [];
+		for (var s of sig) {
+			funcs.push({label: s});
+		}
+		weui.picker(funcs, {
+			onChange: function(result) {
+				console.log(JSON.stringify(result));
+			},
+			onConfirm: function(result) {
+				var url = "/cgi-bin/index.cgi?id=set&wifi=" + result[0].label;
+				si("wifi", result[0].label);
+				fetch(url).then(r => r.json()).then(j => {
+					if (j.code != 0) {
+						si("wifi", "fail (" + j.code + ")");
+					}
+				}).catch(e => {
+					si("wifi", e.name);
+				});
+			}
+		});
+	}
+
+	function onSelFunction() {
+		var funcs = [
+			{label: "HiCar", value: "hicar"},
+			{label: "CarPlay", value: "carplay"}
+		];
+		weui.picker(funcs, {
+			onChange: function(result) {
+				console.log(JSON.stringify(result));
+			},
+			onConfirm: function(result) {
+				var url = "/cgi-bin/index.cgi?id=set&func=" + result[0].value;
+				si("func", result[0].label);
+				fetch(url).then(r => r.json()).then(j => {
+					if (j.code != 0) {
+						si("func", "fail (" + j.code + ")");
+					}
+				}).catch(e => {
+					si("func", e.name);
+				});
+			}
+		});
+	}
+
+	function onSelMouse() {
+		var mics = [];
+		for (var i = 0; i < lb2.length; i++) {
+			mics.push({label: lb2[i], value: i});
+		}
+		weui.picker(mics, {
+			onChange: function(result) {
+				console.log(JSON.stringify(result));
+			},
+			onConfirm: function(result) {
+				var url = "/cgi-bin/index.cgi?id=set&mic=" + result[0].value;
+				si("mouse", result[0].label);
+				fetch(url).then(r => r.json()).then(j => {
+					if (j.code != 0) {
+						si("mouse", "fail (" + j.code + ")");
+					}
+				}).catch(e => {
+					si("mouse", e.name);
+				});
+			}
+		});
+	}
+
+	function onSelIcon() {
+		var icon = [];
+		for (var m in mData.icon) {
+			icon.push({
+				label: mData.icon[m],
+				value: m
+			});
+		}
+		weui.picker(icon, {
+			onChange: function(result) {
+				console.log(JSON.stringify(result));
+			},
+			onConfirm: function(result) {
+				var url = "/cgi-bin/index.cgi?id=set&icon=" + result[0].value;
+				si("icon", result[0].label);
+				fetch(url).then(r => r.json()).then(j => {
+					if (j.code != 0) {
+						si("icon", "fail (" + j.code + ")");
+					}
+				}).catch(err => {
+					si("icon", "");
+				});
+			}
+		});
+	}
+
+    function onSelRes() {
+        var models = [];
+        for (var m in resolution) {
+			models.push({
+				label: resolution[m],
+				value: m
+			});
+		}
+		weui.picker(models, {
+			onChange: function(result) {
+				console.log(JSON.stringify(result));
+			},
+			onConfirm: function(result) {
+				var url = "/cgi-bin/index.cgi?id=set&model=" + result[0].value;
+				si("res", result[0].label);
+				fetch(url).then(r => r.json()).then(j => {
+					if (j.code != 0) {
+						si("res", "fail (" + j.code + ")");
+					}
+				}).catch(err => {
+					si("res", "");
+				});
+			}
+		});
+    }
+
+	function onSelVals(a,opts,ky=null) {
+		var vals = [];
+		var name = a.children[1].id;
+
+		if (name === 'led') {
+			opts = getLed_1_Options(appver);
+		}
+
+		for (var i = 0; i < opts.length; i++) {
+			vals.push({label: opts[i], value: i});
+		}
+		if (ky == null) ky = name;
+		weui.picker(vals, {
+			onChange: function(result) {
+				console.log(JSON.stringify(result));
+			},
+			onConfirm: function(result) {
+				var url = "/cgi-bin/index.cgi?id=set&" + ky + "=" + result[0].value;
+				si(name, result[0].label);
+				fetch(url).then(r => r.json()).then(j => {
+					if (j.code != 0) {
+						si(name, "fail (" + j.code + ")");
+					}
+				}).catch(e => {
+					si(name, e.name);
+				});
+			}
+		});
+	}
+
+	function onCommit() {
+		var j = {
+			appver: mData.appver,
+			sn: mData.sn,
+			wifi: mData.wifi,
+			bt: mData.bt
+		};
+		var ns = ['brand', 'model', 'year', 'hu', 'hut', 'email', 'desc'];
+		for (var n of ns) {
+			var d = document.getElementById("txt_" + n);
+			if (d) {
+				j[n] = d.value;
+			}
+		}
+		
+		console.log(j);
+		update_log(j);
+	}
+
+</script>
+<script>'use strict';
+const u6 = {timer: 0, busy: false, polling: false, epoch: 0};
+const u6By = id => document.getElementById(id);
+const u6Api = '/cgi-bin/u6diag.cgi?action=';
+const u6Phases = ['等待 CarPlay 路引会话', '已声明路线引导能力', '识别通过', '已提交导航订阅',
+    '已收到路引', '手机拒绝识别', '按原厂方式识别', '订阅提交失败'];
+
+async function u6Request(action, method = 'GET') {
+    const controller = new AbortController();
+    const timeout = setTimeout(() => controller.abort(), 4500);
+    const payload = method === 'POST' ? {headers: {'Content-Type': 'application/json'}, body: '{}'} : {};
+    try {
+        const request = await fetch(u6Api + action, {method, cache: 'no-store', signal: controller.signal, ...payload});
+        if (!request.ok) throw new Error('HTTP ' + request.status);
+        return await (action === 'preview' ? request.text() : request.json());
+    } finally { clearTimeout(timeout); }
+}
+
+function u6Draw(d) {
+    const chip = u6By('u6-connection');
+    chip.textContent = d.carplay ? 'CarPlay 已连接' : '等待 CarPlay';
+    chip.dataset.state = 'online';
+    let phase = u6Phases[d.phase] || '读取会话状态';
+    if (d.phase === 2) {
+        if (!d.auth_complete) phase = '等待原厂认证完成';
+        else if (!d.callback_ready) phase = '等待 iAP2 发送通道';
+    }
+    if (d.phase === 3 && d.carplay_returns && d.carplay_return === 0) phase = '订阅已发送，等待导航';
+    u6By('u6-phase').textContent = d.ok ? phase : '诊断未就绪';
+    for (const kind of ['route', 'turn', 'lane']) u6By('u6-' + kind).textContent = d[kind] || 0;
+    u6By('u6-handshake').textContent = '本次开机累计 · 声明 ' + (d.identify || 0) +
+        ' · 通过 ' + (d.accepted || 0) + ' · 拒绝 ' + (d.rejected || 0) +
+        ' · 订阅 ' + (d.subscriptions || 0);
+    let transport = '认证完成后自动订阅导航。';
+    if (d.control_tx) transport = '订阅已交给 iAP2 发送队列。';
+    if (d.phase === 7) transport = '订阅提交失败，详情见日志。';
+    if (d.carplay_skipped) transport = '发送时没有可用的 CarPlay 会话。';
+    if (d.carplay_calls) transport = d.carplay_returns
+        ? 'CarPlay 发送接口返回 ' + d.carplay_return + '。'
+        : '已调用 CarPlay 发送接口，等待返回。';
+    u6By('u6-transport').textContent = d.ok ? transport : '';
+    u6By('u6-log-switch').checked = Boolean(d.logging);
+    u6By('u6-log-switch').disabled = !d.ok || u6.busy;
+    const clear = u6By('u6-clear');
+    clear.disabled = u6.busy;
+    clear.textContent = d.ok ? '清空日志' : '重试初始化';
+    clear.dataset.action = d.ok ? 'clear' : 'init';
+    const names = {
+        ram_directory:'创建内存目录', ram_filesystem:'检查内存文件系统', ram_mount:'挂载内存目录',
+        ram_backing_unconfirmed:'确认内存存储', state_open:'打开日志文件', state_lock:'锁定日志文件',
+        state_seek:'检查日志长度', state_size:'核对日志大小', state_header:'读取日志文件头',
+        state_allocate:'分配日志内存', state_map:'读取日志内存',
+    };
+    const reason = d.errno ? '。' + (names[d.error] || '初始化') + '失败，错误 ' + d.errno : '';
+    u6By('u6-log-status').textContent = d.ok
+        ? (d.logging ? '正在记录。' : '记录已暂停。') + '当前 ' + d.recorded + '/' + d.capacity +
+          ' 条，已覆盖 ' + d.overwritten + ' 条。日志只存内存，盒子断电后清除。'
+        : '日志未就绪' + reason + '。可重试初始化或导出诊断。';
+}
+
+async function u6Poll() {
+    if (!u6By('u6-connection') || document.hidden || u6.busy || u6.polling) return;
+    u6.polling = true;
+    const epoch = u6.epoch;
+    try {
+        const state = await u6Request('status');
+        if (epoch === u6.epoch) u6Draw(state);
+    } catch {
+        if (epoch !== u6.epoch || !u6By('u6-connection')) return;
+        const chip = u6By('u6-connection');
+        chip.textContent = '状态暂不可用';
+        chip.dataset.state = 'error';
+    } finally { u6.polling = false; }
+}
+
+async function u6Preview() {
+    try { u6By('u6-log-text').textContent = await u6Request('preview'); }
+    catch { u6By('u6-log-text').textContent = '读取失败，请确认手机仍连接盒子。'; }
+}
+
+async function u6Action(action) {
+    if (u6.busy) return;
+    u6.busy = true;
+    ++u6.epoch;
+    const toggle = u6By('u6-log-switch');
+    const controls = [toggle, u6By('u6-clear')];
+    const disabled = controls.map(control => control.disabled);
+    for (const control of controls) control.disabled = true;
+    try {
+        const state = await u6Request(action, 'POST');
+        u6.busy = false;
+        u6Draw(state);
+        if (u6By('u6-preview').open) await u6Preview();
+    } catch {
+        if (action === 'enable' || action === 'disable') toggle.checked = action === 'disable';
+        u6By('u6-log-status').textContent = '操作未完成，请确认当前会话状态后重试。';
+        controls.forEach((control,index) => control.disabled = disabled[index]);
+    } finally { u6.busy = false; }
+}
+
+function u6Host(j) {
+    u6By('u6-name').textContent = j.name || '无线 CarPlay 盒子';
+    const version = j.sys?.appver || '';
+    u6By('u6-version').textContent = version || '版本暂不可用';
+}
+
+function u6Boot() {
+    for (const button of document.querySelectorAll('[data-u6-tab]')) {
+        button.addEventListener('click', () => {
+            for (const tab of document.querySelectorAll('[data-u6-tab]')) tab.setAttribute('aria-pressed', String(tab === button));
+            for (const pane of document.querySelectorAll('[data-u6-pane]')) pane.hidden = pane.dataset.u6Pane !== button.dataset.u6Tab;
+            if (button.dataset.u6Tab === 'nav') hudPoll();
+        });
+    }
+    const toggle = u6By('u6-log-switch');
+    toggle.addEventListener('change', () => u6Action(toggle.checked ? 'enable' : 'disable'));
+    const clear = u6By('u6-clear');
+    clear.addEventListener('click', () => u6Action(clear.dataset.action || 'init'));
+    u6By('u6-preview').addEventListener('toggle', event => { if (event.target.open) u6Preview(); });
+    clearInterval(u6.timer);
+    u6Poll();
+    u6.timer = setInterval(u6Poll, 4000);
+    hudBoot();
+}
+
+const hud = {state:null, posting:false, polling:false, timer:0, revision:0, statusFailed:false};
+const hudGateMessages = {
+    waiting_session:'等待 CarPlay 会话。', waiting_producer:'等待 CarPlay 服务就绪。',
+    waiting_subscription:'等待导航订阅完成。', waiting_auth:'等待 CarPlay 认证完成。',
+    waiting_callback:'等待 CarPlay 发送通道。', waiting_carplay_marker:'等待 CarPlay 连接确认。',
+    session_changed:'CarPlay 会话正在切换，稍后重试。'
+};
+
+function hudGateMessage(s) {
+    if (!s?.gate_reason) return '等待 CarPlay 连接。';
+    return hudGateMessages[s.gate_reason] || 'HUD 会话核验未通过（'+s.gate_reason+'），请导出日志。';
+}
+const hudMessages = {
+    phone_bluetooth_busy:'手机配对蓝牙仍在使用，稍后会重试。',
+    le_unsupported:'控制器未报告低功耗蓝牙支持，请导出日志。',
+    le_disabled:'原厂低功耗蓝牙尚未就绪，请导出日志。',
+    controller_off:'原厂蓝牙尚未开启，请等待 CarPlay 连接。',
+    scan_start:'正在搜索附近的 HUD…', scan_complete:'搜索完成，请选择自己的 HUD。',
+    connect_start:'正在连接 HUD…', discover_start:'正在确认 HUD 的写入接口…',
+    connected:'HUD 已连接。', worker_ready:'HUD 服务已就绪。',
+    settings_restored:'已恢复保存的 HUD 设置。', settings_wait:'等待保存的 HUD 配置；首次使用请搜索并连接。',
+    test_start:'正在发送测试，约 3 秒后清屏。', test_written:'测试已写入，请查看 HUD。',
+    test_complete:'测试与清屏已发送，请核对 HUD 的实际显示。',
+    test_failed:'测试未完成，请导出日志。', disconnected:'HUD 已断开。',
+    relay_enabled:'自动转发已开启。', relay_disabled:'自动转发已关闭并断开 HUD。',
+    relay_ready:'实时导航已接入 HUD。', relay_wait_carplay:'等待 CarPlay 连接。',
+    relay_connect_failed:'连接未完成，稍后自动重试。', relay_send_retry:'发送中断，稍后自动重连。',
+    relay_freshness_expired:'两分钟没有有效导航更新，等待新数据恢复显示。',
+    relay_input_gap:'数据出现缺口，已清除旧显示并等待更新。',
+    relay_parse_failed:'有导航消息未能解析，请导出日志。',
+    connection_guard:'CarPlay 或手机配对状态已变化，等待恢复连接。'
+};
+
+async function hudRequest(action, body) {
+    const controller = new AbortController();
+    const timeout = setTimeout(() => controller.abort(), 4500);
+    const options = body === undefined ? {} : {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(body)};
+    try {
+        let reply;
+        try { reply = await fetch('/cgi-bin/u6hud_ble.cgi?action='+action, {...options, cache:'no-store', signal:controller.signal}); }
+        catch (error) { throw new Error(error.name === 'AbortError' ? 'HUD 接口请求超时，请重试。' : 'HUD 接口无法访问，请检查与盒子的连接。'); }
+        if (!reply.ok) throw new Error('HUD 接口返回 HTTP '+reply.status+'，请导出日志。');
+        let result;
+        try { result = await reply.json(); }
+        catch { throw new Error('HUD 接口返回格式异常，请导出日志。'); }
+        if (!result || typeof result !== 'object' || typeof result.ok !== 'boolean') throw new Error('HUD 接口返回数据不完整，请导出日志。');
+        if (!result.ok) {
+            const errors = {carplay_not_ready:'请先连接 CarPlay。',target_not_selected:'请先选择并连接自己的 HUD。',
+                operation_busy:'当前操作正在进行，请稍候。',request_busy:'请求正在提交，请稍候。',
+                relay_active:'请先关闭自动转发，再使用手动测试。',test_icons_disabled:'请先开启完整转向图标。',
+                settings_write_failed:'设置保存失败，请导出日志。',ram_state_unavailable:'内存服务尚未就绪，请导出日志。'};
+            throw new Error(errors[result.error] || '操作未完成，请导出日志。');
+        }
+        if (action === 'status' && ['carplay_ready','busy','connected','relay_enabled'].some(key=>typeof result[key] !== 'boolean')) {
+            throw new Error('HUD 接口状态字段不完整，请导出日志。');
+        }
+        return result;
+    } finally { clearTimeout(timeout); }
+}
+
+function hudControls() {
+    const s = hud.state;
+    if (!s) {
+        for (const id of ['hud-scan','hud-device','hud-connect','hud-disconnect','hud-relay','hud-icons','hud-text-mode','hud-bottom','hud-progress','hud-test-kind','hud-test-icon','hud-test']) {
+            const control=u6By(id);if(control)control.disabled=true;
+        }
+        return;
+    }
+    const busy = hud.posting || s.busy;
+    u6By('hud-scan').disabled = busy || !s.carplay_ready || s.connected || s.relay_enabled;
+    u6By('hud-device').disabled = busy || s.connected || s.relay_enabled;
+    u6By('hud-connect').disabled = busy || !s.carplay_ready || s.connected || !u6By('hud-device').value || s.relay_enabled;
+    u6By('hud-disconnect').disabled = hud.posting || !s || (!s.connected && !s.busy && !s.relay_enabled);
+    u6By('hud-relay').disabled = hud.posting || !s || (!s.relay_enabled && (busy || !s.selected?.type));
+    // Display preferences only save files. Connection readiness and a worker's
+    // scan/connect operation must not prevent changing these switches.
+    for(const id of ['hud-icons','hud-text-mode','hud-bottom','hud-progress'])u6By(id).disabled=hud.posting;
+    u6By('hud-test-kind').disabled = busy || !s.connected || s.relay_enabled;
+    u6By('hud-test-icon').disabled = busy || !s.expanded_icons || !s.connected || s.relay_enabled;
+    const icons = u6By('hud-test-kind').value === 'icons';
+    u6By('hud-test-icon-field').hidden = !icons;
+    u6By('hud-test').disabled = busy || !s.carplay_ready || !s.connected || s.relay_enabled || (icons && !s.expanded_icons);
+    u6By('hud-test-preview').textContent = icons
+        ? (s?.expanded_icons ? '显示选定转向图标和 100 米。' : '请先确认 HUD 已补齐图标，并开启完整转向图标。')
+        : ({lanes:'显示六条车道及推荐方向。',progress:'显示灰蓝路线条与 40% 进度，需 HUD 扩展进度通道。',
+            bottom:'显示 9min · 19:33 · 4.3km，需 HUD 扩展文字通道。',
+            bottom_generic:'显示水温、电压等示意文字，不代表已接入车辆数据。需 HUD 扩展文字通道。'})[u6By('hud-test-kind').value] || '显示左转和 100 米距离。';
+}
+
+function hudDraw(s) {
+    hud.state=s;
+    const select=u6By('hud-device'), previous=select.value;
+    const peers=[];
+    for (const p of [...(s.devices||[]),s.selected]) {
+        if (!p || ![1,2].includes(p.type) || p.connectable===false) continue;
+        if (!peers.some(v=>v.address===p.address && v.type===p.type)) peers.push(p);
+    }
+    const placeholder=document.createElement('option');
+    placeholder.value='';placeholder.textContent=peers.length?'请选择 HUD':'搜索后选择 HUD';
+    select.replaceChildren(placeholder);
+    for (const p of peers) {
+        const option=document.createElement('option');option.value=JSON.stringify({address:p.address,type:p.type});
+        option.textContent=(p.name||'未命名设备')+' · '+p.address;select.append(option);
+    }
+    const saved=s.selected?.type?JSON.stringify({address:s.selected.address,type:s.selected.type}):'';
+    if ([...select.options].some(p=>p.value===previous)) select.value=previous;
+    if (!select.value && saved) select.value=saved;
+    u6By('hud-relay').checked=Boolean(s.relay_enabled);
+    u6By('hud-icons').checked=Boolean(s.expanded_icons);
+    u6By('hud-text-mode').value=String(s.text_mode||0);
+    u6By('hud-bottom').checked=Boolean(s.bottom_enabled);
+    u6By('hud-progress').checked=Boolean(s.progress_enabled);
+    u6By('hud-text-live').textContent=s.text_line?('当前：'+s.text_line+(s.text_fallback?'（智能补位）':'')):'等待导航文字';
+    u6By('hud-bottom-live').hidden=!s.bottom_enabled;
+    for(const key of ['duration','arrival','distance'])u6By('hud-bottom-'+key).textContent=s['bottom_'+key]||'—';
+    u6By('hud-progress-live').hidden=!s.progress_enabled;
+    const progress=Math.max(0,Math.min(100,Number(s.progress_percent)||0));
+    u6By('hud-progress-label').textContent=s.progress_ready?'已行驶约 '+progress+'%':'等待路线距离';
+    u6By('hud-progress-fill').style.width=s.progress_ready?(100-progress)+'%':'0%';
+    u6By('hud-state').textContent=s.connected?'HUD 已连接':s.busy?'正在处理':s.phase===6?'连接未完成':'未连接';
+    u6By('hud-selected').textContent=s.selected?.type?(s.selected.name||s.selected.address):'选择设备后连接';
+    u6By('hud-result').textContent=!s.carplay_ready ? hudGateMessage(s) : (hudMessages[s.stage] || 'CarPlay 已就绪，可以连接 HUD。');
+    u6By('hud-result').dataset.error=String(s.phase===6);
+    u6By('hud-relay-result').textContent=!s.relay_enabled?'自动转发已关闭。':!s.running?'HUD 服务已退出，请导出日志。':
+        !s.carplay_ready?hudGateMessage(s):s.worker_relay_enabled===false?'正在恢复保存的 HUD 设置…':!s.connected?'正在等待或连接已保存的 HUD。':
+        s.relay_freshness_expired?'两分钟没有有效导航更新，收到新数据后恢复。':
+        s.relay_clear_sent?'已发送清屏，等待新的导航。':s.relay_core_phase!==5?'HUD 已连接，等待导航。':
+        '正在转发'+(s.relay_source?' · '+s.relay_source:'')+'，已发送 '+(s.relay_frames||0)+' 条显示指令。';
+    u6By('hud-test-result').textContent=s.test_count?'本次开机已发送 '+s.test_count+' 次测试。'+
+        (s.clear_sent?'最近一次清屏已发送。':'请核对清屏情况。'):'';
+    hudControls();
+}
+
+async function hudPoll() {
+    if (hud.polling || hud.posting || document.hidden || !u6By('hud-device')) return;
+    hud.polling=true;
+    const revision=hud.revision;
+    try {
+        const state=await hudRequest('status');
+        if (revision===hud.revision && !hud.posting) {
+            try { hudDraw(state); }
+            catch (error) { throw new Error('HUD 页面更新失败：'+String(error.message).slice(0,100)); }
+            if (hud.statusFailed) u6By('hud-message').textContent='';
+            hud.statusFailed=false;
+        }
+    }
+    catch (error) {
+        if (revision===hud.revision && !hud.posting) {
+            hud.statusFailed=true;
+            hud.state=null;hudControls();
+            u6By('hud-message').textContent=error.message || 'HUD 状态读取失败，请重试。';
+        }
+    }
+    finally {
+        hud.polling=false;clearTimeout(hud.timer);
+        hud.timer=setTimeout(hudPoll,document.querySelector('[data-u6-pane="nav"]').hidden?4000:1000);
+    }
+}
+
+async function hudAction(action, body={}) {
+    if (hud.posting) return;
+    if (action==='connect') {
+        try { body=JSON.parse(u6By('hud-device').value); } catch { return; }
+    }
+    if (action==='test') {
+        const kind=u6By('hud-test-kind').value;
+        if (kind==='lanes') body={lanes:true};
+        if (kind==='icons') body={icon:Number(u6By('hud-test-icon').value)};
+        if (['progress','bottom','bottom_generic'].includes(kind))body={[kind]:true};
+    }
+    hud.posting=true;hud.revision++;hud.statusFailed=false;hudControls();
+    u6By('hud-message').textContent='正在提交操作…';
+    try {
+        await hudRequest(action,body);
+        u6By('hud-message').textContent='操作已提交。';
+    } catch (error) { u6By('hud-message').textContent=error.message; }
+    finally { hud.posting=false;await hudPoll();hudControls(); }
+}
+
+function hudBoot() {
+    for (const action of ['scan','connect','test','disconnect']) u6By('hud-'+action).addEventListener('click',()=>hudAction(action));
+    u6By('hud-relay').addEventListener('change',()=>hudAction('relay',{enabled:u6By('hud-relay').checked}));
+    u6By('hud-icons').addEventListener('change',()=>hudAction('icons',{enabled:u6By('hud-icons').checked}));
+    u6By('hud-text-mode').addEventListener('change',()=>hudAction('display',{text_mode:Number(u6By('hud-text-mode').value)}));
+    for(const key of ['bottom','progress'])u6By('hud-'+key).addEventListener('change',()=>hudAction('display',{[key]:u6By('hud-'+key).checked}));
+    u6By('hud-device').addEventListener('change',hudControls);
+    u6By('hud-test-kind').addEventListener('change',hudControls);
+    hudPoll();
+}
+
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)hudPoll();});
+</script>
+</body>
+</html>

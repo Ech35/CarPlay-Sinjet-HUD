@@ -1,0 +1,70 @@
+{
+  "release": "v0.4.0",
+  "hardware_tested_new_features": false,
+  "source_rebuild_byte_exact": true,
+  "firmware": {
+    "8952_26052617.8952.1_HUD_R3.img": {
+      "bytes": 5519405,
+      "sha256": "1abe3b5de610c634578e563492003e2bf29287ab251f690cbb1ada2e4ba1706f",
+      "md5": "6df53d37cac31ffcbec0d7c2fc734b1d"
+    },
+    "mcu_HUDBAFB0_201014_R2.pak": {
+      "bytes": 3227648,
+      "sha256": "3c2a485e3805d86398759c8ba99b5869d5015bb0cd40256b155a82d611b25db8",
+      "md5": "b3ec3807aeea5e5ca975571423acd52f"
+    }
+  },
+  "public_FB0_checks": {
+    "sha256": "3c2a485e3805d86398759c8ba99b5869d5015bb0cd40256b155a82d611b25db8",
+    "checks": [
+      {
+        "all_record_MD5_headers_and_FE_markers": 392,
+        "original_inner_resources_exact": 374,
+        "original_CAN_code_unchanged": true
+      },
+      {
+        "native_startup_decoder": true,
+        "four_native_page_lookups_and_leaf_finds": true,
+        "native_vertical_bar_setter_10_pixel_boundaries": true,
+        "writable_heap_bytes": 2392,
+        "allocation_failure_preserves_stock": true
+      },
+      {
+        "three_slots_and_40_percent": true,
+        "no_change_fast_path": true,
+        "menus_debug_tpms_bluetooth_gating": true,
+        "navigation_end_clears_all": true
+      },
+      {
+        "guarded_malformed_packets": 14,
+        "utf8_samples": 1256,
+        "input_priority_preserved": true
+      },
+      {
+        "legacy_theme_icon_combinations_unchanged": 1024,
+        "new_car_native_mapping_name_lookup_MD5": true
+      },
+      {
+        "recovery_R1_functionality_exact_higher_date": true
+      }
+    ],
+    "physical_tested": false
+  },
+  "public_U6A_checks": {
+    "synthetic_adapter_cases": 34,
+    "top_text_cases": 16,
+    "bottom_text_cases": 13,
+    "three_file_repack_only": true
+  },
+  "earlier_development_checks": {
+    "arm_BLE_navigation_cases": 61,
+    "arm_CGI_cases": 34,
+    "worker_boot_cases": 8,
+    "mobile_web_widths": [
+      320,
+      393
+    ],
+    "paired_receiver_replay": true
+  },
+  "raw_route_logs_or_private_release_metadata_published": false
+}

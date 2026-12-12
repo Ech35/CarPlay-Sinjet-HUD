@@ -57,8 +57,8 @@
     "source_sha256": "69cd8483ba4695ca2e3b806827276c91d8fe531926104b1cc3603a11ba85ad4c",
     "guide": "docs/hud-flasher.md",
     "release_notes": "releases/hud-flasher-v0.3.0.md",
-    "current_distribution_release": "v0.3.0",
-    "current_download_url": "https://github.com/Ech35/CarPlay-Sinjet-HUD/releases/download/v0.3.0/SinjetHUD-Flasher-0.3.0.apk"
+    "current_distribution_release": "v0.4.0",
+    "current_download_url": "https://github.com/Ech35/CarPlay-Sinjet-HUD/releases/download/v0.4.0/SinjetHUD-Flasher-0.3.0.apk"
   },
   {
     "tag": "u5-2734-r24a",
@@ -73,8 +73,8 @@
     "release_notes": "releases/u5-2734-r24a.md",
     "guide": "docs/u5-r24a-sa0-r7.md",
     "firmware_bytes_unchanged": true,
-    "current_distribution_release": "v0.3.0",
-    "current_download_url": "https://github.com/Ech35/CarPlay-Sinjet-HUD/releases/download/v0.3.0/U5_2734_R24a.img"
+    "current_distribution_release": "v0.4.0",
+    "current_download_url": "https://github.com/Ech35/CarPlay-Sinjet-HUD/releases/download/v0.4.0/U5_2734_R24a.img"
   },
   {
     "tag": "hud-basa0-231002-r7",
@@ -110,7 +110,31 @@
     "source_rebuild_byte_exact": true,
     "r11_controller_bytes_preserved": true,
     "new_display_physical_feedback": false,
-    "current_distribution_release": "v0.3.0",
-    "current_download_url": "https://github.com/Ech35/CarPlay-Sinjet-HUD/releases/download/v0.3.0/mcu_HUDBASA0_231010_R12.pak"
+    "current_distribution_release": "v0.4.0",
+    "current_download_url": "https://github.com/Ech35/CarPlay-Sinjet-HUD/releases/download/v0.4.0/mcu_HUDBASA0_231010_R12.pak"
+  },
+  {
+    "tag": "u6a-8952-r3",
+    "status": "offline-validated-pending-hardware",
+    "target": "U6A / ly8952 / 26052617.8952.1",
+    "file": "8952_26052617.8952.1_HUD_R3.img",
+    "bytes": 5519405,
+    "sha256": "1abe3b5de610c634578e563492003e2bf29287ab251f690cbb1ada2e4ba1706f",
+    "md5": "6df53d37cac31ffcbec0d7c2fc734b1d",
+    "current_distribution_release": "v0.4.0",
+    "current_download_url": "https://github.com/Ech35/CarPlay-Sinjet-HUD/releases/download/v0.4.0/8952_26052617.8952.1_HUD_R3.img",
+    "paired_release": "v0.4.0"
+  },
+  {
+    "tag": "hud-bafb0-201014-r2",
+    "status": "offline-validated-pending-hardware",
+    "target": "HUDBAFB0",
+    "file": "mcu_HUDBAFB0_201014_R2.pak",
+    "bytes": 3227648,
+    "sha256": "3c2a485e3805d86398759c8ba99b5869d5015bb0cd40256b155a82d611b25db8",
+    "md5": "b3ec3807aeea5e5ca975571423acd52f",
+    "current_distribution_release": "v0.4.0",
+    "current_download_url": "https://github.com/Ech35/CarPlay-Sinjet-HUD/releases/download/v0.4.0/mcu_HUDBAFB0_201014_R2.pak",
+    "paired_release": "v0.4.0"
   }
 ]

@@ -1,6 +1,6 @@
 # 版本与下载选择
 
-下载前在设备上核对项目号或HUD模块号。当前文件已集中到[Latest v0.3.0合集](https://github.com/Ech35/CarPlay-Sinjet-HUD/releases/tag/v0.3.0)，旧Release保留。
+下载前在设备上核对项目号或HUD模块号。当前文件已集中到[Latest v0.4.0合集](https://github.com/Ech35/CarPlay-Sinjet-HUD/releases/tag/v0.4.0)，旧Release保留。
 
 [路先行盒子 IMG](#路先行盒子-img) · [信界 HUD PAK](#信界-hud-pak) · [HUD 刷写工具](#hud-刷写工具)
 
@@ -12,10 +12,12 @@
 
 | 盒子与底包 | 刷写文件 | 版本与构建 |
 | :--- | :--- | :--- |
-| **路先行 U6A** · `26052617.8952.1` | [R2c IMG](https://github.com/Ech35/CarPlay-Sinjet-HUD/releases/download/v0.3.0/8952_26052617.8952.1_HUD_R2c.img) | [版本说明](../releases/u6a-8952-r2c.md) · [从底包构建](build.md#u6a-r2c) |
-| **路先行 U5** · `26051317.2734.2` | **[R24a IMG](https://github.com/Ech35/CarPlay-Sinjet-HUD/releases/download/v0.3.0/U5_2734_R24a.img)** | [版本说明](../releases/u5-2734-r24a.md) · [配套设置](u5-r24a-sa0-r7.md) |
+| **路先行 U6A** · `26052617.8952.1` | **[R3 IMG](https://github.com/Ech35/CarPlay-Sinjet-HUD/releases/download/v0.4.0/8952_26052617.8952.1_HUD_R3.img)** | [新增功能与设置](fb0-r2-u6a-r3.md) · [版本说明](../releases/u6a-8952-r3.md) · [源码](../src/u6a-8952-r3/README.md) |
+| **路先行 U5** · `26051317.2734.2` | **[R24a IMG](https://github.com/Ech35/CarPlay-Sinjet-HUD/releases/download/v0.4.0/U5_2734_R24a.img)** | [版本说明](../releases/u5-2734-r24a.md) · [配套设置](u5-r24a-sa0-r7.md) |
 
 路先行原厂盒子固件、Android 刷写工具和操作步骤见[盒子刷写教程](luxianxing-flashing.md)。使用其他品牌或项目号，先看[跨品牌适配](box-porting.md)。
+
+U6A R3新增顶部选择、底部三栏与路线进度，并保留R2c开机配置恢复。新增显示已离线验证、待实机；[原R2c](https://github.com/Ech35/CarPlay-Sinjet-HUD/releases/download/v0.3.0/8952_26052617.8952.1_HUD_R2c.img)继续保留。
 
 U6A R2c 修复了开机读取配置过早的问题。它会等待 CarPlay 就绪后恢复设备和开关，配置晚到则继续重试，并尊重用户手动关闭。
 
@@ -29,13 +31,13 @@ R2c 的 HUD 自动连接已据实机反馈验证通过。离线检查覆盖后�
 
 | HUD 模块号 | 刷写文件 | 版本与构建 |
 | :--- | :--- | :--- |
-| `HUDBAFB0` | [201013 R1 PAK](https://github.com/Ech35/CarPlay-Sinjet-HUD/releases/download/v0.3.0/mcu_HUDBAFB0_201013.pak) | [版本说明](../releases/hud-bafb0-201013-r1.md) · [从底包构建](build.md#fb0-专用固件) |
-| `HUDBASA0` | **[231010 R12 PAK](https://github.com/Ech35/CarPlay-Sinjet-HUD/releases/download/v0.3.0/mcu_HUDBASA0_231010_R12.pak)** | [版本变化](../releases/hud-basa0-231010-r12.md) · [设置与使用](sa0-r12.md) · [构建源码](../src/hud-sa0-r12/README.md) |
+| `HUDBAFB0` | **[201014 R2 PAK](https://github.com/Ech35/CarPlay-Sinjet-HUD/releases/download/v0.4.0/mcu_HUDBAFB0_201014_R2.pak)** | [配套教程](fb0-r2-u6a-r3.md) · [版本说明](../releases/hud-bafb0-201014-r2.md) · [源码](../src/hud-bafb0-r2/README.md) |
+| `HUDBASA0` | **[231010 R12 PAK](https://github.com/Ech35/CarPlay-Sinjet-HUD/releases/download/v0.4.0/mcu_HUDBASA0_231010_R12.pak)** | [版本变化](../releases/hud-basa0-231010-r12.md) · [设置与使用](sa0-r12.md) · [构建源码](../src/hud-sa0-r12/README.md) |
 | [HUDBACA0](https://github.com/bylinxx/SinjetHUDTool/releases/tag/1.0) · 车友外部方案 | [固件与iOS刷写器](https://github.com/bylinxx/SinjetHUDTool/releases/tag/1.0) | [bylinxx/SinjetHUDTool](https://github.com/bylinxx/SinjetHUDTool)：**仅图标补充**，后续拓展功能需自行适配 |
 
 上表是改装成品。用于资源适配的原厂底包见[信界 HUD 原厂固件存档](https://github.com/Ech35/CarPlay-Sinjet-HUD/releases/tag/sinjet-hud-stock-20261127)。
 
-FB0 补图基于同型号 201012，内部版本为 20201013，增加 40–85 共 46 个槽位。四个仪表主题共用一套 68×68 导航图。该版本已据实机反馈刷写成功。
+FB0 R2内部版本为20201014，在R1上增加底部V2三栏及灰蓝路线条，配套U6A R3；新增功能待实机，原CAN/主题配置保留。历史[201013 R1](https://github.com/Ech35/CarPlay-Sinjet-HUD/releases/download/v0.3.0/mcu_HUDBAFB0_201013.pak)补图基于同型号201012，增加 40–85 共 46 个槽位。四个仪表主题共用一套 68×68 导航图。该版本已据实机反馈刷写成功。
 
 SA0最新R12内部20231010，继承R7显示通道及R11启停功能，标准/BM巡航数字改为20像素。新字号离线通过、待实屏；R11启停已有正常使用反馈。配套U5仍选R24a，见[使用与启停菜单](sa0-r12.md)。只需要既有显示且已刷R7时可以保留，不必降级或重复刷写。
 
@@ -47,7 +49,7 @@ SA0最新R12内部20231010，继承R7显示通道及R11启停功能，标准/BM�
 
 | 平台 | 下载 | 说明 |
 | :--- | :--- | :--- |
-| **Android 6.0+** | **[信界 HUD 刷写器 0.3.0 APK](https://github.com/Ech35/CarPlay-Sinjet-HUD/releases/download/v0.3.0/SinjetHUD-Flasher-0.3.0.apk)** | [六步教程](hud-flasher.md) · [源码](https://github.com/Ech35/CarPlay-Sinjet-HUD/releases/download/v0.3.0/SinjetHUD-Flasher-0.3.0-source.zip) · [SHA-256](https://github.com/Ech35/CarPlay-Sinjet-HUD/releases/download/hud-flasher-v0.3.0/SHA256SUMS.txt) |
+| **Android 6.0+** | **[信界 HUD 刷写器 0.3.0 APK](https://github.com/Ech35/CarPlay-Sinjet-HUD/releases/download/v0.4.0/SinjetHUD-Flasher-0.3.0.apk)** | [六步教程](hud-flasher.md) · [源码](https://github.com/Ech35/CarPlay-Sinjet-HUD/releases/download/v0.4.0/SinjetHUD-Flasher-0.3.0-source.zip) · [SHA-256](https://github.com/Ech35/CarPlay-Sinjet-HUD/releases/download/hud-flasher-v0.3.0/SHA256SUMS.txt) |
 | iOS | [bylinxx / SinjetHUDTool](https://github.com/bylinxx/SinjetHUDTool) · [1.0 Release](https://github.com/bylinxx/SinjetHUDTool/releases/tag/1.0) | 独立车友工具；部分构建似乎会因块验证阻止补图包导入，见[核对范围](hud-flasher.md#ios-车友工具与块校验不通过) |
 
 HUD 刷写器导入 PAK；盒子刷写工具导入 IMG，两者不能混用。Android 工具的版本号不等于 HUD 固件版本，不需要因此更换设备对应的固件。

@@ -1,0 +1,1093 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+	<meta http-equiv="pragma" content="no-cache">
+	<meta http-equiv="Cache-Control" content="no-cache, must-revalidate">
+	<meta http-equiv="expires" content="0">
+	<title>无线 CarPlay 后台设置</title><meta name="color-scheme" content="dark">
+	<link rel="stylesheet" href="/css/weui.min.css">
+	<script src="/js/weui.min.js"></script>
+	<script src="/js/cpbox.js"></script>
+	<style>
+		.title { margin-top: .77em; margin-bottom: .3em; padding-left: 15px; padding-right:
+		15px; background: #ddd; font-size: 1.6rem; } 
+		#txt11 { font-size: 1.2rem; color: #999999 } 
+		input::-webkit-input-placeholder {color: #ccc; } 
+		input::input-placeholder { color: #ccc; }
+		textarea::-webkit-input-placeholder { color: #ccc; }
+		textarea::input-placeholder { color: #ccc; }
+		.hide {display: none;}
+	</style>
+<style>*[hidden] {display:none!important}
+html,body {margin:0;background:#0d1715;color:#edf5f1;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei",sans-serif}
+#u6-stage {
+    --ink:#edf4f1;--muted:#a1b8af;--green:#9ee6c6;--line:#29423a;
+    --panel:#15231f;--raised:#1c332a;--base:#101b18;
+    max-width:460px;margin:10px auto;box-sizing:border-box;padding:18px 15px 10px;
+    background:var(--base);border:1px solid var(--line);border-radius:22px;
+}
+#u6-stage * {box-sizing:border-box}
+.u6-eyebrow {color:var(--muted);font-size:12px;text-align:right;margin-bottom:7px}
+.u6-header h1 {font-size:clamp(20px,6vw,28px);line-height:1.26;margin:0 0 16px;letter-spacing:-.025em}
+.u6-device {display:flex;align-items:center;gap:11px;border:1px solid #2b4a3e;background:#163027;border-radius:15px;padding:12px}
+.u6-glyph {flex:0 0 38px;height:38px;display:grid;place-items:center;color:var(--green);background:#214537;border-radius:11px}
+.u6-glyph svg {width:23px;height:23px}
+.u6-device-text {flex:1;min-width:0}
+.u6-device-text strong,.u6-device-text small {display:block;overflow-wrap:anywhere}
+.u6-device-text small,.u6-diagnostics small {font-size:12px;color:var(--muted)}
+.u6-chip {font-size:11px;color:var(--green);background:#204235;padding:4px 7px;border-radius:999px;white-space:nowrap}
+.u6-chip[data-state="error"] {color:#ffb9b0;background:#482d27}
+.u6-tabs {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;padding:4px;border:1px solid var(--line);background:#12201b;border-radius:13px;margin:14px 0}
+.u6-tabs button {border:0;min-height:42px;border-radius:9px;background:none;color:var(--muted);font:inherit;font-size:13px;font-weight:600}
+.u6-tabs button[aria-pressed="true"] {background:#204136;color:var(--green)}
+#u6-stage h2,#u6-stage .title {font-size:14px;line-height:1.5;background:none;color:var(--muted);font-weight:600;padding:0;margin:18px 3px 9px}
+#u6-stage .weui-cell {background:var(--panel);color:var(--ink);padding:11px 12px;min-height:47px;border-inline:1px solid var(--line)}
+#u6-stage .weui-cell:before {border-color:var(--line);right:12px;transform:none}
+#u6-stage .weui-cell__ft {color:var(--green);margin-left:10px;overflow-wrap:anywhere}
+#u6-stage .title + .weui-cell {border-top:1px solid var(--line);border-radius:12px 12px 0 0}
+#u6-stage .cells > .weui-cell:last-child {border-bottom:1px solid var(--line);border-radius:0 0 12px 12px}
+#u6-stage .weui-panel {padding:8px 0;margin:0;color:var(--muted);background:transparent}
+#u6-stage .weui-panel:before,#u6-stage .weui-panel:after {display:none}
+#u6-stage .weui-loadmore {margin:12px 0 15px;width:auto;text-align:left}
+#u6-stage #txt11 {color:var(--muted);font-size:13px}
+#u6-stage .weui-btn {background:var(--raised);color:var(--green);font-size:14px;border-radius:10px}
+.u6-card {background:var(--panel);border:1px solid var(--line);border-radius:14px;margin-bottom:14px}
+.u6-nav-card {padding:13px}
+.u6-diagnostics {padding:13px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.u6-diagnostics small {display:block;margin-top:3px}
+.u6-diagnostics input {appearance:none;flex:0 0 43px;height:25px;border-radius:999px;background:#32453d;position:relative}
+.u6-diagnostics input::before {content:"";position:absolute;width:19px;height:19px;border-radius:100%;background:#e1ece6;top:3px;left:3px}
+.u6-diagnostics input:checked {background:#388767}
+.u6-diagnostics input:checked::before {left:21px}
+.u6-hint {color:var(--muted);font-size:12px;line-height:1.6;margin:9px 12px 11px;overflow-wrap:anywhere}
+.u6-nav-card .u6-hint {margin-left:0;margin-right:0}
+.u6-actions {border-top:1px solid var(--line);padding:12px;display:flex;gap:8px;flex-wrap:wrap}
+.u6-button {background:var(--raised);color:var(--ink);border:1px solid var(--line);border-radius:10px;
+    min-height:44px;padding:9px 12px;font:inherit;font-size:13px;font-weight:600;display:inline-flex;align-items:center}
+.u6-button:disabled {opacity:.55}
+.u6-button[aria-pressed="true"] {color:var(--green);border-color:#388767}
+.u6-test-controls {display:flex;flex-wrap:wrap;gap:8px;padding:0 13px 13px}
+.u6-test-card > p {margin:8px 13px 12px}
+.u6-danger {color:#ffb9af}
+.u6-card details {border-top:1px solid var(--line);padding:12px}
+.u6-card details summary {cursor:pointer;color:var(--ink)}
+.u6-card pre {color:#c4d9d1;white-space:pre-wrap;overflow-wrap:anywhere;max-height:310px;overflow:auto;margin-top:12px;font-size:11px}
+.u6-counts {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:1px solid var(--line);border-radius:10px;overflow:hidden;margin:13px 0}
+.u6-counts div {min-width:0;text-align:center;padding:9px 0}
+.u6-counts div+div {border-left:1px solid var(--line)}
+.u6-counts strong,.u6-counts span {display:block;overflow-wrap:anywhere}
+.u6-counts strong {color:var(--green);font-size:19px}
+.u6-counts span {color:var(--muted);font-size:12px}
+#u6-stage footer {text-align:center;color:var(--muted);font-size:11px;border-top:1px solid var(--line);padding:11px 0 2px;margin-top:18px}
+@media(max-width:490px) {#u6-stage{margin:9px;max-width:none}}
+</style>
+</head>
+<body ontouchstart>
+<div class="container" id="container"></div>
+<script type="text/html" id="tpl_home">
+<main id="u6-stage" class="page">
+<header class="u6-header">
+  <div class="u6-eyebrow">本地管理</div>
+  <h1>无线 CarPlay 后台设置</h1>
+  <div class="u6-device">
+    <span class="u6-glyph" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 8a15 15 0 0 1 18 0M6 12a10 10 0 0 1 12 0M9 16a5 5 0 0 1 6 0"/><circle cx="12" cy="20" r=".7"/></svg></span>
+    <div class="u6-device-text"><strong id="u6-name">正在读取设备</strong><small id="u6-version">正在读取版本</small></div>
+    <span class="u6-chip" id="u6-connection" role="status">盒子在线</span>
+  </div>
+</header>
+<nav class="u6-tabs" aria-label="管理栏目">
+  <button type="button" data-u6-tab="settings" aria-pressed="true">常用设置</button>
+  <button type="button" data-u6-tab="nav" aria-pressed="false">路引诊断</button>
+  <button type="button" data-u6-tab="maintenance" aria-pressed="false">维护</button>
+</nav>
+<section data-u6-pane="settings"><div class="cells">
+		<div class="title" id="txt0"></div>
+		<div class="weui-cell">
+			<div class="weui-cell__bd"><p id="txt1"></p></div>
+			<div class="weui-cell__ft" id="fw_no"></div>
+		</div>
+		<div class="weui-cell">
+			<div class="weui-cell__bd"><p id="txt21"></p></div>
+			<div class="weui-cell__ft" id="time"></div>
+		</div>
+	</div>
+	<div class="cells">
+		<div class="title" id="txt2"></div>
+		<a class="weui-cell weui-cell_access" id="div_mod" href="javascript:onSelModel();">
+			<div class="weui-cell__bd"><p id="txt3"></p></div>
+			<div class="weui-cell__ft" id="model"></div>
+		</a>
+		<a class="weui-cell weui-cell_access" id="div_rst" href="javascript:onRst();">
+			<div class="weui-cell__bd"><p id="txt19"></p></div>
+			<div class="weui-cell__ft" id="rst"></div>
+		</a>
+		<a class="weui-cell weui-cell_access" id="div_wif" href="javascript:onWiFi();">
+			<div class="weui-cell__bd"><p>WiFi AP</p></div>
+			<div class="weui-cell__ft" id="wifi"></div>
+		</a>
+		<a class="weui-cell weui-cell_access" id="ly1301" href="javascript:onSelFunction();">
+			<div class="weui-cell__bd"><p>功能切换</p></div>
+			<div class="weui-cell__ft" id="func"></div>
+		</a>
+		<a class="weui-cell weui-cell_access" id="div_mic" href="javascript:" onclick="onSelVals(this,lb3)">
+			<div class="weui-cell__bd"><p>录音方式</p></div>
+			<div class="weui-cell__ft" id="mic">默认</div>
+		</a>
+		<a class="weui-cell weui-cell_access" id="div_mouse" href="javascript:onSelMouse();">
+			<div class="weui-cell__bd"><p>鼠标模式</p></div>
+			<div class="weui-cell__ft" id="mouse">默认</div>
+		</a>
+		<a class="weui-cell weui-cell_access" id="div_vid" href="javascript:" onclick="onSelVals(this,lb2)">
+			<div class="weui-cell__bd"><p id="txt17"></p></div>
+			<div class="weui-cell__ft" id="vid">Default</div>
+		</a>
+		<a class="weui-cell weui-cell_access" id="div_aud" href="javascript:" onclick="onSelVals(this,lb4)">
+			<div class="weui-cell__bd"><p id="txt18"></p></div>
+			<div class="weui-cell__ft" id="aud">Default</div>
+		</a>
+		<a class="weui-cell weui-cell_access" id="div_icon" href="javascript:onSelIcon();">
+			<div class="weui-cell__bd"><p>车标选择</p></div>
+			<div class="weui-cell__ft" id="icon">HOME</div>
+		</a>
+		<a class="weui-cell weui-cell_access" id="div_delay" href="javascript:" onclick="onSelVals(this,lb3)">
+			<div class="weui-cell__bd"><p id="txt20"></p></div>
+			<div class="weui-cell__ft" id="delay"></div>
+		</a>
+		<a class="weui-cell weui-cell_access" id="div_gps" href="javascript:" onclick="onSelVals(this,lb2)">
+			<div class="weui-cell__bd"><p>GPS</p></div>
+			<div class="weui-cell__ft" id="gps"></div>
+		</a>
+        <a class="weui-cell weui-cell_access" id="div_res" href="javascript:onSelRes();">
+			<div class="weui-cell__bd"><p>分辨率</p></div>
+			<div class="weui-cell__ft" id="res"></div>
+		</a>
+		<a class="weui-cell weui-cell_access" id="div_hi" href="javascript:" onclick="onSelVals(this,lb2)">
+			<div class="weui-cell__bd"><p>HiCar布局</p></div>
+			<div class="weui-cell__ft" id="hicar">默认</div>
+		</a>
+		<a class="weui-cell weui-cell_access" id="div_led" href="javascript:" onclick="onSelVals(this,lb2)">
+			<div class="weui-cell__bd"><p>LED</p></div>
+			<div class="weui-cell__ft" id="led"></div>
+		</a>
+		<a class="weui-cell weui-cell_access" id="div_led2" href="javascript:" onclick="onSelVals(this,ledlb,'led')">
+			<div class="weui-cell__bd"><p>LED</p></div>
+			<div class="weui-cell__ft" id="led2"></div>
+		</a>
+		<a class="weui-cell weui-cell_access" id="div_dis" href="javascript:" onclick="onSelVals(this,lb2)">
+			<div class="weui-cell__bd"><p>自适应模式</p></div>
+			<div class="weui-cell__ft" id="display"></div>
+		</a>
+		<a class="weui-cell weui-cell_access" id="div_aa" href="javascript:onSelAA();">
+			<div class="weui-cell__bd"><p id="aav"></p></div>
+			<div class="weui-cell__ft" id="aa"></div>
+		</a>
+	</div>
+</section>
+<aside hidden><div class="cells">
+        <div class="title" id="txt4"></div>
+		<div class="weui-cell">
+			<div class="weui-cell__hd"><label class="weui-label" id="txt5"></label></div>
+			<div class="weui-cell__bd"><input class="weui-input" type="text" id="txt_brand"></div>
+		</div>
+		<div class="weui-cell">
+			<div class="weui-cell__hd"><label class="weui-label" id="txt6"></label></div>
+			<div class="weui-cell__bd"><input class="weui-input" type="text" id="txt_model"></div>
+		</div>
+		<div class="weui-cell">
+			<div class="weui-cell__hd"><label class="weui-label" id="txt7"></label></div>
+			<div class="weui-cell__bd"><input class="weui-input" type="text" id="txt_year"></div>
+		</div>
+		<div class="weui-cell log7">
+			<div class="weui-cell__hd"><label class="weui-label" id="txt14"></label></div>
+			<div class="weui-cell__bd"><input class="weui-input" type="text" id="txt_hu"></div>
+		</div>
+		<div class="weui-cell log7">
+			<div class="weui-cell__hd"><label class="weui-label" id="txt15"></label></div>
+			<div class="weui-cell__bd"><input class="weui-input" type="text" id="txt_hut"></div>
+		</div>
+		<div class="weui-cell log7">
+			<div class="weui-cell__hd"><label class="weui-label" id="txt16"></label></div>
+			<div class="weui-cell__bd"><input class="weui-input" type="text" id="txt_email"></div>
+		</div>
+		<div class="weui-cells__title" style="color: #111;"><label id="txt8"></label><label>:</label></div>
+		<div class="weui-cells weui-cells_form">
+			<div class="weui-cell">
+				<div class="weui-cell__bd">
+					<textarea class="weui-textarea" rows="5" id="txt_desc"></textarea>
+				</div>
+			</div>
+		</div>
+		<a href="javascript:onCommit();" class="weui-btn weui-btn_primary" id="txt9"></a>
+	</div>
+</aside>
+<section data-u6-pane="nav" hidden>
+  <h2>CarPlay 路引</h2>
+  <div class="u6-card u6-nav-card">
+    <strong id="u6-phase">正在读取会话</strong>
+    <p class="u6-hint">停车后在 Apple 地图开始导航。测试结束后在维护页导出日志。</p>
+    <div class="u6-counts">
+      <div><strong id="u6-route">0</strong><span>路线更新</span></div>
+      <div><strong id="u6-turn">0</strong><span>转向动作</span></div>
+      <div><strong id="u6-lane">0</strong><span>车道引导</span></div>
+    </div>
+    <p class="u6-hint" id="u6-handshake">本次开机累计</p>
+  </div>
+  <h2>订阅时机对照</h2>
+  <div class="u6-card u6-test-card">
+    <p class="u6-hint" id="u6-test-mode">正在读取订阅模式</p>
+    <div class="u6-test-controls">
+      <button type="button" id="u6-mode-a" class="u6-button" aria-pressed="false" disabled>A · 认证后自动</button>
+      <button type="button" id="u6-mode-b" class="u6-button" aria-pressed="false" disabled>B · 手动延后</button>
+    </div>
+    <p class="u6-hint">默认在原厂认证完成后自动订阅。切换模式后需重连 CarPlay。B 组等车机界面稳定再点「发送一次订阅」。</p>
+    <div class="u6-actions">
+      <button type="button" id="u6-manual-send" class="u6-button" disabled>发送一次订阅</button>
+    </div>
+    <p class="u6-hint" id="u6-transport" role="status"></p>
+  </div>
+</section>
+<section data-u6-pane="maintenance" hidden>
+  <h2>诊断与日志</h2>
+  <div class="u6-card">
+    <label class="u6-diagnostics"><span><strong>诊断日志</strong><small>记录识别、订阅和导航回包 · 开机默认开启</small></span>
+      <input id="u6-log-switch" type="checkbox" role="switch" aria-label="诊断日志" disabled>
+    </label>
+    <p class="u6-hint" id="u6-log-status" role="status">正在读取日志状态</p>
+    <div class="u6-actions"><a class="u6-button" href="/cgi-bin/u6diag.cgi?action=download" download="u6a-8952-r1c-log.txt">导出诊断日志</a>
+      <button type="button" id="u6-clear" class="u6-button u6-danger" disabled>清空日志</button>
+    </div>
+    <details id="u6-preview"><summary>查看诊断快照</summary><pre id="u6-log-text">正在读取</pre></details>
+  </div>
+</section>
+<footer>U6A · HUD 导航诊断 R1c</footer>
+</main>
+</script>
+<script>
+	var mData = { model: {}, icon: {}};
+	var ledlb = ['开启', '关闭'];
+	var lb2 = ['Default', 'Mode 1'];
+	var lb3 = ['Default', 'Mode 1', 'Mode 2'];
+	var lb4 = ['Default', 'Mode 1', 'Mode 2', 'Mode 3'];
+	window.onload = my_onload;
+
+	function getLed_1_Options(appver) {
+		if (appver === '2807') {
+			return lb3;
+		}
+		return lb2;
+	}
+
+	function si(i,n) {
+		var d = document.getElementById(i);
+		if (d) d.innerHTML = n;
+	}
+
+	function hd(n,v,a,h) {
+		var d = document.getElementById(n);
+		if (d) {
+			for (var i of a.split(',')) { 
+				var r = i.split('-');
+				if (r.length == 2) {
+					if (v > r[0] && v < r[1]) {
+						h = !h;
+						break;
+					}
+				} else if (i == v) {
+					h = !h;
+					break;
+				} else if (i[0] == '!' && i.slice(1) == v) {
+					break;
+				}
+			}
+			if (h) d.className = 'hide';
+		}
+	}
+
+	function hp(i) {
+		var d = document.getElementById(i);
+		if (d) d.parentElement.className = 'hide';
+	}
+
+	function hdaud(v) {
+		var a = '1284,1502,1334,1301,1335,1501,1344,1345,1119,1260,1263,1348,1350,1510,1511,1517,1518,1533,1534,1535,1537,1538,1539,1543,'+
+				'2344,2345,2348,2539,2517,1503,2562,3301,3303,2726,3304,3302,3309,3310,9102,9103,9104,9105,9151,9152,9154,9155,8952,3348,'+
+				'3372,3380,3381,3384,2934,2935,10001,10002,10103,10105,9109,10107,10108,10301,9101,10106,9110,10303';
+		var d = document.getElementById('div_aud');
+		if (d) {
+			for (var i of a.split(',')) { 
+				if (i == v) {
+					return;
+				}
+			}
+			if ((v > '2600' && v < '2660') || (v > '2700' && v < '2760') || (v > '2800' && v < '2870') || (v > '2879' && v < '2900' && v != '2885')){
+				return;
+			}
+			else if(v > '2943' && v < '2999') {
+				return;
+			}
+			else if((v > '3000' && v < '3041') || (v > '3070' && v < '3100')) {
+				return;
+			}
+			else if((v > '3400' && v < '3500')) {
+				return;
+			}
+			else if((v > '8700' && v < '8761')) {
+				return;
+			}
+			else if((v > '8800' && v < '8950')) {
+				return;
+			}
+			else if (v > '10199' && v < '10300') {
+				return;
+			}
+			d.style.display = 'none';
+		}
+	}
+
+	function hdwif(v) {
+		var a = '1501,1512,1506,1533,1534,1535,1536,1537,1538,1503,2562,2934,2935,3372,3380,3381,3384';
+		var d = document.getElementById('div_wif');
+		if (d) {
+			for (var i of a.split(',')) { 
+				if (i == v) {
+					return;
+				}
+			}
+			
+			if (v > '2600' && v < '2858') {
+				return;
+			}
+			else if(v > '2943' && v < '2999') {
+				return;
+			}
+			else if(v > '3200' && v < '3300') {
+				return;
+			}
+			else if(v > '3000' && v < '3100') {
+				return;
+			}
+			else if(v > '3339' && v < '3370') {
+				return;
+			}
+			else if((v > '8700' && v < '8950')) {
+				return;
+			}
+			else if (v > '9000' && v < '9100') {
+				return;
+			}
+			else if (v > '10199' && v < '10300') {
+				return;
+			}
+			d.style.display = 'none';
+		}
+	}
+	
+	function hdmic(v) {
+		var a = '1332,1333,1302,1343,1349,1520,2343,2859,2860,2871,2873,2862,2867,2868,3302,3304,3305,3310,8951,8952,9103,9105,2858,2887,2888,9152,9154,9109,9110';
+		var d = document.getElementById('div_mic');
+		if (d) {
+			for (var i of a.split(',')) { 
+				if (i == v) {
+					return;
+				}
+			}
+			if (v > '2650' && v < '2660') {
+				return;
+			}
+			d.style.display = 'none';
+		}
+	}
+
+	function hdvid(v) {
+		var a = '1284,1502,1333,1301,1335,1343,1332,1119,1349,1350,1520,2343,2860,2862,2861,2866,3301,3302,2865,'+
+				'3303,3304,2869,2867,2859,3305,2726,3309,3310,9102,9103,9104,9105,9151,9155,8952,2858,10001,10002,9109,9101';
+
+		var d = document.getElementById('div_vid');
+		if (d) {
+			for (var i of a.split(',')) { 
+				if (i == v) {
+					return;
+				}
+			}
+			if ((v > '2650' && v < '2660') || (v > '2879' && v < '2900' && v != '2885' && v != '2887')) {
+				return;
+			} 
+			d.style.display = 'none';
+		}
+	}
+	
+	function hdconn(v) {
+		var a = '1333,1343,1332,1349,1520,2343,2860,2862,3302,3304,2867,2859,3305,3310,8952,9103,9105,2858,9152,9109';
+		var d = document.getElementById('div_conn');
+		if (d) {
+			for (var i of a.split(',')) { 
+				if (i == v) {
+					return;
+				}
+			}
+			if (v > '2650' && v < '2660') {
+				return;
+			}
+			d.style.display = 'none';
+		}
+	}
+
+	function hdgps(v) {
+		var a = '1333,1501,1344';
+		var d = document.getElementById('div_gps');
+		if (d) {
+			for (var i of a.split(',')) { 
+				if (i == v) {
+					return;
+				}
+			}
+			
+			if(v == '2705')
+			{
+				d.style.display = 'none';
+			}
+			
+			if (v == '1533' || v == '1537' || v == '2562') 
+			{
+				return;
+			}
+			else if (v > '2700' && v < '2761') {
+				return;
+			}
+			else if(v > '2800' && v < '2858') {
+				return;
+			}
+			else if(v > '2943' && v < '2999') {
+				return;
+			}
+			else if(v > '3200' && v < '3300') {
+				return;
+			}
+			else if (v > '3000' && v < '3041') {
+				return;
+			}
+			else if (v > '3070' && v < '3100') {
+				return;
+			}
+			else if (v > '8700' && v < '8761') {
+				return;
+			}
+			else if (v > '8800' && v < '8950') {
+				return;
+			}
+			else if (v > '9000' && v < '9100') {
+				return;
+			}
+			d.style.display = 'none';
+		}
+	}
+
+	function hdled(v) {
+		var a = '2721,2723,2724,2865,2806,2807,2808,2810,2812,2814,2772,2858,9151,9152,9153,9154,9155,9109,9110';
+		var d = document.getElementById('div_led');
+		if (d) {
+			for (var i of a.split(',')) { 
+				if (i == v) {
+					return;
+				}
+			}
+			
+			if(v > '5001' && v < '8950') {
+				return;
+			} else if (v > '9000' && v < '9102') {
+				return;
+			}
+			
+			d.className = 'hide';
+		}
+	}
+
+	function hdled2(v) {
+		var a = '2859,2734,2872,2873,3301,3302,3303,3304,3305,9102,9103,9104,9105,8950,8951,8952,3321,10001,10002';
+		var d = document.getElementById('div_led2');
+		if (d) {
+			for (var i of a.split(',')) { 
+				if (i == v) {
+					return;
+				}
+				if (v > '2879' && v < '2900') {
+					return;
+				}
+			}
+			d.className = 'hide';
+		}
+	}
+
+	function setValue(v,n,hd=false) {
+		if (v != null) {
+			si(n, v);
+		} else if (hd) {
+			hp(n);
+		}
+	}
+
+	function setIndex(i,n,a=lb2,hd=false) {
+		if (i != null && i < a.length) {
+			si(n,a[i]);
+		} else if (hd) {
+			hp(n);
+		}
+	}
+
+	var appver = "";
+    var resolution = ['默认', '848x480', '1024x576', '1280x720', '1920x1080', '1024x384', '1280x480', '1920x720'];
+	function my_onload() {
+		go_tpl("tpl_home");
+		u6Boot();
+		fetch("/cgi-bin/index.cgi?id=host").then(r => r.json()).then(j => {
+			u6Host(j);
+			var rs = j.res;
+			if (j.sys != null && j.sys.appver != null) {
+				if (j.update == 4) {
+					mData.appver = '00000000' + j.sys.appver.substr(8);
+				} else {
+					mData.appver = j.sys.appver;
+				}
+				appver = j.sys.appver.split('.')[1];
+			} else {
+				mData.appver = "0";
+			}
+			hd('ly1301',appver,'1301',true);
+			if (appver != '1260') { document.styleSheets[0].addRule('.log7', 'display: none'); }
+			//hd('div_mic',appver,'1332,1333,1302,1343,1349,1520,2343',true);
+			hd('div_mouse',appver,'1350,2861,2866,3301,3303,2869,2865,!2887,!2888,2880-2899,3309,9102,9104,9151,9155,10001,10002,9101',true);
+			hd('div_icon',appver,'1349,2871,2873,8951,2735,2858,2859,2860,3101,2862,2867,2868,2887,3302,3304,3305,3310,9103,9105,9152,9154',true);
+            hd('div_res',appver,'2735,2858,2859,2860,3101,2862,2867,2868,3302,3304,3305,3310,9103,9105,9152,9110',true);
+			//hd('div_vid',appver,'1284,1502,1333,1301,1335,1343,1332,1119,1349,1350,1520,2343,2860',true);
+			//hd('div_conn',appver,'1333,1343,1332,1349,1520,2343',true);
+			hdaud(appver);
+			hdwif(appver);
+			hdmic(appver);
+			hdvid(appver);
+			hdconn(appver);
+			hdgps(appver);
+			hdled(appver);
+			hdled2(appver);
+			hd('div_dis',appver,'2870,2872,8950',true);
+			document.getElementById('div_mod').style.display = "none";
+			si("fw_no", mData.appver);
+			for (var i = 0; i < rs.txt.length; i++) { si("txt" + i, rs.txt[i]); }
+			for (var key in rs.fix) {
+				var ele = document.getElementById('txt_' + key);
+				if (ele) { ele.placeholder = rs.fix[key]; }
+			}
+			if (rs.model != null) { mData.model = rs.model; }
+			if (rs.icon != null && j.icons != null) {
+                mData.icon['home'] = rs.icon['home'];
+                for (var i of j.icons) {
+                    if (Object.hasOwn(rs.icon, i)) {
+                        mData.icon[i] = rs.icon[i];
+                    }
+                }
+            }
+			if (j.sn == null) {
+				mData.sn = '##';
+			} else {
+				mData.sn = j.sn;
+			}
+			if (j.bt != null) { mData.bt = j.bt; }
+			if (j.wifi != null) { mData.wifi = j.wifi; }
+			if (j.model != null) {
+				var model = '';
+				if (j.model in mData.model) {
+					model = mData.model[j.model];
+				} else if ('NA' in mData.model) {
+					model = mData.model['NA']; 
+				}
+				si('model', model);
+                model = Number(j.model);
+                if (model < resolution.length) {
+                    si('res', resolution[model]);
+                } else {
+                    si('res', resolution[0]);
+                }
+			}
+			if (j.mic != null && j.mic < lb3.length) { 
+				si('mic', lb3[j.mic]); 
+				si('mouse', lb3[j.mic]); 
+			}
+			if (j.icon == null) {
+				document.getElementById('div_icon').style.display = "none";
+			} else {
+				var icon = '';
+				if (j.icon in mData.icon) {
+					icon = mData.icon[j.icon]; 
+				} else if ('home' in mData.icon) {
+					icon = mData.icon['home']; 
+				}
+				si('icon', icon);
+			}
+			setValue(j.otp, "time", true);
+			setIndex(j.vid, "vid");
+			setIndex(j.aud, "aud", lb4);
+			setIndex(j.delay, "delay", lb3);
+			setIndex(j.gps, "gps");
+			setValue(j.sig, "wifi");
+			setIndex(j.hicar, "hicar", lb2, true);
+			var ledOptions = getLed_1_Options(appver);
+			setIndex(j.led, "led", ledOptions);
+			setIndex(j.led, "led2", ledlb);
+			setIndex(j.display, "display");
+			cpbox_init(j);
+			if ('aa' in j) {
+				si('aav', rs.txt[17]);
+				setaa(j);
+			} else {
+				hp('aa');
+			}
+		}).catch(e => {
+			si("container", e);
+			setTimeout(my_onload, 3000);
+		});
+	}
+
+	function setaa(j) {
+		if (j.aa.length == 8) {
+			if (j.aa[0] == '2') {
+				si('aa', lb3[0]);
+			} else if (j.aa[0] == 'x') {
+				si('aa', lb3[2]);
+			} else {
+				si('aa', lb3[1]);
+			}
+		} else {
+            si('aa', lb3[1]);
+        }
+        if (j.aa.length > 0) {
+            var t = '2' + j.aa.substr(1);
+            var now = new Date();
+            var B = '';
+            var C = '';
+            if (now.getUTCMonth() == 11) {
+                B += (now.getUTCFullYear() + 1) * 10000 + 100 + now.getUTCDate();
+            } else {
+                B += now.getUTCFullYear() * 10000 + (now.getUTCMonth() + 2) * 100 + now.getUTCDate();
+            }
+            C += (now.getUTCFullYear() + 1) * 10000 + (now.getUTCMonth() + 1) * 100 + now.getUTCDate();
+            if (t < B || t > C) {
+                aa_update();
+            }
+        }
+	}
+
+	function heart() {
+		fetch("/cgi-bin/index.cgi?id=host").then(r => r.json()).then(j => {
+			if (j.model != null) { 
+				si('model', mData.model[j.model]); 
+			} else {
+				setTimeout(heart, 3000);
+			}
+		}).catch(e => {
+			si('model', e.name);
+			setTimeout(heart, 3000);
+		});
+	}
+
+	function go_tpl(n) {
+		var c = document.getElementById("container");
+		var h = document.getElementById(n);
+		c.innerHTML = h.innerHTML;
+	}
+
+	function onSelAA() {
+		var aa = [
+			{label: lb3[0], value: 1},
+			{label: lb3[1], value: 0},
+            {label: lb3[2], value: 2}
+		];
+		weui.picker(aa, {
+			onChange: function(result) {
+				console.log(JSON.stringify(result));
+			},
+			onConfirm: function(result) {
+				var url = "/cgi-bin/index.cgi?id=set&aa=" + result[0].value;
+				fetch(url).then(r => r.json()).then(j => {
+					if (j.code != 0) {
+						si('aa', "errcode=" + j.code);
+					} else {
+						fetch('/cgi-bin/index.cgi?id=host').then(r => r.json()).then(j => 
+							setaa(j)).catch(e => alert(e));
+					}
+				}).catch(e => {
+					si('aa', 'errname=' + e.name);
+				});
+			}
+		});
+	}
+
+	function onSelModel() {
+		var models = [];
+		for (var m in mData.model) {
+			models.push({
+				label: mData.model[m],
+				value: m
+			});
+		}
+		weui.picker(models, {
+			onChange: function(result) {
+				console.log(JSON.stringify(result));
+			},
+			onConfirm: function(result) {
+				var url = "/cgi-bin/index.cgi?id=set&model=" + result[0].value;
+				si("model", result[0].label);
+				fetch(url).then(r => r.json()).then(j => {
+					if (j.code != 0) {
+						si("model", "fail (" + j.code + ")");
+						setTimeout(heart, 3000);
+					}
+				}).catch(e => {
+					si("model", e.name);
+					setTimeout(heart, 3000);
+				});
+			}
+		});
+	}
+
+	function onRst() {
+		var funcs = [
+			{label: document.getElementById("txt19").innerHTML, value: "1"},
+		];
+		weui.picker(funcs, {
+			onChange: function(result) {
+				console.log(JSON.stringify(result));
+			},
+			onConfirm: function(result) {
+				var url = "/cgi-bin/index.cgi?id=set&rst=" + result[0].value;
+				fetch(url).then(r => r.json()).then(j => {
+					if (j.code != 0) {
+						si("rst", "fail (" + j.code + ")");
+					} else {
+						si("rst", "OK");
+					}
+				}).catch(e => {
+					si("rst", e.name);
+				});
+			}
+		});
+	}
+
+	function onWiFi() {
+		var sig = [];
+		if(appver == '1501' || appver == '1506' || appver == '1503') {
+			sig = [36,149,161];
+		} else {
+			sig = [6,36,149,161];
+		}
+		var funcs = [];
+		for (var s of sig) {
+			funcs.push({label: s});
+		}
+		weui.picker(funcs, {
+			onChange: function(result) {
+				console.log(JSON.stringify(result));
+			},
+			onConfirm: function(result) {
+				var url = "/cgi-bin/index.cgi?id=set&wifi=" + result[0].label;
+				si("wifi", result[0].label);
+				fetch(url).then(r => r.json()).then(j => {
+					if (j.code != 0) {
+						si("wifi", "fail (" + j.code + ")");
+					}
+				}).catch(e => {
+					si("wifi", e.name);
+				});
+			}
+		});
+	}
+
+	function onSelFunction() {
+		var funcs = [
+			{label: "HiCar", value: "hicar"},
+			{label: "CarPlay", value: "carplay"}
+		];
+		weui.picker(funcs, {
+			onChange: function(result) {
+				console.log(JSON.stringify(result));
+			},
+			onConfirm: function(result) {
+				var url = "/cgi-bin/index.cgi?id=set&func=" + result[0].value;
+				si("func", result[0].label);
+				fetch(url).then(r => r.json()).then(j => {
+					if (j.code != 0) {
+						si("func", "fail (" + j.code + ")");
+					}
+				}).catch(e => {
+					si("func", e.name);
+				});
+			}
+		});
+	}
+
+	function onSelMouse() {
+		var mics = [];
+		for (var i = 0; i < lb2.length; i++) {
+			mics.push({label: lb2[i], value: i});
+		}
+		weui.picker(mics, {
+			onChange: function(result) {
+				console.log(JSON.stringify(result));
+			},
+			onConfirm: function(result) {
+				var url = "/cgi-bin/index.cgi?id=set&mic=" + result[0].value;
+				si("mouse", result[0].label);
+				fetch(url).then(r => r.json()).then(j => {
+					if (j.code != 0) {
+						si("mouse", "fail (" + j.code + ")");
+					}
+				}).catch(e => {
+					si("mouse", e.name);
+				});
+			}
+		});
+	}
+
+	function onSelIcon() {
+		var icon = [];
+		for (var m in mData.icon) {
+			icon.push({
+				label: mData.icon[m],
+				value: m
+			});
+		}
+		weui.picker(icon, {
+			onChange: function(result) {
+				console.log(JSON.stringify(result));
+			},
+			onConfirm: function(result) {
+				var url = "/cgi-bin/index.cgi?id=set&icon=" + result[0].value;
+				si("icon", result[0].label);
+				fetch(url).then(r => r.json()).then(j => {
+					if (j.code != 0) {
+						si("icon", "fail (" + j.code + ")");
+					}
+				}).catch(err => {
+					si("icon", "");
+				});
+			}
+		});
+	}
+
+    function onSelRes() {
+        var models = [];
+        for (var m in resolution) {
+			models.push({
+				label: resolution[m],
+				value: m
+			});
+		}
+		weui.picker(models, {
+			onChange: function(result) {
+				console.log(JSON.stringify(result));
+			},
+			onConfirm: function(result) {
+				var url = "/cgi-bin/index.cgi?id=set&model=" + result[0].value;
+				si("res", result[0].label);
+				fetch(url).then(r => r.json()).then(j => {
+					if (j.code != 0) {
+						si("res", "fail (" + j.code + ")");
+					}
+				}).catch(err => {
+					si("res", "");
+				});
+			}
+		});
+    }
+
+	function onSelVals(a,opts,ky=null) {
+		var vals = [];
+		var name = a.children[1].id;
+
+		if (name === 'led') {
+			opts = getLed_1_Options(appver);
+		}
+
+		for (var i = 0; i < opts.length; i++) {
+			vals.push({label: opts[i], value: i});
+		}
+		if (ky == null) ky = name;
+		weui.picker(vals, {
+			onChange: function(result) {
+				console.log(JSON.stringify(result));
+			},
+			onConfirm: function(result) {
+				var url = "/cgi-bin/index.cgi?id=set&" + ky + "=" + result[0].value;
+				si(name, result[0].label);
+				fetch(url).then(r => r.json()).then(j => {
+					if (j.code != 0) {
+						si(name, "fail (" + j.code + ")");
+					}
+				}).catch(e => {
+					si(name, e.name);
+				});
+			}
+		});
+	}
+
+	function onCommit() {
+		var j = {
+			appver: mData.appver,
+			sn: mData.sn,
+			wifi: mData.wifi,
+			bt: mData.bt
+		};
+		var ns = ['brand', 'model', 'year', 'hu', 'hut', 'email', 'desc'];
+		for (var n of ns) {
+			var d = document.getElementById("txt_" + n);
+			if (d) {
+				j[n] = d.value;
+			}
+		}
+		
+		console.log(j);
+		update_log(j);
+	}
+
+</script>
+<script>'use strict';
+const u6 = {timer: 0, busy: false, polling: false, epoch: 0, session: 0};
+const u6By = id => document.getElementById(id);
+const u6Api = '/cgi-bin/u6diag.cgi?action=';
+const u6Phases = ['等待 CarPlay 路引会话', '已声明路线引导能力', '识别通过', '已提交导航订阅',
+    '已收到路引', '手机拒绝识别', '按原厂方式识别', '订阅提交失败'];
+
+async function u6Request(action, method = 'GET') {
+    const controller = new AbortController();
+    const timeout = setTimeout(() => controller.abort(), 4500);
+    const payload = method === 'POST' ? {headers: {'Content-Type': 'application/json'}, body: '{}'} : {};
+    try {
+        const request = await fetch(u6Api + action, {method, cache: 'no-store', signal: controller.signal, ...payload});
+        if (!request.ok) throw new Error('HTTP ' + request.status);
+        return await (action === 'preview' ? request.text() : request.json());
+    } finally { clearTimeout(timeout); }
+}
+
+function u6Draw(d) {
+    u6.session = d.session || 0;
+    const chip = u6By('u6-connection');
+    chip.textContent = d.carplay ? 'CarPlay 已连接' : '等待 CarPlay';
+    chip.dataset.state = 'online';
+    let phase = u6Phases[d.phase] || '读取会话状态';
+    if (d.phase === 2 && d.session_mode === 0) {
+        if (!d.auth_complete) phase = '等待原厂认证完成';
+        else if (!d.callback_ready) phase = '等待 iAP2 发送通道';
+    }
+    if (d.phase === 3 && d.carplay_returns && d.carplay_return === 0) phase = '订阅已发送，等待导航';
+    u6By('u6-phase').textContent = d.ok ? phase : '诊断未就绪';
+    for (const kind of ['route', 'turn', 'lane']) u6By('u6-' + kind).textContent = d[kind] || 0;
+    u6By('u6-handshake').textContent = '本次开机累计 · 声明 ' + (d.identify || 0) +
+        ' · 通过 ' + (d.accepted || 0) + ' · 拒绝 ' + (d.rejected || 0) +
+        ' · 订阅 ' + (d.subscriptions || 0);
+    const modeA = u6By('u6-mode-a');
+    const modeB = u6By('u6-mode-b');
+    modeA.disabled = modeB.disabled = !d.ok || u6.busy;
+    modeA.setAttribute('aria-pressed', String(d.ok && d.configured_mode === 0));
+    modeB.setAttribute('aria-pressed', String(d.ok && d.configured_mode === 1));
+    u6By('u6-manual-send').disabled = !d.manual_ready || u6.busy;
+    const mode = value => value === 1 ? 'B · 手动延后' : 'A · 认证后自动';
+    const current = d.phase && u6.session ? '当前会话 ' + mode(d.session_mode) + '。' : '';
+    u6By('u6-test-mode').textContent = d.ok
+        ? current + '下次连接 ' + mode(d.configured_mode) + '。' : '订阅诊断未就绪。';
+    let transport = '等待订阅请求。';
+    if (d.manual_pending) transport = '已请求发送，等待 iAP2 会话处理。';
+    if (d.control_tx) transport = '订阅已交给 iAP2 发送队列。';
+    if (d.phase === 7) transport = '订阅提交失败，详情见日志。';
+    if (d.carplay_skipped) transport = '发送时没有可用的 CarPlay 会话。';
+    if (d.carplay_calls) transport = d.carplay_returns
+        ? 'CarPlay 发送接口返回 ' + d.carplay_return + '。'
+        : '已调用 CarPlay 发送接口，等待返回。';
+    u6By('u6-transport').textContent = d.ok ? transport : '';
+    u6By('u6-log-switch').checked = Boolean(d.logging);
+    u6By('u6-log-switch').disabled = !d.ok || u6.busy;
+    const clear = u6By('u6-clear');
+    clear.disabled = u6.busy;
+    clear.textContent = d.ok ? '清空日志' : '重试初始化';
+    clear.dataset.action = d.ok ? 'clear' : 'init';
+    const names = {
+        ram_directory:'创建内存目录', ram_filesystem:'检查内存文件系统', ram_mount:'挂载内存目录',
+        ram_backing_unconfirmed:'确认内存存储', state_open:'打开日志文件', state_lock:'锁定日志文件',
+        state_seek:'检查日志长度', state_size:'核对日志大小', state_header:'读取日志文件头',
+        state_allocate:'分配日志内存', state_map:'读取日志内存',
+    };
+    const reason = d.errno ? '。' + (names[d.error] || '初始化') + '失败，错误 ' + d.errno : '';
+    u6By('u6-log-status').textContent = d.ok
+        ? (d.logging ? '正在记录。' : '记录已暂停。') + '当前 ' + d.recorded + '/' + d.capacity +
+          ' 条，已覆盖 ' + d.overwritten + ' 条。日志只存内存，盒子断电后清除。'
+        : '日志未就绪' + reason + '。可重试初始化或导出诊断。';
+}
+
+async function u6Poll() {
+    if (!u6By('u6-connection') || document.hidden || u6.busy || u6.polling) return;
+    u6.polling = true;
+    const epoch = u6.epoch;
+    try {
+        const state = await u6Request('status');
+        if (epoch === u6.epoch) u6Draw(state);
+    } catch {
+        if (epoch !== u6.epoch || !u6By('u6-connection')) return;
+        const chip = u6By('u6-connection');
+        chip.textContent = '状态暂不可用';
+        chip.dataset.state = 'error';
+    } finally { u6.polling = false; }
+}
+
+async function u6Preview() {
+    try { u6By('u6-log-text').textContent = await u6Request('preview'); }
+    catch { u6By('u6-log-text').textContent = '读取失败，请确认手机仍连接盒子。'; }
+}
+
+async function u6Action(action, area = 'log') {
+    if (u6.busy) return;
+    u6.busy = true;
+    ++u6.epoch;
+    const toggle = u6By('u6-log-switch');
+    const controls = [toggle, ...['u6-clear','u6-mode-a','u6-mode-b','u6-manual-send'].map(u6By)];
+    const disabled = controls.map(control => control.disabled);
+    for (const control of controls) control.disabled = true;
+    try {
+        const state = await u6Request(action, 'POST');
+        u6.busy = false;
+        u6Draw(state);
+        if (area === 'log' && u6By('u6-preview').open) await u6Preview();
+    } catch {
+        if (action === 'enable' || action === 'disable') toggle.checked = action === 'disable';
+        const message = area === 'log' ? 'u6-log-status' : 'u6-transport';
+        u6By(message).textContent = '操作未完成，请确认当前会话状态后重试。';
+        controls.forEach((control,index) => control.disabled = disabled[index]);
+    } finally { u6.busy = false; }
+}
+
+function u6Host(j) {
+    u6By('u6-name').textContent = j.name || '无线 CarPlay 盒子';
+    const version = j.sys?.appver || '';
+    u6By('u6-version').textContent = version || '版本暂不可用';
+}
+
+function u6Boot() {
+    for (const button of document.querySelectorAll('[data-u6-tab]')) {
+        button.addEventListener('click', () => {
+            for (const tab of document.querySelectorAll('[data-u6-tab]')) tab.setAttribute('aria-pressed', String(tab === button));
+            for (const pane of document.querySelectorAll('[data-u6-pane]')) pane.hidden = pane.dataset.u6Pane !== button.dataset.u6Tab;
+        });
+    }
+    const toggle = u6By('u6-log-switch');
+    toggle.addEventListener('change', () => u6Action(toggle.checked ? 'enable' : 'disable'));
+    const clear = u6By('u6-clear');
+    clear.addEventListener('click', () => u6Action(clear.dataset.action || 'init'));
+    u6By('u6-mode-a').addEventListener('click', () => u6Action('mode_immediate', 'test'));
+    u6By('u6-mode-b').addEventListener('click', () => u6Action('mode_manual', 'test'));
+    u6By('u6-manual-send').addEventListener('click', () => u6Action('send&session=' + u6.session, 'test'));
+    u6By('u6-preview').addEventListener('toggle', event => { if (event.target.open) u6Preview(); });
+    clearInterval(u6.timer);
+    u6Poll();
+    u6.timer = setInterval(u6Poll, 4000);
+}
+</script>
+</body>
+</html>

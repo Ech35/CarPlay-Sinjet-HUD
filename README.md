@@ -14,9 +14,9 @@
 
 ## 当前下载合集
 
-**[打开Latest v0.3.0](https://github.com/Ech35/CarPlay-Sinjet-HUD/releases/latest)**：U5 R24a、U6A R2c、SA0 R12、FB0 R1、安卓刷写器、完整项目源码和中文说明已集中附带。
+**[打开Latest v0.4.0](https://github.com/Ech35/CarPlay-Sinjet-HUD/releases/latest)**：新增U6A R3＋FB0 R2，集中附带U5 R24a、SA0 R12、安卓刷写器、当前源码和中文说明。**FB0/U6A新增功能待实机验证。**
 
-[U5 R24a + SA0 R12使用整包](https://github.com/Ech35/CarPlay-Sinjet-HUD/releases/download/v0.3.0/U5_R24a_SA0_R12_Usage.zip) · [完整源码与教程ZIP](https://github.com/Ech35/CarPlay-Sinjet-HUD/releases/download/v0.3.0/CarPlay-Sinjet-HUD-v0.3.0.zip)。R12新字号仍待实屏验收，旧版文件全部保留。
+[U5 R24a + SA0 R12使用整包](https://github.com/Ech35/CarPlay-Sinjet-HUD/releases/download/v0.4.0/U5_R24a_SA0_R12_Usage.zip) · [完整源码与教程ZIP](https://github.com/Ech35/CarPlay-Sinjet-HUD/releases/download/v0.4.0/CarPlay-Sinjet-HUD-v0.4.0.zip)。R12新字号仍待实屏验收，旧版文件全部保留。
 
 ## 按手里的设备开始
 
@@ -52,19 +52,29 @@ iPhone 用户可参考车友 [bylinxx/SinjetHUDTool](https://github.com/bylinxx/
 
 | 设备 | 必须匹配的标识 | 本次版本 | 状态 |
 | :--- | :--- | :--- | :--- |
-| **路先行 U6A** | `ly8952` · `26052617.8952.1` | **R2c · 当前主版本** | HUD 自动连接已实机验证 |
+| **路先行 U6A** | `ly8952` · `26052617.8952.1` | **[R3](docs/fb0-r2-u6a-r3.md)** | 新增显示离线通过、待实机；R2c已验证基线保留 |
 | **路先行 U5** | `ly2734` · `26051317.2734.2` | **R24a · 最新界面版** | 有实际运行日志，扩展显示配套 SA0 R7及后续 |
-| **信界 FB0** | `HUDBAFB0` | **201013 R1** | 内部 `20201013`，已实机刷写 |
+| **信界 FB0** | `HUDBAFB0` | **[201014 R2](docs/fb0-r2-u6a-r3.md)** | 内部 `20201014`，底部三栏与路线进度待实机 |
 | **信界 SA0** | `HUDBASA0` | **[231010 R12](docs/sa0-r12.md)** | 内部 `20231010`；新字号离线通过、待实屏，R11启停已有反馈；R7保留 |
 | **[信界 CA0 · 车友外链](https://github.com/bylinxx/SinjetHUDTool/releases/tag/1.0)** | `HUDBACA0` | [固件与iOS刷写器](https://github.com/bylinxx/SinjetHUDTool/releases/tag/1.0) | **仅图标补充**；后续拓展需自行适配 |
 
-> 刷写前核对项目号、底包版本和HUD模块号。U5选R24a；SA0最新为R12，基础显示也可保留已兼容的R7；U6A仍选R2c。CA0外部包不能当作SA0拓展包。
+> 刷写前核对项目号、底包版本和HUD模块号。U5选R24a；SA0最新为R12，基础显示也可保留已兼容的R7；U6A新增显示选R3配FB0 R2，只需原有功能可保留R2c。CA0外部包不能当作SA0拓展包。
 
 [按型号下载可直接刷写的成品固件](docs/versions.md)，并对照[文件名与 SHA-256 清单](releases/manifest.json)。用于 HUD 适配的原厂底包见[信界 HUD 原厂固件存档](https://github.com/Ech35/CarPlay-Sinjet-HUD/releases/tag/sinjet-hud-stock-20261127)。
 
+## FB0 / U6A最新：底部三栏与路线进度
+
+**[U6A R3 IMG](https://github.com/Ech35/CarPlay-Sinjet-HUD/releases/download/v0.4.0/8952_26052617.8952.1_HUD_R3.img)** · **[FB0 R2 PAK](https://github.com/Ech35/CarPlay-Sinjet-HUD/releases/download/v0.4.0/mcu_HUDBAFB0_201014_R2.pak)** · [配套使用包](https://github.com/Ech35/CarPlay-Sinjet-HUD/releases/download/v0.4.0/FB0_R2_U6A_R3_Usage.zip) · **[图文设置与测试](docs/fb0-r2-u6a-r3.md)**
+
+顶部可选六种文字模式；底部固定显示剩余时间、到达时刻、剩余里程；路线进度已走灰色、剩余蓝色，结束导航后清除。扩展开关默认关闭，刷入配套HUD通道后按需开启。
+
+两端已从公开整理后的源码重建出与交付包相同的SHA-256；新增显示仍待实机确认。没有加入FB0独立时钟、消息弹窗或启停功能。
+
+<img src="assets/docs/u6a-r3-management.png" width="350" alt="U6A R3管理页离线预览，真实HTML与模拟状态，非实车照片" />
+
 ## SA0最新：R12巡航字号与启停功能
 
-**[下载R12 PAK](https://github.com/Ech35/CarPlay-Sinjet-HUD/releases/download/v0.3.0/mcu_HUDBASA0_231010_R12.pak)** · [版本变化](releases/hud-basa0-231010-r12.md) · **[使用与设置](docs/sa0-r12.md)** · [可重建源码](src/hud-sa0-r12/README.md) · [源码ZIP](https://github.com/Ech35/CarPlay-Sinjet-HUD/releases/download/v0.3.0/SA0_R12_Source.zip)
+**[下载R12 PAK](https://github.com/Ech35/CarPlay-Sinjet-HUD/releases/download/v0.4.0/mcu_HUDBASA0_231010_R12.pak)** · [版本变化](releases/hud-basa0-231010-r12.md) · **[使用与设置](docs/sa0-r12.md)** · [可重建源码](src/hud-sa0-r12/README.md) · [源码ZIP](https://github.com/Ech35/CarPlay-Sinjet-HUD/releases/download/v0.4.0/SA0_R12_Source.zip)
 
 标准/BM的巡航数字改为20像素，两位与三位统一；MI保持24像素。路线、时钟、底部三栏和R11启停控制保持。启停菜单默认关闭，按需开启；R11已有正常使用反馈，R12新字号尚待实屏确认。
 
@@ -116,6 +126,7 @@ R7 支持当前 U5 已实现的全部显示通道：完整转向图标、顶部�
 | 在其他品牌盒子上复刻 | [适配流程与所需文件](docs/box-porting.md) |
 | 开启U5时钟、底部三栏、路线进度等扩展 | [R24a配套显示](docs/u5-r24a-sa0-r7.md) · [SA0 R12与启停设置](docs/sa0-r12.md) |
 | 用安卓手机导入 HUD 固件并刷写 | [刷写器下载与六步教程](docs/hud-flasher.md) |
+| 为FB0/U6A开启底部三栏与路线进度 | [配套升级教程](docs/fb0-r2-u6a-r3.md) |
 | 为 FB0 补齐转向图标 | [HUD 补图](docs/hud-upgrade.md) · [扩展编号](src/hud-icons-r3/icon_ids.h) |
 | 看懂结构化导航与转换 | [架构说明](docs/architecture.md) · [源码索引](src/README.md) |
 | 编译、测试或适配其他型号 | [构建说明](docs/build.md) · [验证范围](docs/validation.md) · [构建工具容器](docs/toolkit.md) |

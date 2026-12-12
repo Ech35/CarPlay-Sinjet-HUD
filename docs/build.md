@@ -32,11 +32,23 @@ Linux/macOS将`--zig`换成自己的Zig路径，或设置环境变量`ZIG`。本
 
 `--verify`执行实际打包Thumb指令的42组启停/菜单/配置场景，核对256个巡航数值、三主题3003个动态路线位置及PAK校验。CAN、时钟、堆和绘图设备边界为模拟，不连接车辆或HUD。所有中间文件和本机报告都写入被忽略的`dist/sa0-r12/`。
 
-[源码与逐文件说明](../src/hud-sa0-r12/README.md) · [源码ZIP](https://github.com/Ech35/CarPlay-Sinjet-HUD/releases/download/v0.3.0/SA0_R12_Source.zip) · [版本变化](../releases/hud-basa0-231010-r12.md)
+[源码与逐文件说明](../src/hud-sa0-r12/README.md) · [源码ZIP](https://github.com/Ech35/CarPlay-Sinjet-HUD/releases/download/v0.4.0/SA0_R12_Source.zip) · [版本变化](../releases/hud-basa0-231010-r12.md)
 
 现有工具容器仍用于导航核心与FB0；SA0需要另提供Zig0.13.0，不能认为旧容器镜像已经包含此构建入口和编译器。
 
-## FB0 专用固件
+## FB0 R2 / U6A R3
+
+新增[FB0 R2构建入口](../src/hud-bafb0-r2/README.md)和[U6A R3构建入口](../src/u6a-8952-r3/README.md)，分别以公开R1 PAK、原字节R2c IMG为输入。已在公开目录重建并核对与交付包相同的SHA-256；不依赖作者桌面、缓存或私有抓包。
+
+```powershell
+python src/hud-bafb0-r2/build.py --zig C:/tools/zig/zig.exe
+python src/hud-bafb0-r2/verify.py
+python src/u6a-8952-r3/build.py --zig C:/tools/zig/zig.exe --sqfstar C:/tools/squashfs/sqfstar.exe --test
+```
+
+R3保留R2c原厂/iAP2补丁字节，只构建新worker、诊断和页面；没有把旧R2c重新链接版冒充交付基线。新增功能仍待实机。
+
+## FB0 专用固件（R1历史入口）
 
 放入 `inputs/mcu_HUDBAFB0_201012.pak`，SHA-256 必须为 `eb6b541a6a6050349f64d1cdb7b52459bf5d810c4e214ccc1b7777f63788f9dc`。执行：
 
