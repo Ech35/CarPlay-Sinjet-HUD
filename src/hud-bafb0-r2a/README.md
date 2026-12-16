@@ -1,6 +1,6 @@
-# FB0 201016 R2a：启动故障修复候选
+# FB0 201016 R2a：启动故障修复版
 
-仅HUDBAFB0，**离线验证通过，实际开机、投影和熄火折叠尚待实机确认**。旧201014 R2暂停刷入。
+仅HUDBAFB0，**离线验证通过，并已收到 2026-12-16 用户本次实机测试正常的反馈**。旧201014 R2暂停刷入。
 
 R2的小车图片样式仅分配8字节，原厂读取+8处节点指针后误用后续页面数据。R2a补足12字节并将指针清零；六个新控件初始隐藏。原厂CAN、折叠、启动RAM及R1图标保持。
 
@@ -26,5 +26,7 @@ python src/hud-bafb0-r2a/verify_native_render.py
 ```
 
 测试先要求旧R2实际触发非法读，再要求R2a在四套主题表的初始隐藏和有效显示场景均通过。完整[Source ZIP](https://github.com/Ech35/CarPlay-Sinjet-HUD/releases/download/v0.4.1/FB0_201016_R2a_Source.zip)已经附有R1输入及只读旧R2程序夹具，解压后的测试入口是`python tests/verify_native_render.py`，无需另下载旧R2 PAK。
+
+发布源码 ZIP 保持原字节，内附 README 与验证 JSON 是发布时快照；最新实机状态见[反馈记录](../../reports/fb0-r2a-field-feedback-20261216.json)。本次状态更新不改变构建结果或 PAK 哈希。
 
 [使用与回退](../../docs/fb0-r2a.md) · [故障说明](../../docs/fb0-r2-boot-issue.md) · [v0.4.1 Release](https://github.com/Ech35/CarPlay-Sinjet-HUD/releases/tag/v0.4.1)

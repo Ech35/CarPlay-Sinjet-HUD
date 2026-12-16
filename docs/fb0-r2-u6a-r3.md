@@ -1,16 +1,16 @@
-> **FB0 201014 R2 继续暂停刷入。** [201016 R2a 修复候选已公开](fb0-r2a.md)，补齐小车图片结构并默认隐藏新增控件；离线验证通过，实际开机、投影和熄火折叠仍待实机确认。
+> **FB0 201016 R2a 已通过本次实机测试（2026-12-16 用户反馈）。** [查看修复版与回退说明](fb0-r2a.md)。旧 201014 R2 继续停用，历史附件和 ZIP 中的 R2 没有被替换。
 
 # FB0 R2a + U6A R3：配套显示教程
 
-**新增功能已离线验证，尚待实机确认。** U6A必须是路先行8952 / 26052617.8952.1，HUD必须是HUDBAFB0。SA0/U5继续用各自已有版本。
+**FB0 201016 R2a 已通过本次用户实机测试（2026-12-16）；U6A R3 的独立验证范围仍按原记录。** U6A必须是路先行8952 / 26052617.8952.1，HUD必须是HUDBAFB0。SA0/U5继续用各自已有版本。
 
 ## 下载与刷写
 
 | 文件 | 用在哪里 | 作用 |
 | :--- | :--- | :--- |
 | [U6A R3 IMG](https://github.com/Ech35/CarPlay-Sinjet-HUD/releases/download/v0.4.0/8952_26052617.8952.1_HUD_R3.img) | 路先行盒子刷写工具 | 顶部模式、底部三栏、路线进度与整理后的管理页 |
-| [FB0 201016 R2a PAK](https://github.com/Ech35/CarPlay-Sinjet-HUD/releases/download/v0.4.1/mcu_HUDBAFB0_201016_R2a.pak) | HUD蓝牙刷写器 | 内部20201016；启动故障修复候选，仍待实机 |
-| [FB0修复与回退下载](https://github.com/Ech35/CarPlay-Sinjet-HUD/releases/tag/v0.4.1) | 按需要选PAK | R2a候选、201015/201017恢复R1功能包及源码 |
+| [FB0 201016 R2a PAK](https://github.com/Ech35/CarPlay-Sinjet-HUD/releases/download/v0.4.1/mcu_HUDBAFB0_201016_R2a.pak) | HUD蓝牙刷写器 | 内部 20201016；启动修复版，本次用户实机测试通过 |
+| [FB0修复与回退下载](https://github.com/Ech35/CarPlay-Sinjet-HUD/releases/tag/v0.4.1) | 按需要选PAK | R2a 修复版、201015/201017 恢复 R1 功能包及源码 |
 
 1. 先核对两个模块号，记录原有版本。停车并保持稳定供电。
 2. 用[安卓HUD刷写器](hud-flasher.md)导入FB0 PAK，按“传输→文件就绪→确认安装→重连核对版本”完成；iPhone可按同页说明使用车友工具。

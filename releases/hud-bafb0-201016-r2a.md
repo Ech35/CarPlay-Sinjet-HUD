@@ -1,8 +1,8 @@
-# HUDBAFB0 201016 R2a · 启动修复候选
+# HUDBAFB0 201016 R2a · 启动修复版
 
 修复201014 R2路线小车图片样式少4字节导致的原厂绘制非法读；新增控件初始隐藏。原厂CAN、折叠和R1资源保持。内部/PAK顶层版本均为20201016。
 
-**离线通过，实际开机、投影与熄火折叠仍待实机确认。** 本次为预发布，旧R2继续暂停刷入。
+**2026-12-16：用户确认本次实机测试正常，v0.4.1 已转为正式发布。** 旧 201014 R2 继续停用。[实机反馈记录](../reports/fb0-r2a-field-feedback-20261216.json)
 
 - [R2a PAK](https://github.com/Ech35/CarPlay-Sinjet-HUD/releases/download/v0.4.1/mcu_HUDBAFB0_201016_R2a.pak)
 - [使用、回退与版本选择](../docs/fb0-r2a.md)

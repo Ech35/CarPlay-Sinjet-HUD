@@ -1,12 +1,18 @@
-# FB0 201016 R2a：修复候选与回退
+# FB0 201016 R2a：修复版与回退
 
-**仅适用于 `HUDBAFB0`。离线验证通过，实际开机、投影和熄火折叠尚待实机确认。** 这是针对旧201014 R2启动故障的修复候选；U6A继续使用现有R3，这次不需要为HUD修复重刷盒子。
+**仅适用于 `HUDBAFB0`。2026-12-16，用户反馈本次实机测试正常，R2a 已由预发布转为正式发布。** 这是针对旧 201014 R2 启动故障的修复版；U6A继续使用现有R3，这次不需要为HUD修复重刷盒子。
+
+## 本次实机反馈
+
+2026-12-16，用户确认“FB0最新版本的测试没有问题”。据此将 **201016 R2a 本次实机测试记为通过**，作为当前 FB0 修复版本。反馈未附逐项测试日志，不把它扩写成所有车型、主题或场景都已逐项验收。[反馈记录](../reports/fb0-r2a-field-feedback-20261216.json)
+
+发布附件保持原字节和原 SHA-256。附件中的“待实机”文字及离线验证 JSON 是 2026-12-12 的发布时快照；最新状态以本页、Release 和反馈记录为准。
 
 ## 下载哪一个
 
 | 当前状态或需求 | 下载 |
 | :--- | :--- |
-| 验证开机问题的修复候选 | **[201016 R2a PAK](https://github.com/Ech35/CarPlay-Sinjet-HUD/releases/download/v0.4.1/mcu_HUDBAFB0_201016_R2a.pak)** |
+| 使用已通过本次实机测试的修复版 | **[201016 R2a PAK](https://github.com/Ech35/CarPlay-Sinjet-HUD/releases/download/v0.4.1/mcu_HUDBAFB0_201016_R2a.pak)** |
 | 目前在201014 R2，先恢复R1功能 | [201015 恢复R1功能 PAK](https://github.com/Ech35/CarPlay-Sinjet-HUD/releases/download/v0.4.1/mcu_HUDBAFB0_201015_restore_R1.pak) |
 | 已装201016 R2a，再恢复R1功能 | [201017 恢复R1功能 PAK](https://github.com/Ech35/CarPlay-Sinjet-HUD/releases/download/v0.4.1/mcu_HUDBAFB0_201017_restore_R1.pak) |
 | 查看或重建修复程序 | [源码ZIP](https://github.com/Ech35/CarPlay-Sinjet-HUD/releases/download/v0.4.1/FB0_201016_R2a_Source.zip) · [仓库源码](../src/hud-bafb0-r2a/README.md) |
@@ -29,7 +35,7 @@
 
 灰/蓝路线条使用原厂通用绘图能力；小车图片从SA0固件复用并新增到FB0资源包。原厂CAN、折叠控制、启动RAM流及R1图标保持。本次未加入时钟、消息弹窗或自动启停。
 
-原厂整页绘制测试稳定复现旧R2非法读，修复候选四套主题表的初始隐藏和有效显示场景通过。还检查了392条包记录、1024图标组合、1256项UTF-8输入；公开源码ZIP解压重建与PAK逐字节一致。最终像素与物理设备边界仍未验证。
+原厂整页绘制测试稳定复现旧R2非法读，R2a 四套主题表的初始隐藏和有效显示场景通过。还检查了392条包记录、1024图标组合、1256项UTF-8输入；公开源码ZIP解压重建与PAK逐字节一致。这些是发布时的离线检查；2026-12-16 另收到用户实机测试通过的反馈，见下文。
 
 R2a PAK共3,227,648字节，SHA-256：
 

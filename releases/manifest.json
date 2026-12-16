@@ -142,7 +142,7 @@
   },
   {
     "tag": "hud-bafb0-201016-r2a",
-    "status": "offline-verified-repair-candidate-pending-hardware",
+    "status": "field-feedback-passed",
     "target": "HUDBAFB0",
     "internal_version": 20201016,
     "file": "mcu_HUDBAFB0_201016_R2a.pak",
@@ -154,12 +154,14 @@
     "current_distribution_release": "v0.4.1",
     "current_download_url": "https://github.com/Ech35/CarPlay-Sinjet-HUD/releases/download/v0.4.1/mcu_HUDBAFB0_201016_R2a.pak",
     "guide": "docs/fb0-r2a.md",
-    "physical_boot_and_folding_tested": false,
     "source_path": "src/hud-bafb0-r2a",
     "source_file": "FB0_201016_R2a_Source.zip",
     "source_sha256": "3c1e3c43b9eba78435e81d9b2e36279f94a7b9a25ab975175e9716b5d305c24b",
     "source_rebuild_byte_exact": true,
-    "release_notes": "releases/hud-bafb0-201016-r2a.md"
+    "release_notes": "releases/hud-bafb0-201016-r2a.md",
+    "field_feedback_date": "2026-12-16",
+    "field_feedback_result": "本次用户实机测试通过",
+    "field_feedback_report": "reports/fb0-r2a-field-feedback-20261216.json"
   },
   {
     "tag": "hud-bafb0-201015-restore-r1",

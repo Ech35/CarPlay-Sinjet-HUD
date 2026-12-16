@@ -1,0 +1,22 @@
+{
+  "module": "HUDBAFB0",
+  "firmware": "201016 R2a",
+  "internal_version": 20201016,
+  "release_tag": "v0.4.1",
+  "file": "mcu_HUDBAFB0_201016_R2a.pak",
+  "sha256": "45b15b9567fc6d1715cdc32117af502d32f6d54a350749d6beb0af7d1344b793",
+  "feedback_date": "2026-12-16",
+  "evidence_type": "user_report",
+  "feedback": "FB0最新版本的测试没有问题",
+  "result": "passed",
+  "scope": "本次用户在参与测试设备上的实机反馈；未提供逐项验收日志，不扩写为所有车型、主题和功能组合均已逐项验证。",
+  "detailed_test_checklist": null,
+  "firmware_bytes_changed": false,
+  "release_assets_replaced": false,
+  "previous_version": {
+    "firmware": "201014 R2",
+    "status": "known-boot-fault-do-not-flash",
+    "do_not_flash": true
+  },
+  "offline_validation_snapshot": "https://github.com/Ech35/CarPlay-Sinjet-HUD/releases/download/v0.4.1/FB0_R2a_VALIDATION_zh-CN.json"
+}

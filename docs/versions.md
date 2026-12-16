@@ -1,8 +1,8 @@
-> **FB0 201014 R2 继续暂停刷入。** [201016 R2a 修复候选已公开](fb0-r2a.md)，补齐小车图片结构并默认隐藏新增控件；离线验证通过，实际开机、投影和熄火折叠仍待实机确认。
+> **FB0 201016 R2a 已通过本次实机测试（2026-12-16 用户反馈）。** [查看修复版与回退说明](fb0-r2a.md)。旧 201014 R2 继续停用，历史附件和 ZIP 中的 R2 没有被替换。
 
 # 版本与下载选择
 
-下载前在设备上核对项目号或HUD模块号。当前文件已集中到[Latest v0.4.0合集](https://github.com/Ech35/CarPlay-Sinjet-HUD/releases/tag/v0.4.0)，旧Release保留。FB0的修复候选与回退包单独见[v0.4.1](https://github.com/Ech35/CarPlay-Sinjet-HUD/releases/tag/v0.4.1)。
+下载前在设备上核对项目号或 HUD 模块号。最新的 FB0 修复版及回退包见 **[v0.4.1](https://github.com/Ech35/CarPlay-Sinjet-HUD/releases/tag/v0.4.1)**；U6A R3、U5、SA0 和刷写器合集仍见 [v0.4.0](https://github.com/Ech35/CarPlay-Sinjet-HUD/releases/tag/v0.4.0)，旧 Release 保留。
 
 [路先行盒子 IMG](#路先行盒子-img) · [信界 HUD PAK](#信界-hud-pak) · [HUD 刷写工具](#hud-刷写工具)
 
@@ -33,13 +33,13 @@ R2c 的 HUD 自动连接已据实机反馈验证通过。离线检查覆盖后�
 
 | HUD 模块号 | 刷写文件 | 版本与构建 |
 | :--- | :--- | :--- |
-| `HUDBAFB0` | **[201016 R2a PAK](https://github.com/Ech35/CarPlay-Sinjet-HUD/releases/download/v0.4.1/mcu_HUDBAFB0_201016_R2a.pak)** | **待实机的修复候选** · [使用/回退](fb0-r2a.md) · [版本说明](../releases/hud-bafb0-201016-r2a.md) · [源码](../src/hud-bafb0-r2a/README.md) |
+| `HUDBAFB0` | **[201016 R2a PAK](https://github.com/Ech35/CarPlay-Sinjet-HUD/releases/download/v0.4.1/mcu_HUDBAFB0_201016_R2a.pak)** | **已通过本次实机测试（2026-12-16 用户反馈）** · [使用/回退](fb0-r2a.md) · [版本说明](../releases/hud-bafb0-201016-r2a.md) · [源码](../src/hud-bafb0-r2a/README.md) |
 | `HUDBASA0` | **[231010 R12 PAK](https://github.com/Ech35/CarPlay-Sinjet-HUD/releases/download/v0.4.0/mcu_HUDBASA0_231010_R12.pak)** | [版本变化](../releases/hud-basa0-231010-r12.md) · [设置与使用](sa0-r12.md) · [构建源码](../src/hud-sa0-r12/README.md) |
 | [HUDBACA0](https://github.com/bylinxx/SinjetHUDTool/releases/tag/1.0) · 车友外部方案 | [固件与iOS刷写器](https://github.com/bylinxx/SinjetHUDTool/releases/tag/1.0) | [bylinxx/SinjetHUDTool](https://github.com/bylinxx/SinjetHUDTool)：**仅图标补充**，后续拓展功能需自行适配 |
 
 上表是改装成品。用于资源适配的原厂底包见[信界 HUD 原厂固件存档](https://github.com/Ech35/CarPlay-Sinjet-HUD/releases/tag/sinjet-hud-stock-20261127)。
 
-FB0 R2a内部版本为20201016，修复旧R2新增小车控件的图片结构越界，并将新增控件初始设为隐藏；配套U6A仍为R3。离线通过，实际开机、投影和熄火折叠仍待实机确认。旧201014 R2暂停刷入。历史[201013 R1](https://github.com/Ech35/CarPlay-Sinjet-HUD/releases/download/v0.3.0/mcu_HUDBAFB0_201013.pak)补图基于同型号201012，增加 40–85 共 46 个槽位。四个仪表主题共用一套 68×68 导航图。该版本已据实机反馈刷写成功。
+FB0 R2a内部版本为20201016，修复旧R2新增小车控件的图片结构越界，并将新增控件初始设为隐藏；配套U6A仍为R3。离线检查通过，2026-12-16 已收到用户实机测试正常的反馈。旧 201014 R2 继续停用。历史[201013 R1](https://github.com/Ech35/CarPlay-Sinjet-HUD/releases/download/v0.3.0/mcu_HUDBAFB0_201013.pak)补图基于同型号201012，增加 40–85 共 46 个槽位。四个仪表主题共用一套 68×68 导航图。该版本已据实机反馈刷写成功。
 
 SA0最新R12内部20231010，继承R7显示通道及R11启停功能，标准/BM巡航数字改为20像素。新字号离线通过、待实屏；R11启停已有正常使用反馈。配套U5仍选R24a，见[使用与启停菜单](sa0-r12.md)。只需要既有显示且已刷R7时可以保留，不必降级或重复刷写。
 
