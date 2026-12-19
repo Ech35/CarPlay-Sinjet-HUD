@@ -1,0 +1,276 @@
+{
+  "model": "HUDBAFB0",
+  "version": 20201018,
+  "status": "offline-verified-repair-candidate-awaiting-field",
+  "build": {
+    "module": "HUDBAFB0",
+    "version": 20201018,
+    "baseline_sha256": "27358bfb627fbc8cb295a5776e324996bce295ca58e7179762880c5e3f89143d",
+    "sha256": "883122c0d84cafb83d651eabe59514279bf8b823000155ba7f307fb121f13bf7",
+    "bytes": 3227648,
+    "system_end": "0x80b5b10",
+    "symbols": {
+      "$t.0": "0x80b4968",
+      "ld-temp.o": "0x0",
+      "car_descriptor": "0x80b521a",
+      "$t.1": "0x80b4972",
+      "fb_car_name.path": "0x80b5222",
+      "$t.2": "0x80b4990",
+      "state": "0x80b50b9",
+      "fb_page_prepare.tables": "0x80b5194",
+      "$t.3": "0x80b4a44",
+      "route_mask": "0x80b51a4",
+      "$t.4": "0x80b4c0a",
+      "$t.5": "0x80b4c90",
+      "$t.6": "0x80b4e5c",
+      "$t.7": "0x80b4edc",
+      "$t.8": "0x80b50b8",
+      ".L__const.state.src": "0x80b5244",
+      "band": "0x80b5334",
+      "car": "0x80b5344",
+      "ft0": "0x80b5254",
+      "ft1": "0x80b528c",
+      "ft2": "0x80b52c4",
+      "cruise": "0x80b52fc",
+      "fb_page_prepare": "0x80b4991",
+      "fb_receive": "0x80b4c91",
+      "fb_ratio_commit": "0x80b4c0b",
+      "fb_tick": "0x80b4edd",
+      "fb_speed_after": "0x80b4e5d",
+      "fb_paint": "0x80b4a45",
+      "fb_car_descriptor": "0x80b4969",
+      "fb_car_name": "0x80b4973",
+      "fb_state_size": "0x80b5170",
+      "fb_layout": "0x80b5174",
+      "native_copy": "0x8020539",
+      "text_ok": "0x80b48ed",
+      "native_clear": "0x8020589",
+      "native_clock": "0x809b8c5",
+      "native_mark_page": "0x8061389",
+      "native_gui": "0x8086ee1",
+      "native_text": "0x8086a5d",
+      "native_show": "0x8086371",
+      "native_ratio": "0x80867d9",
+      "native_flush": "0x8086c61",
+      "native_draw_icon": "0x8090395",
+      "native_solid": "0x805e759",
+      "native_mutex_take": "0x809b229",
+      "native_mutex_give": "0x809b441",
+      "native_sleep": "0x8098829",
+      "native_is_screen": "0x806a7c5",
+      "native_alloc": "0x80822c5",
+      "fb_page": "0x80b5350",
+      "fb_page_hook": "0x80b4845",
+      "native_page_resume": "0x8065389",
+      "fb_receive_hook": "0x80b4859",
+      "native_receive_resume": "0x805c5b1",
+      "fb_tick_hook": "0x80b4873",
+      "native_loop_check": "0x805cc55",
+      "fb_logical_hook": "0x80b4883",
+      "old_logical": "0x80b47a9",
+      "fb_name_hook": "0x80b4891",
+      "old_name": "0x80b47ad",
+      "fb_ratio_hook": "0x80b48a5",
+      "native_ratio_resume": "0x805bb25",
+      "fb_paint_hook": "0x80b48bf",
+      "fb_speed_hook": "0x80b48d5",
+      "native_speed_resume": "0x808f647"
+    },
+    "patches": [
+      {
+        "address": "0x8065384",
+        "before": "02460021",
+        "after": "4ff05eba",
+        "symbol": "fb_page_hook"
+      },
+      {
+        "address": "0x805c5ac",
+        "before": "70b50646",
+        "after": "58f054b9",
+        "symbol": "fb_receive_hook"
+      },
+      {
+        "address": "0x80997de",
+        "before": "c3f739fa",
+        "after": "1bf048f8",
+        "symbol": "fb_tick_hook"
+      },
+      {
+        "address": "0x8060bf8",
+        "before": "53f0d6bd",
+        "after": "53f043be",
+        "symbol": "fb_logical_hook"
+      },
+      {
+        "address": "0x80653b8",
+        "before": "4ff0f8b9",
+        "after": "4ff06aba",
+        "symbol": "fb_name_hook"
+      },
+      {
+        "address": "0x805bb20",
+        "before": "2de9f04f",
+        "after": "58f0c0be",
+        "symbol": "fb_ratio_hook"
+      },
+      {
+        "address": "0x808f640",
+        "before": "70b52ded048b",
+        "after": "25f048b900bf",
+        "symbol": "fb_speed_hook"
+      },
+      {
+        "address": "0x805da06",
+        "before": "00f0a7fe",
+        "after": "56f05aff",
+        "symbol": "fb_paint_hook"
+      },
+      {
+        "address": "0x805da24",
+        "before": "00f098fe",
+        "after": "56f04bff",
+        "symbol": "fb_paint_hook"
+      },
+      {
+        "address": "0x805da3c",
+        "before": "00f08cfe",
+        "after": "56f03fff",
+        "symbol": "fb_paint_hook"
+      }
+    ],
+    "ram_changed_pointer_offsets": [
+      26388,
+      26732,
+      27076,
+      27420
+    ],
+    "ram_stream": "0x80b242c",
+    "ram_bytes": 30420,
+    "startup_ram_unchanged": true,
+    "native_decoder": "0x08021428",
+    "native_CAN_functions_unchanged": true,
+    "new_clock_or_notifications": false,
+    "physical_hardware_tested": false,
+    "page_heap_bytes": 2388,
+    "layout": {
+      "size": 2388,
+      "text": 56,
+      "widgets": 404,
+      "ui_total": 24,
+      "ui_done": 28,
+      "ui_enabled": 32,
+      "ui_commits": 36,
+      "paints": 40
+    },
+    "route_mask_reference": "SA0 original raster 0x08083700; 8x117",
+    "route_car_reference": "SA0 103-pixel travel; FB0 anchor y=137 to avoid stock turn indicator",
+    "all_top_record_block_checksums_rebuilt": true
+  },
+  "regression": {
+    "package": {
+      "headers_MD5": 392,
+      "rebuilt_top_block_checksums": 788,
+      "original_resource_records_unchanged": 374,
+      "startup_and_vehicle_code_whitelist": true,
+      "recovery_R1_exact_except_date": true,
+      "version": 20201018
+    },
+    "startup_zero": {
+      "live_visibility_preserved": true,
+      "native_unchanged_zero_repainted": true,
+      "late_radio_allocation_before_UI_snapshot_tested": true,
+      "CAN_speed_not_overwritten": true,
+      "native_active_page_bounds_migrated": true
+    },
+    "allocation_failure_preserves_stock": true,
+    "dynamic_route": [
+      {
+        "theme": 0,
+        "percentages": 101,
+        "round_mask_preserved_every_frame": true,
+        "frame_dirty_flag_each_frame": true,
+        "car_positions": 104,
+        "gear_cruise_turn_indicator_footer_clear": true
+      },
+      {
+        "theme": 1,
+        "percentages": 101,
+        "round_mask_preserved_every_frame": true,
+        "frame_dirty_flag_each_frame": true,
+        "car_positions": 104,
+        "gear_cruise_turn_indicator_footer_clear": true
+      },
+      {
+        "theme": 2,
+        "percentages": 101,
+        "round_mask_preserved_every_frame": true,
+        "frame_dirty_flag_each_frame": true,
+        "car_positions": 104,
+        "gear_cruise_turn_indicator_footer_clear": true
+      },
+      {
+        "theme": 3,
+        "percentages": 101,
+        "round_mask_preserved_every_frame": true,
+        "frame_dirty_flag_each_frame": true,
+        "car_positions": 104,
+        "gear_cruise_turn_indicator_footer_clear": true
+      }
+    ],
+    "steady_progress_does_not_dirty_whole_stock_background": true,
+    "lifecycle": {
+      "same_init_keeps_progress": true,
+      "rebase_resets": true,
+      "debug_TPMS_hidden": true,
+      "menu_return_restores": true,
+      "footer_native_text_storage": true,
+      "end_clears_all": true
+    },
+    "retry": {
+      "dropped_commit_retried_after_250ms": true,
+      "no_tight_loop_flood": true,
+      "unchanged_refresh_1000ms": true
+    },
+    "speed_digit_boundaries": {
+      "native_cases": 44,
+      "fixed_action_rectangle": true,
+      "zero_9_10_99_100_and_return_tested": true,
+      "source_final_PNG_text_raster_not_tested": true
+    },
+    "cruise": {
+      "font_px": 20,
+      "all_256_values_fit_32px": true,
+      "route_car_min_box_gap_px": 1
+    },
+    "malformed_preserved_state": 5,
+    "original_action_theme_wire_combinations_identical": 1024,
+    "DMA_busy_timeout_and_retry": {
+      "bounded_ms": 52,
+      "route_recovers": true
+    },
+    "firmware": "FB0 201018 R3 candidate",
+    "sha256": "883122c0d84cafb83d651eabe59514279bf8b823000155ba7f307fb121f13bf7",
+    "heap_bytes": 2388,
+    "physical_HUD_vehicle_and_optical_tested": false,
+    "boundaries": [
+      "RTOS/SPI",
+      "final stock PNG/text/DMA output"
+    ],
+    "actual_candidate_Thumb_CPU_pixel_painter_tested": true,
+    "same_vehicle_faults_not_declared_physically_fixed": true
+  },
+  "source_zip_rebuild": {
+    "source_zip_sha256": "651c47234ce97db6911a797b15a001232043c8b7fb0814f12ca1f89ff59e0412",
+    "candidate_byte_identical": true,
+    "recovery_byte_identical": true,
+    "independent_extraction_and_rebuild": true,
+    "zig": "0.13.0",
+    "python": "3.12.16",
+    "flash_files": {
+      "mcu_HUDBAFB0_201018_R3.pak": "883122c0d84cafb83d651eabe59514279bf8b823000155ba7f307fb121f13bf7",
+      "mcu_HUDBAFB0_201019_restore_R1.pak": "36c7d3c30ea75057f80084707a7d3a418d50e02ba2ad6a2d0079b241266d25b8"
+    },
+    "physical_hardware_tested": false
+  },
+  "physical_hardware_tested": false
+}

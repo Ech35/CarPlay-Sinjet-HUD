@@ -1,0 +1,331 @@
+{
+  "model": "HUDBACA0",
+  "version": 20261127,
+  "status": "offline-verified-awaiting-field",
+  "build": {
+    "model": "HUDBACA0",
+    "version": 20261127,
+    "baseline_sha256": "01c94418d62952c3623261897c83d72b13f7077820eb2f6aeec208f9b5784b2f",
+    "sha256": "f43a13e9a01c8916542e36a2ab5bf03f76a3940efc5571311077b8f71f9d2ea3",
+    "bytes": 4587520,
+    "system_end": "0x80df8a0",
+    "application_limit": "0x80e0000",
+    "free_application_bytes": 1888,
+    "extension_bytes": 1270,
+    "heap_bytes": 2880,
+    "symbols": {
+      "ca_page.widths": "0x80df888",
+      "ca_page.xs": "0x80df890",
+      "ca_page": "0x80df481",
+      "ca_receive": "0x80df611",
+      "ca_tick": "0x80df6a5",
+      "ca_state_size": "0x80df884",
+      "native_copy": "0x8020601",
+      "native_clear": "0x8020651",
+      "text_ok": "0x80df405",
+      "native_gui": "0x80a3691",
+      "native_text": "0x80a3039",
+      "native_show": "0x80a2801",
+      "native_flush": "0x80a31ed",
+      "native_alloc": "0x809c691",
+      "ca_clock_hook": "0x80df3a9",
+      "native_clock_resume": "0x80840dd",
+      "ca_page_hook": "0x80df3b3",
+      "native_page_resume": "0x809e831",
+      "ca_receive_hook": "0x80df3cd",
+      "native_receive_resume": "0x8071235",
+      "ca_tick_hook": "0x80df3eb",
+      "native_tick_resume": "0x80b974d"
+    },
+    "patches": [
+      {
+        "address": "0x80840d8",
+        "symbol": "ca_clock_hook",
+        "before": "08674867",
+        "after": "5bf066b9"
+      },
+      {
+        "address": "0x809e82c",
+        "symbol": "ca_page_hook",
+        "before": "02460020",
+        "after": "40f0c1bd"
+      },
+      {
+        "address": "0x8071230",
+        "symbol": "ca_receive_hook",
+        "before": "2de9f047",
+        "after": "6ef0ccb8"
+      },
+      {
+        "address": "0x80b9748",
+        "symbol": "ca_tick_hook",
+        "before": "7c480068",
+        "after": "25f04fbe"
+      }
+    ],
+    "startup_ram_unchanged": true,
+    "CAN_and_vehicle_control_unchanged": true,
+    "original_native_clock_route_message_reused": true,
+    "bottom_protocol": 2,
+    "physical_hardware_tested": false
+  },
+  "package_footer": {
+    "package": {
+      "records_MD5_and_headers": 625,
+      "top_block_checksums": 1120,
+      "original_inner_records_exact": 604,
+      "startup_stream_and_RAM_exact": true,
+      "vehicle_CAN_code_whitelist_unchanged": true,
+      "restore_original_except_date": true
+    },
+    "footer": {
+      "themes": [
+        {
+          "source": "0x2000187c",
+          "original_widgets": 72,
+          "footer_16px_white": true,
+          "gear_cruise_turn_indicator_footer_car_clear_104_positions": true
+        },
+        {
+          "source": "0x2000219c",
+          "original_widgets": 73,
+          "footer_16px_white": true,
+          "gear_cruise_turn_indicator_footer_car_clear_104_positions": true
+        },
+        {
+          "source": "0x20002adc",
+          "original_widgets": 73,
+          "footer_16px_white": true,
+          "gear_cruise_turn_indicator_footer_car_clear_104_positions": true
+        }
+      ],
+      "early_receive_before_page_preserved": true,
+      "generic_text_and_less_than_prefix": true,
+      "malformed_packets_ignored": 20,
+      "UTF8_guard_cases": 1264,
+      "one_bounded_allocation": 2880
+    },
+    "lifecycle": {
+      "debug_TPMS_hide_restore": true,
+      "non_navigation_pages_excluded": 31,
+      "navigation_off_hides": true,
+      "empty_fields_hide": true,
+      "allocation_failure_falls_back": true,
+      "other_pages_do_not_allocate": true
+    },
+    "native_text": {
+      "actual_visibility_and_UTF8_registry": true,
+      "whole_glyph_clip_cases": [
+        [
+          62,
+          8,
+          56
+        ],
+        [
+          62,
+          16,
+          48
+        ],
+        [
+          44,
+          8,
+          40
+        ],
+        [
+          44,
+          16,
+          32
+        ],
+        [
+          76,
+          8,
+          72
+        ],
+        [
+          76,
+          16,
+          64
+        ],
+        [
+          9,
+          8,
+          8
+        ],
+        [
+          9,
+          16,
+          0
+        ]
+      ]
+    },
+    "cruise": {
+      "all_three_themes_font_px": 20,
+      "all_256_values_fit_32px": true,
+      "MI_text_box_clear_of_main_arrow": true
+    },
+    "model": "HUDBACA0",
+    "version": 20261127,
+    "sha256": "f43a13e9a01c8916542e36a2ab5bf03f76a3940efc5571311077b8f71f9d2ea3",
+    "physical_hardware_tested": false,
+    "boundaries": [
+      "GUI device and RTOS",
+      "SPI/flash hardware",
+      "final font/PNG/DMA raster",
+      "vehicle CAN and optical output"
+    ]
+  },
+  "native_features": {
+    "boot_and_clock": {
+      "UID_cases": [
+        {
+          "case": 0,
+          "old_clock_enabled": 0,
+          "new_clock_enabled": 1,
+          "no_time_no_display": true,
+          "received_time_draws_HHMM": true,
+          "other_configuration_exact": true
+        },
+        {
+          "case": 1,
+          "old_clock_enabled": 1,
+          "new_clock_enabled": 1,
+          "no_time_no_display": true,
+          "received_time_draws_HHMM": true,
+          "other_configuration_exact": true
+        },
+        {
+          "case": 2,
+          "old_clock_enabled": 1,
+          "new_clock_enabled": 1,
+          "no_time_no_display": true,
+          "received_time_draws_HHMM": true,
+          "other_configuration_exact": true
+        },
+        {
+          "case": 3,
+          "old_clock_enabled": 1,
+          "new_clock_enabled": 1,
+          "no_time_no_display": true,
+          "received_time_draws_HHMM": true,
+          "other_configuration_exact": true
+        },
+        {
+          "case": 4,
+          "old_clock_enabled": 1,
+          "new_clock_enabled": 1,
+          "no_time_no_display": true,
+          "received_time_draws_HHMM": true,
+          "other_configuration_exact": true
+        },
+        {
+          "case": 5,
+          "old_clock_enabled": 0,
+          "new_clock_enabled": 1,
+          "no_time_no_display": true,
+          "received_time_draws_HHMM": true,
+          "other_configuration_exact": true
+        }
+      ],
+      "native_RTC_path_preserved": true,
+      "hardware_clock_and_GUI_mocked": true
+    },
+    "native_progress": [
+      {
+        "theme": 0,
+        "remaining_distance_cases": 101,
+        "native_ratio_and_car_requests": 100,
+        "original_zero_remaining_behavior_preserved": true,
+        "actual_round_raster_8x117": true,
+        "clear": true
+      },
+      {
+        "theme": 1,
+        "remaining_distance_cases": 101,
+        "native_ratio_and_car_requests": 100,
+        "original_zero_remaining_behavior_preserved": true,
+        "actual_round_raster_8x117": true,
+        "clear": true
+      },
+      {
+        "theme": 2,
+        "remaining_distance_cases": 101,
+        "native_ratio_and_car_requests": 100,
+        "original_zero_remaining_behavior_preserved": true,
+        "actual_round_raster_8x117": true,
+        "clear": true
+      }
+    ],
+    "native_notices": [
+      {
+        "theme": 0,
+        "lanes": 7,
+        "text": "前方:7条车道",
+        "auto_hide_ms": 3800,
+        "navigation_page_preserved": true
+      },
+      {
+        "theme": 0,
+        "lanes": 8,
+        "text": "前方:8条车道",
+        "auto_hide_ms": 3800,
+        "navigation_page_preserved": true
+      },
+      {
+        "theme": 1,
+        "lanes": 7,
+        "text": "前方:7条车道",
+        "auto_hide_ms": 3800,
+        "navigation_page_preserved": true
+      },
+      {
+        "theme": 1,
+        "lanes": 8,
+        "text": "前方:8条车道",
+        "auto_hide_ms": 3800,
+        "navigation_page_preserved": true
+      },
+      {
+        "theme": 2,
+        "lanes": 7,
+        "text": "前方:7条车道",
+        "auto_hide_ms": 3800,
+        "navigation_page_preserved": true
+      },
+      {
+        "theme": 2,
+        "lanes": 8,
+        "text": "前方:8条车道",
+        "auto_hide_ms": 3800,
+        "navigation_page_preserved": true
+      }
+    ],
+    "native_34_dispatch": {
+      "route_init_message_clear": true
+    },
+    "original_action_theme_command_cases_unchanged": 1024,
+    "model": "HUDBACA0",
+    "version": 20261127,
+    "sha256": "f43a13e9a01c8916542e36a2ab5bf03f76a3940efc5571311077b8f71f9d2ea3",
+    "actual_packaged_Thumb_executed": true,
+    "physical_hardware_tested": false,
+    "boundaries": [
+      "hardware RTC and clocks",
+      "RTOS/GUI message device output",
+      "final font/PNG/DMA output",
+      "CAN vehicle"
+    ]
+  },
+  "source_zip_rebuild": {
+    "source_zip_sha256": "46363818718f82656ca4fe4eef1d9a1b7fbeedb6817d7e4300764e4f5947d52c",
+    "separate_directory_build": true,
+    "candidate_and_restore_byte_identical": true,
+    "source_zip_tests_passed": true,
+    "firmware_sha256": {
+      "mcu_HUDBACA0_261127_R1.pak": "f43a13e9a01c8916542e36a2ab5bf03f76a3940efc5571311077b8f71f9d2ea3",
+      "mcu_HUDBACA0_261128_restore_261126.pak": "57a59cf7f23e6e96ba68cda8e69c1444fc824f0bc7514261d4ba9be80ba78e49"
+    },
+    "physical_hardware_tested": false
+  },
+  "CAN_controller_and_D_digit_menu_ported": false,
+  "physical_hardware_tested": false
+}

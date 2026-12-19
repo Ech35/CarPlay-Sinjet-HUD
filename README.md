@@ -1,4 +1,4 @@
-> **FB0 201016 R2a 已通过本次实机测试（2026-12-16 用户反馈）。** [查看修复版与回退说明](docs/fb0-r2a.md)。旧 201014 R2 继续停用，历史附件和 ZIP 中的 R2 没有被替换。
+> **FB0 最新显示修复候选为 [201018 R3](docs/fb0-r3.md)，尚待实机回测。** 旧 R2a 后续发现路线、小车、布局与车速首帧问题；旧 201014 R2 继续停用。CA0 新增 [261127 R1 显示扩展候选](docs/ca0-r1.md)，同样待实机。
 
 <div align="center">
 
@@ -14,7 +14,18 @@
 
 </div>
 
-## 当前下载合集
+## 当前候选：CA0 扩展与 FB0 显示修复
+
+**[v0.5.0-rc1 候选下载](https://github.com/Ech35/CarPlay-Sinjet-HUD/releases/tag/v0.5.0-rc1)**：两型号均已离线验证，尚待实机。旧版附件保留，恢复包只用于恢复旧功能。
+
+| 型号 | 主固件 | 说明与源码 |
+| :--- | :--- | :--- |
+| `HUDBACA0` | **[261127 R1](https://github.com/Ech35/CarPlay-Sinjet-HUD/releases/download/v0.5.0-rc1/mcu_HUDBACA0_261127_R1.pak)** | [原生基础、三栏及配套](docs/ca0-r1.md) · [源码](src/hud-baca0-r1/README.md) |
+| `HUDBAFB0` | **[201018 R3](https://github.com/Ech35/CarPlay-Sinjet-HUD/releases/download/v0.5.0-rc1/mcu_HUDBAFB0_201018_R3.pak)** | [路线、零车速与布局修复](docs/fb0-r3.md) · [源码](src/hud-bafb0-r3/README.md) |
+
+盒子继续使用原 U6A R3 / U5 R24a。U6A 没有校时和7/8车道消息生产端，CA0 自带控件也不会自动获得该数据。
+
+## 既有下载合集
 
 **[FB0 201016 R2a 修复版 v0.4.1](https://github.com/Ech35/CarPlay-Sinjet-HUD/releases/tag/v0.4.1)** 已收到用户实机测试通过的反馈，现为正式发布。[v0.4.0 合集](https://github.com/Ech35/CarPlay-Sinjet-HUD/releases/tag/v0.4.0)继续提供U6A R3、U5 R24a、SA0 R12和安卓刷写器；其中旧FB0 R2暂停刷入，旧ZIP内的R2也不要刷。
 
@@ -58,15 +69,17 @@ CA0 车友补图固件已有[独立备份与来源说明](docs/ca0-261126-backup
 | :--- | :--- | :--- | :--- |
 | **路先行 U6A** | `ly8952` · `26052617.8952.1` | **[R3](docs/fb0-r2-u6a-r3.md)** | 新增显示离线通过、待实机；R2c已验证基线保留 |
 | **路先行 U5** | `ly2734` · `26051317.2734.2` | **R24a · 最新界面版** | 有实际运行日志，扩展显示配套 SA0 R7及后续 |
-| **信界 FB0** | `HUDBAFB0` | **[201016 R2a](docs/fb0-r2a.md)** | 2026-12-16 用户实机测试通过；旧 R2 停用 |
+| **信界 FB0** | `HUDBAFB0` | **[201018 R3 候选](docs/fb0-r3.md)** | 显示修复待实机；旧 R2a 有后续显示问题，R2停用 |
 | **信界 SA0** | `HUDBASA0` | **[231010 R12](docs/sa0-r12.md)** | 内部 `20231010`；新字号离线通过、待实屏，R11启停已有反馈；R7保留 |
-| **信界 CA0 · 车友补图备份** | `HUDBACA0` | **[261126 PAK](https://github.com/Ech35/CarPlay-Sinjet-HUD/releases/download/hud-baca0-261126-backup/mcu_HUDBACA0_261126.pak)** · [来源与说明](docs/ca0-261126-backup.md) | bylinxx 原文件；完整性已核对，实机未验收；后续拓展需适配 |
+| **信界 CA0** | `HUDBACA0` | **[261127 R1 候选](docs/ca0-r1.md)** | 继承 bylinxx 补图，显示扩展待实机；[原261126](docs/ca0-261126-backup.md)保留 |
 
-> 刷写前核对项目号、底包版本和HUD模块号。U5选R24a；SA0最新为R12，基础显示也可保留已兼容的R7；FB0 R2暂停刷入；FB0 修复版选 R2a，保留R1时关闭底部文字、路线进度。U6A只需原有功能可保留R2c。CA0外部包不能当作SA0拓展包。
+> 刷写前核对项目号、底包版本和HUD模块号。U5选R24a；SA0最新为R12，基础显示也可保留已兼容的R7；FB0 R2暂停刷入；FB0 显示修复候选选 R3，保留R1时关闭底部文字、路线进度。U6A只需原有功能可保留R2c。CA0外部包不能当作SA0拓展包。
 
 [按型号下载可直接刷写的成品固件](docs/versions.md)，并对照[文件名与 SHA-256 清单](releases/manifest.json)。用于 HUD 适配的原厂底包见[信界 HUD 原厂固件存档](https://github.com/Ech35/CarPlay-Sinjet-HUD/releases/tag/sinjet-hud-stock-20261127)。
 
-## FB0 启动修复：201016 R2a 已通过本次实机测试
+## FB0 历史启动修复：201016 R2a
+
+后续发现显示问题，当前可回测[201018 R3候选](docs/fb0-r3.md)。下列2026-12-16反馈仅保留为当时记录，不代表后续所有显示场景均通过。
 
 **[下载 R2a PAK](https://github.com/Ech35/CarPlay-Sinjet-HUD/releases/download/v0.4.1/mcu_HUDBAFB0_201016_R2a.pak)** · [版本说明](releases/hud-bafb0-201016-r2a.md) · **[使用与回退](docs/fb0-r2a.md)** · [构建源码](src/hud-bafb0-r2a/README.md) · [源码 ZIP](https://github.com/Ech35/CarPlay-Sinjet-HUD/releases/download/v0.4.1/FB0_201016_R2a_Source.zip)
 

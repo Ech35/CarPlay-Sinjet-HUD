@@ -75,3 +75,7 @@ python -B src/hud-bafb0-r1/build.py
 已收录 R18 核心、BLE、原厂库钩子、诊断与管理页。iap_patch 需要从用户提供的对应原厂镜像提取 customer/app/libiap_new.so，执行其 build.ps1；runtime 与 BLE 各有构建入口。完整镜像集成需按原厂文件树执行 repack_u5.py 并核对本机输出，不宣称只凭本文已经跨工具链复现交付镜像。该部分的公开复现说明仍需完善，初次使用优先选择对应成品。
 
 不同版本的原厂 ELF/PAK 不可通过跳过断言强行构建。构建成功仍需要实机检查。
+
+## CA0 R1 / FB0 R3 候选（v0.5.0-rc1）
+
+[CA0 可重建入口](../src/hud-baca0-r1/README.md)从原bylinxx 261126重建；[FB0 可重建入口](../src/hud-bafb0-r3/README.md)从公开R1重建，并以公开R2a作对照。两个Git目录与两个Source ZIP分别重建和运行回归，主PAK哈希与交付文件完全一致。新版本仍待实机，不改盒子IMG。

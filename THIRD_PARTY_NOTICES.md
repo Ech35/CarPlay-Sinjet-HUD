@@ -29,3 +29,7 @@ Zig、Python、Pillow、Capstone、Unicorn、Keystone、pyelftools、PySquashfsI
 ## CA0 第三方固件备份
 
 [HUDBACA0 261126](docs/ca0-261126-backup.md) 来源为 **bylinxx / SinjetHUDTool 1.0**，已保存源码标签提交 `900ff28faca899273217184b5260f48588aec7ef`。本仓库仅按原字节备份 PAK，附型号、版本、SHA-256 和检查范围；未将其改作本项目原创，亦未重新发布第三方 IPA 或源码 ZIP。原厂程序、图片与第三方修改的权利和许可仍归各自权利方，本仓库 GPL 不因此覆盖整份 PAK。
+
+## CA0 261127 R1 与 FB0 201018 R3 候选
+
+CA0基线保留bylinxx / SinjetHUDTool 1.0原动作补图和所有原资源，新增显示代码来自本项目SA0通用文字适配。FB0沿用本项目已审核的小车PNG，并以SA0原程序输出的遮罩和位移规则做FB0适配。本轮没有新生成或修改PNG；原厂/第三方程序、字体和图像仍按其原权利归属，不能把整份PAK标成GPL原创。
