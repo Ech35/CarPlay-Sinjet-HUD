@@ -55,3 +55,9 @@
 - 发布 PAK、源码 ZIP 和离线验证 JSON 保持原字节；其中的待实机状态属于发布时快照，当前状态见[实机反馈记录](../reports/fb0-r2a-field-feedback-20261216.json)。
 
 [修复版与回退](fb0-r2a.md) · [验证摘要](https://github.com/Ech35/CarPlay-Sinjet-HUD/releases/download/v0.4.1/FB0_R2a_VALIDATION_zh-CN.json)
+
+## CA0 261126 原文件备份
+
+来源 bylinxx / SinjetHUDTool 1.0，与本地保存的原项目源码 ZIP 内固件逐字节一致；625 条记录头部/MD5、1120 个顶层块校验槽全部通过。固件未修改。本次未实机刷写、未逐动作投影验收；不代表本项目 SA0/FB0 后续通道已移植。[来源与范围](ca0-261126-backup.md) · [完整性报告](../reports/ca0-261126-backup.json)
+
+U6A R3 与 SA0 的协议对应可由公开核心检查，尚无该组合的逐项验收记录，见[兼容对照](u6a-sa0-compatibility.md)。

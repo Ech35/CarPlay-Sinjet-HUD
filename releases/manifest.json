@@ -196,5 +196,29 @@
     "guide": "docs/fb0-r2a.md",
     "physical_boot_and_folding_tested": false,
     "restores_functionality": "FB0 201013 R1"
+  },
+  {
+    "tag": "hud-baca0-261126-backup",
+    "kind": "third-party-firmware-backup",
+    "status": "original-file-integrity-checked-no-new-field-test",
+    "target": "HUDBACA0",
+    "internal_version": 20261126,
+    "file": "mcu_HUDBACA0_261126.pak",
+    "bytes": 4587520,
+    "sha256": "01c94418d62952c3623261897c83d72b13f7077820eb2f6aeec208f9b5784b2f",
+    "md5": "3b5ba973e03c55a2f9462df9eb294fdd",
+    "author": "bylinxx",
+    "source_project": "https://github.com/bylinxx/SinjetHUDTool",
+    "source_release": "https://github.com/bylinxx/SinjetHUDTool/releases/tag/1.0",
+    "source_commit": "900ff28faca899273217184b5260f48588aec7ef",
+    "release_tag": "hud-baca0-261126-backup",
+    "download_url": "https://github.com/Ech35/CarPlay-Sinjet-HUD/releases/download/hud-baca0-261126-backup/mcu_HUDBACA0_261126.pak",
+    "current_distribution_release": "hud-baca0-261126-backup",
+    "current_download_url": "https://github.com/Ech35/CarPlay-Sinjet-HUD/releases/download/hud-baca0-261126-backup/mcu_HUDBACA0_261126.pak",
+    "guide": "docs/ca0-261126-backup.md",
+    "release_notes": "releases/hud-baca0-261126-backup.md",
+    "integrity_report": "reports/ca0-261126-backup.json",
+    "firmware_bytes_unchanged": true,
+    "physical_hardware_tested_for_this_backup": false
   }
 ]

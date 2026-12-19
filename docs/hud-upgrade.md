@@ -16,13 +16,15 @@ HUDBAFB0 使用本仓库 FB0 专用代码和 201012 原厂底包。程序地址�
 | :--- | :--- | :--- |
 | `HUDBASA0` | [SA0 R12与设置](sa0-r12.md) · [版本变化](../releases/hud-basa0-231010-r12.md) | 最新巡航排布、R11启停及R7显示通道；R12显示待实屏 |
 | `HUDBAFB0` | **[FB0 201016 R2a](../releases/hud-bafb0-201016-r2a.md)** · [配套设置](fb0-r2-u6a-r3.md) | 继承 R1 图标，含底部 V2 三栏与路线条；2026-12-16 本次用户实机测试通过 |
-| `HUDBACA0` | [车友固件与IPA](https://github.com/bylinxx/SinjetHUDTool/releases/tag/1.0) · [项目源码](https://github.com/bylinxx/SinjetHUDTool) | **仅作为图标补充方案；后续拓展需要自行适配** |
+| `HUDBACA0` | **[261126 原文件 PAK](https://github.com/Ech35/CarPlay-Sinjet-HUD/releases/download/hud-baca0-261126-backup/mcu_HUDBACA0_261126.pak)** · [来源与校验](ca0-261126-backup.md) | bylinxx / SinjetHUDTool 1.0 补图备份；后续拓展需要自行适配 |
 
 CA0的外部图标包不代表已适配本仓库的时钟、路线进度、底部V2文字或启停等后续功能，不能直接刷SA0/FB0的PAK。
 
 ## SA0 配套显示
 
 SA0最新为R12（内部20231010），盒子仍配U5 R24a。R7已经支持完整图标、顶部文字、底部三栏、校时、路线进度和多车道短提示，可以继续使用。按[显示功能与开启步骤](u5-r24a-sa0-r7.md)操作；R12新增内容见[独立教程](sa0-r12.md)。
+
+U6A R3 也可在协议层搭配保留扩展通道的 SA0；具体功能与待实机范围见[U6A＋SA0 对照](u6a-sa0-compatibility.md)。
 
 ## FB0配套显示
 

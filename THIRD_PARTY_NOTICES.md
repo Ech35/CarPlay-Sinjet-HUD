@@ -25,3 +25,7 @@ U6A 管理页在本地构建时由用户提供的原厂页面与本项目差分�
 Zig、Python、Pillow、Capstone、Unicorn、Keystone、pyelftools、PySquashfsImage 和 squashfs-tools 均由各自项目提供，未将其完整运行时打入仓库。
 
 完整盒子镜像包含厂商 CarPlay/iAP2 组件和其他程序；完整 HUD PAK 也包含原厂程序与图像。公开附件前应核对再分发许可，不能把它们整体标作本项目 GPL 原创。MFi 技术规范原文、第三方 IPA/APK、私有服务器资料、原始抓包和密钥均不在公开源码目录。
+
+## CA0 第三方固件备份
+
+[HUDBACA0 261126](docs/ca0-261126-backup.md) 来源为 **bylinxx / SinjetHUDTool 1.0**，已保存源码标签提交 `900ff28faca899273217184b5260f48588aec7ef`。本仓库仅按原字节备份 PAK，附型号、版本、SHA-256 和检查范围；未将其改作本项目原创，亦未重新发布第三方 IPA 或源码 ZIP。原厂程序、图片与第三方修改的权利和许可仍归各自权利方，本仓库 GPL 不因此覆盖整份 PAK。

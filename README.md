@@ -34,6 +34,8 @@
 
 iPhone 用户可参考车友 [bylinxx/SinjetHUDTool](https://github.com/bylinxx/SinjetHUDTool)；部分构建有历史块表兼容性反馈，见[版本与校验说明](docs/hud-flasher.md#ios-车友工具与块校验不通过)。
 
+CA0 车友补图固件已有[独立备份与来源说明](docs/ca0-261126-backup.md)，下载不再只依赖上游链接。U6A R3 与 SA0 的通道兼容范围见[对照说明](docs/u6a-sa0-compatibility.md)。
+
 ## 显示效果示意
 
 ![手绘显示示意。地图和 HUD 都显示左转 100 米](assets/docs/display-example.webp)
@@ -58,7 +60,7 @@ iPhone 用户可参考车友 [bylinxx/SinjetHUDTool](https://github.com/bylinxx/
 | **路先行 U5** | `ly2734` · `26051317.2734.2` | **R24a · 最新界面版** | 有实际运行日志，扩展显示配套 SA0 R7及后续 |
 | **信界 FB0** | `HUDBAFB0` | **[201016 R2a](docs/fb0-r2a.md)** | 2026-12-16 用户实机测试通过；旧 R2 停用 |
 | **信界 SA0** | `HUDBASA0` | **[231010 R12](docs/sa0-r12.md)** | 内部 `20231010`；新字号离线通过、待实屏，R11启停已有反馈；R7保留 |
-| **[信界 CA0 · 车友外链](https://github.com/bylinxx/SinjetHUDTool/releases/tag/1.0)** | `HUDBACA0` | [固件与iOS刷写器](https://github.com/bylinxx/SinjetHUDTool/releases/tag/1.0) | **仅图标补充**；后续拓展需自行适配 |
+| **信界 CA0 · 车友补图备份** | `HUDBACA0` | **[261126 PAK](https://github.com/Ech35/CarPlay-Sinjet-HUD/releases/download/hud-baca0-261126-backup/mcu_HUDBACA0_261126.pak)** · [来源与说明](docs/ca0-261126-backup.md) | bylinxx 原文件；完整性已核对，实机未验收；后续拓展需适配 |
 
 > 刷写前核对项目号、底包版本和HUD模块号。U5选R24a；SA0最新为R12，基础显示也可保留已兼容的R7；FB0 R2暂停刷入；FB0 修复版选 R2a，保留R1时关闭底部文字、路线进度。U6A只需原有功能可保留R2c。CA0外部包不能当作SA0拓展包。
 

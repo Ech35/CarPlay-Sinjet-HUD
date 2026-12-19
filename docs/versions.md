@@ -35,7 +35,7 @@ R2c 的 HUD 自动连接已据实机反馈验证通过。离线检查覆盖后�
 | :--- | :--- | :--- |
 | `HUDBAFB0` | **[201016 R2a PAK](https://github.com/Ech35/CarPlay-Sinjet-HUD/releases/download/v0.4.1/mcu_HUDBAFB0_201016_R2a.pak)** | **已通过本次实机测试（2026-12-16 用户反馈）** · [使用/回退](fb0-r2a.md) · [版本说明](../releases/hud-bafb0-201016-r2a.md) · [源码](../src/hud-bafb0-r2a/README.md) |
 | `HUDBASA0` | **[231010 R12 PAK](https://github.com/Ech35/CarPlay-Sinjet-HUD/releases/download/v0.4.0/mcu_HUDBASA0_231010_R12.pak)** | [版本变化](../releases/hud-basa0-231010-r12.md) · [设置与使用](sa0-r12.md) · [构建源码](../src/hud-sa0-r12/README.md) |
-| [HUDBACA0](https://github.com/bylinxx/SinjetHUDTool/releases/tag/1.0) · 车友外部方案 | [固件与iOS刷写器](https://github.com/bylinxx/SinjetHUDTool/releases/tag/1.0) | [bylinxx/SinjetHUDTool](https://github.com/bylinxx/SinjetHUDTool)：**仅图标补充**，后续拓展功能需自行适配 |
+| `HUDBACA0` · bylinxx 原始补图备份 | **[261126 PAK](https://github.com/Ech35/CarPlay-Sinjet-HUD/releases/download/hud-baca0-261126-backup/mcu_HUDBACA0_261126.pak)** | [来源、版本及校验](ca0-261126-backup.md) · [独立 Release](https://github.com/Ech35/CarPlay-Sinjet-HUD/releases/tag/hud-baca0-261126-backup)；后续拓展需适配 |
 
 上表是改装成品。用于资源适配的原厂底包见[信界 HUD 原厂固件存档](https://github.com/Ech35/CarPlay-Sinjet-HUD/releases/tag/sinjet-hud-stock-20261127)。
 
@@ -43,9 +43,11 @@ FB0 R2a内部版本为20201016，修复旧R2新增小车控件的图片结构越
 
 SA0最新R12内部20231010，继承R7显示通道及R11启停功能，标准/BM巡航数字改为20像素。新字号离线通过、待实屏；R11启停已有正常使用反馈。配套U5仍选R24a，见[使用与启停菜单](sa0-r12.md)。只需要既有显示且已刷R7时可以保留，不必降级或重复刷写。
 
-**CA0外部入口只作为转向图标补充方案。** 上游1.0 Release提供`mcu_HUDBACA0_261126.pak`和`SinjetHUDTool-unsigned.ipa`；本项目后续的时钟、底部文字、路线进度、启停等拓展需自己适配，不能套用SA0/FB0的PAK或补丁地址。第三方工具、版本和兼容性按上游说明核对。
+**CA0 261126 原始补图文件现由本仓库独立备份。** 原作者 bylinxx，来源 SinjetHUDTool 1.0；内部版本 20261126，4,587,520 字节，保持原文件。625 条头部/MD5 和 1120 个顶层块校验槽通过，本次未实机刷写。仅为动作补图，不包含本项目后续显示通道移植；详见[来源与范围](ca0-261126-backup.md)。第三方 IPA 不随本次备份发布。
 
 成品的字节数、MD5 和 SHA-256 见[清单](../releases/manifest.json)。在 Windows PowerShell 运行 `Get-FileHash -LiteralPath '你的固件文件.img' -Algorithm SHA256` 可核对下载文件。自行构建的 U6A 镜像可能因工具链产生不同哈希，按[构建与验证说明](build.md#u6a-r2c)核对。
+
+U6A R3 与 SA0 R7 及保留相应通道的后续版本在协议层可搭配；三栏、路线和未集成功能见[兼容对照](u6a-sa0-compatibility.md)，组合实机仍待核验。
 
 ## HUD 刷写工具
 

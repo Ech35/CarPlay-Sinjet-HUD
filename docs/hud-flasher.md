@@ -56,7 +56,7 @@
 
 ## iOS 车友工具与“块校验不通过”
 
-[bylinxx/SinjetHUDTool](https://github.com/bylinxx/SinjetHUDTool) 是车友制作的独立 iOS 工具。这里保留作者项目和 [1.0 Release](https://github.com/bylinxx/SinjetHUDTool/releases/tag/1.0) 链接，不重新分发第三方 IPA，也不将其附带的 CA0 固件用于 SA0／FB0。
+[bylinxx/SinjetHUDTool](https://github.com/bylinxx/SinjetHUDTool) 是车友制作的独立 iOS 工具。这里保留作者项目和 [1.0 Release](https://github.com/bylinxx/SinjetHUDTool/releases/tag/1.0) 链接，不重新分发第三方 IPA。其附带的 CA0 261126 PAK 已[按原文件独立备份](ca0-261126-backup.md)，仅适用于 HUDBACA0，不用于 SA0／FB0。
 
 > **兼容性提醒：车友曾反馈，某些构建在导入本项目 SA0 补图 PAK 时似乎会因块验证而停在“完整性预检未通过”。反馈截图中的 MD5 和头部错误为 0，块错误为 321；当时未提供确切的 IPA 构建版本。** 这不应直接解释为整份固件内容已经损坏，也不能据此说所有版本都不能刷写。
 
