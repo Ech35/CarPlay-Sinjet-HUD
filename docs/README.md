@@ -1,5 +1,7 @@
 # 从这里开始
 
+> **[悦联联动恢复候选 · SA0 R12a / CA0 R1a](hud-legacy-link.md)**　中后期改款车型请自行测试。 [下载与校验](https://github.com/Ech35/CarPlay-Sinjet-HUD/releases/tag/hud-legacy-link-rc1)
+
 [项目首页](../README.md) / 使用教程
 
 **先让导航显示出来，再决定是否补全图标。** 不熟悉源码也可以从简单方式开始。

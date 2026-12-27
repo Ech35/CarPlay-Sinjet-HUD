@@ -1,5 +1,7 @@
 # CA0 261127 R1 显示扩展候选
 
+> **[悦联联动恢复候选 · SA0 R12a / CA0 R1a](hud-legacy-link.md)**　中后期改款车型请自行测试。 [下载与校验](https://github.com/Ech35/CarPlay-Sinjet-HUD/releases/tag/hud-legacy-link-rc1)
+
 **仅 HUDBACA0，离线通过、尚待实机。** [主PAK](https://github.com/Ech35/CarPlay-Sinjet-HUD/releases/download/v0.5.0-rc1/mcu_HUDBACA0_261127_R1.pak) · [源码ZIP](https://github.com/Ech35/CarPlay-Sinjet-HUD/releases/download/v0.5.0-rc1/CA0_261127_R1_Source.zip) · [仓库源码](../src/hud-baca0-r1/README.md) · [校验清单](https://github.com/Ech35/CarPlay-Sinjet-HUD/releases/download/v0.5.0-rc1/SHA256SUMS.txt)
 
 ## 哪些是原生，哪些是新增

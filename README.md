@@ -1,3 +1,5 @@
+> **[悦联联动恢复候选 · SA0 R12a / CA0 R1a](docs/hud-legacy-link.md)**　中后期改款车型请自行测试。 [下载与校验](https://github.com/Ech35/CarPlay-Sinjet-HUD/releases/tag/hud-legacy-link-rc1)
+
 > **FB0 最新显示修复候选为 [201018 R3](docs/fb0-r3.md)，尚待实机回测。** 旧 R2a 后续发现路线、小车、布局与车速首帧问题；旧 201014 R2 继续停用。CA0 新增 [261127 R1 显示扩展候选](docs/ca0-r1.md)，同样待实机。
 
 <div align="center">

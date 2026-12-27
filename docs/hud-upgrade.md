@@ -1,5 +1,7 @@
 # 进阶方式：HUD 补图
 
+> **[悦联联动恢复候选 · SA0 R12a / CA0 R1a](hud-legacy-link.md)**　中后期改款车型请自行测试。 [下载与校验](https://github.com/Ech35/CarPlay-Sinjet-HUD/releases/tag/hud-legacy-link-rc1)
+
 ![HUD 补图手绘插图：从资源包补齐转向、汇入和环岛等图标](../assets/docs/hud-icons.png)
 
 盒子发的是动作编号，HUD 用该编号调用自己的图片资源。补图把缺少的资源加到对应型号的 HUD，之后再在盒子上开启「完整转向图标」。

@@ -1,3 +1,5 @@
+> **[悦联联动恢复候选 · SA0 R12a / CA0 R1a](hud-legacy-link.md)**　中后期改款车型请自行测试。 [下载与校验](https://github.com/Ech35/CarPlay-Sinjet-HUD/releases/tag/hud-legacy-link-rc1)
+
 > **FB0 最新显示修复候选为 [201018 R3](fb0-r3.md)，尚待实机回测。** 旧 R2a 后续发现路线、小车、布局与车速首帧问题；旧 201014 R2 继续停用。CA0 新增 [261127 R1 显示扩展候选](ca0-r1.md)，同样待实机。
 
 # 版本与下载选择
@@ -34,7 +36,9 @@ R2c 的 HUD 自动连接已据实机反馈验证通过。离线检查覆盖后�
 | HUD 模块号 | 刷写文件 | 版本与构建 |
 | :--- | :--- | :--- |
 | `HUDBAFB0` | **[201018 R3 候选 PAK](https://github.com/Ech35/CarPlay-Sinjet-HUD/releases/download/v0.5.0-rc1/mcu_HUDBAFB0_201018_R3.pak)** | [显示修复、回测和恢复](fb0-r3.md) · [源码](../src/hud-bafb0-r3/README.md)；待实机 |
+| `HUDBASA0` | **[231018 R12a 联动候选](https://github.com/Ech35/CarPlay-Sinjet-HUD/releases/download/hud-legacy-link-rc1/mcu_HUDBASA0_231018_R12a.pak)** | [改动和注意事项](hud-legacy-link.md) · [源码](../src/hud-legacy-link/README.md) |
 | `HUDBASA0` | **[231010 R12 PAK](https://github.com/Ech35/CarPlay-Sinjet-HUD/releases/download/v0.4.0/mcu_HUDBASA0_231010_R12.pak)** | [版本变化](../releases/hud-basa0-231010-r12.md) · [设置与使用](sa0-r12.md) · [构建源码](../src/hud-sa0-r12/README.md) |
+| `HUDBACA0` | **[261129 R1a 联动候选](https://github.com/Ech35/CarPlay-Sinjet-HUD/releases/download/hud-legacy-link-rc1/mcu_HUDBACA0_261129_R1a.pak)** | [改动和注意事项](hud-legacy-link.md) · [源码](../src/hud-legacy-link/README.md) |
 | `HUDBACA0` | **[261127 R1 候选 PAK](https://github.com/Ech35/CarPlay-Sinjet-HUD/releases/download/v0.5.0-rc1/mcu_HUDBACA0_261127_R1.pak)** | [原生基础与扩展](ca0-r1.md) · [源码](../src/hud-baca0-r1/README.md)；[原261126备份](ca0-261126-backup.md)保留 |
 
 上表是改装成品。用于资源适配的原厂底包见[信界 HUD 原厂固件存档](https://github.com/Ech35/CarPlay-Sinjet-HUD/releases/tag/sinjet-hud-stock-20261127)。
